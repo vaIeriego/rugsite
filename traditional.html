@@ -29,8 +29,197 @@ visibility: hidden !important;
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Montserrat:wght@300;400;500;700&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.1709.css">
-</head>
+  <link rel="stylesheet" href="css/styles.1740.css">
+  <!-- Inline detail styles for injected hopscotch content -->
+  <style>
+  .traditional-inline-detail {
+    position: relative !important;
+    z-index: 1 !important;
+    display: block !important;
+    opacity: 0;
+    transform: translateY(150px);
+    transition: opacity 0.45s ease, transform 0.45s ease, max-height 0.45s ease !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    max-height: 0 !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    box-sizing: border-box !important;
+    visibility: hidden;
+    pointer-events: none !important;
+    border: none !important;
+    background: none !important;
+    box-shadow: none !important;
+  }
+  .traditional-inline-detail.is-visible {
+    display: block !important;
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+    margin: 30px auto 20px !important;
+    max-height: 1500px !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+  }
+  .traditional-inline-detail .split__rugs--detail-split {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 0 !important;
+    background: none !important;
+    height: calc(min(90vh, 760px) + 199px) !important;
+    min-height: 839px !important;
+    position: relative !important;
+  }
+  .traditional-inline-detail .split__rugs--single,
+  .traditional-inline-detail .split__rugs--traditional {
+    position: static !important;
+    inset: auto !important;
+    width: 100% !important;
+    min-height: auto !important;
+    background: none !important;
+  }
+  body.page-traditional .traditional-sequence {
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+  }
+  body.page-traditional .traditional-sequence__controls {
+    margin-bottom: 0 !important;
+  }
+  body.page-traditional .traditional-sequence__row--bottom {
+    margin-top: 0 !important;
+  }
+  body.page-traditional .hero-follow-image--traditional-intro {
+    margin-top: 140px !important;
+  }
+  .traditional-inline-detail.is-visible + .hero-follow-image--traditional-intro {
+    margin-top: 20px !important;
+  }
+  .traditional-inline-detail {
+    margin-top: 0 !important;
+  }
+  .traditional-inline-detail .split__rugs-detail-panel {
+    min-width: 0 !important;
+    height: 100% !important;
+    position: relative !important;
+    overflow: visible !important;
+    padding: 0 !important;
+  }
+  .traditional-inline-detail .split__rugs-detail-panel--left {
+    background: transparent !important;
+    position: relative !important;
+  }
+  .traditional-inline-detail .split__rugs-detail-panel--left::before {
+    content: "" !important;
+    position: absolute !important;
+    top: 116px !important;
+    right: 100px !important;
+    bottom: 124px !important;
+    left: 100px !important;
+    background-image: var(--detail-image-url, url("images/SquiggleBorderSeaweedRug_2000x.jpg")) !important;
+    background-size: 93% !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+    display: block !important;
+  }
+  .traditional-inline-detail .detail-image-arrows {
+    position: absolute !important;
+    inset: 116px 58px 124px !important;
+    pointer-events: auto !important;
+    z-index: 2 !important;
+  }
+  .traditional-inline-detail .detail-image-arrow {
+    position: absolute !important;
+    top: 50% !important;
+    width: 28.5px !important;
+    height: 28.5px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    transform: translateY(-50%) !important;
+    cursor: pointer !important;
+  }
+  .traditional-inline-detail .detail-image-arrow::before {
+    content: "" !important;
+    width: 11.1px !important;
+    height: 11.1px !important;
+    display: block !important;
+    border-top: 2.8px solid #a7a69f !important;
+    border-right: 2.8px solid #a7a69f !important;
+  }
+  .traditional-inline-detail .detail-image-arrow--left { left: 0 !important; }
+  .traditional-inline-detail .detail-image-arrow--right { right: 0 !important; }
+  .traditional-inline-detail .detail-image-arrow--left::before { transform: rotate(-135deg) !important; }
+  .traditional-inline-detail .detail-image-arrow--right::before { transform: rotate(45deg) !important; }
+  .traditional-inline-detail .detail-cycle-labels {
+    position: absolute !important;
+    top: 106px !important;
+    left: 128px !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 0 !important;
+    z-index: 2 !important;
+    font-family: 'Montserrat', sans-serif !important;
+    font-size: 10.72px !important;
+    letter-spacing: 1.5008px !important;
+    text-transform: uppercase !important;
+    color: #b8b3a7 !important;
+  }
+  .traditional-inline-detail .detail-cycle-label {
+    display: inline-block !important;
+    white-space: nowrap !important;
+    color: #b8b3a7 !important;
+  }
+  .traditional-inline-detail .detail-cycle-sep {
+    display: inline-block !important;
+    margin: 0 10px !important;
+    color: #b8b3a7 !important;
+  }
+  .traditional-inline-detail .detail-cycle-label--active {
+    color: #11100e !important;
+  }
+  .traditional-inline-detail .detail-diamonds {
+    position: absolute !important;
+    left: 50% !important;
+    bottom: 95px !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 26px !important;
+    transform: translateX(-50%) !important;
+    z-index: 2 !important;
+  }
+  .traditional-inline-detail .detail-diamond {
+    display: block !important;
+    width: 6.1px !important;
+    height: 6.1px !important;
+    background: #d9d5c8 !important;
+    transform: rotate(45deg) !important;
+  }
+  .traditional-inline-detail .detail-diamond--active { background: #11100e !important; }
+  .traditional-inline-detail .split__rugs-detail-panel--right {
+    background: var(--clr-bg) !important;
+  }
+  .traditional-inline-detail .detail-right-rectangle {
+    position: absolute !important;
+    top: calc(50% - 4px) !important;
+    left: 50% !important;
+    width: calc(60.16% - 5px) !important;
+    height: calc(25.98% + 552.5px) !important;
+    background: #9f9d8f !important;
+    transform: translate(-50%, -50%) !important;
+  }
+  .traditional-inline-detail .detail-right-line {
+    display: none !important;
+  }
+  .traditional-inline-detail.is-placeholder .detail-right-rectangle {
+    left: calc(50% - 90px) !important;
+    width: calc(60.16% + 255px) !important;
+    top: 146px !important;
+    height: calc(100% - 300px) !important;
+    transform: translateX(-50%) !important;
+  }
+  </style>
+ </head>
 <body class="page-home page-traditional">
 
 <header class="topbar" id="topbar">
@@ -80,7 +269,7 @@ these rugs create a warm, collected look with an heirloom-inspired feel.
 <div class="traditional-sequence__viewport">
 <div class="traditional-sequence__row traditional-sequence__row--top">
 <figure class="traditional-sequence__card">
-<a class="traditional-sequence__link" href="hopscotch-clover.html" aria-label="Open Hopscotch Clover page">
+<a class="traditional-sequence__link" href="hopscotch-clover.html" data-inline-detail="hopscotch" aria-label="Open Hopscotch Clover page">
 <div class="traditional-sequence__media">
 <img class="traditional-sequence__img traditional-sequence__img--base" src="images/SquiggleBorderSeaweedRug_2000x.jpg" alt="Hopscotch Clover swatch" decoding="async" draggable="false" style="-webkit-user-drag: none; user-select: none;">
 <img class="traditional-sequence__img traditional-sequence__img--hover" src="images/SquiggleBorderSoftClayRug_2000x.jpg.webp" alt="" decoding="async" draggable="false" style="-webkit-user-drag: none; user-select: none;">
@@ -144,6 +333,39 @@ these rugs create a warm, collected look with an heirloom-inspired feel.
 </div>
 </section>
 
+<div class="traditional-inline-detail" aria-hidden="true">
+  <div class="split__rugs split__rugs--single split__rugs--traditional split__rugs--detail-split" aria-hidden="true">
+    <div class="split__rugs-detail-panel split__rugs-detail-panel--left">
+      <div class="detail-cycle-labels" aria-hidden="true">
+        <span class="detail-cycle-label detail-cycle-label--active">Horizon Sol</span>
+        <span class="detail-cycle-sep" aria-hidden="true">|</span>
+        <span class="detail-cycle-label">Heritage &amp; Hearth</span>
+        <span class="detail-cycle-sep" aria-hidden="true">|</span>
+        <span class="detail-cycle-label">Legacy Home</span>
+      </div>
+      <div class="detail-image-arrows" aria-hidden="true">
+        <span class="detail-image-arrow detail-image-arrow--left"></span>
+      </div>
+      <div class="detail-diamonds" aria-hidden="true">
+        <span class="detail-diamond detail-diamond--active"></span>
+        <span class="detail-diamond"></span>
+        <span class="detail-diamond"></span>
+        <span class="detail-diamond"></span>
+        <span class="detail-diamond"></span>
+        <span class="detail-diamond"></span>
+        <span class="detail-diamond"></span>
+      </div>
+    </div>
+    <div class="split__rugs-detail-panel split__rugs-detail-panel--right">
+      <div class="detail-image-arrows" aria-hidden="true">
+        <span class="detail-image-arrow detail-image-arrow--right"></span>
+      </div>
+      <div class="detail-right-rectangle" aria-hidden="true"></div>
+      <div class="detail-right-line" aria-hidden="true"></div>
+    </div>
+  </div>
+</div>
+
 <section class="hero-follow-image hero-follow-image--traditional-intro" aria-label="Traditional collection intro">
 <div class="traditional-room-flood" aria-label="Room image flood section">
 <div class="traditional-room-flood__inner">
@@ -186,5 +408,108 @@ these rugs create a warm, collected look with an heirloom-inspired feel.
 
 <script src="js/image-protect.js?v=1"></script>
 <script src="js/main.1714.js"></script>
+<script>
+function toggleHopscotchPanel() {
+  const panel = document.querySelector('.traditional-inline-detail');
+  if (!panel) return;
+  const visible = panel.classList.toggle('is-visible');
+  panel.setAttribute('aria-hidden', visible ? 'false' : 'true');
+  panel.style.setProperty('opacity', visible ? '1' : '0', 'important');
+  panel.style.setProperty('visibility', visible ? 'visible' : 'hidden', 'important');
+  panel.style.setProperty('pointer-events', visible ? 'auto' : 'none', 'important');
+  panel.style.setProperty('transform', visible ? 'translateY(0)' : 'translateY(150px)', 'important');
+  if (visible) {
+    const fixedViewportOffset = 160;
+    const alignDropdownInView = (behavior) => {
+      const panelRect = panel.getBoundingClientRect();
+      const targetTop = window.pageYOffset + panelRect.top - fixedViewportOffset;
+      window.scrollTo({ top: Math.max(0, targetTop), behavior });
+    };
+    requestAnimationFrame(() => alignDropdownInView('smooth'));
+    setTimeout(() => alignDropdownInView('auto'), 320);
+  }
+}
+
+const detailImageUrls = [
+  'images/SquiggleBorderSeaweedRug_2000x.jpg',
+  'images/SquiggleBorderSoftClayRug_2000x.jpg.webp',
+  'images/SquiggleBorderBlueJeansRug_2000x-1.jpg.webp',
+  'images/SquiggleBorderGoldenReefRug_2000x.jpg'
+];
+let detailImageIndex = 0;
+let detailCycleIndex = 0;
+let detailStepIndex = 0;
+const detailLeftPanel = document.querySelector('.traditional-inline-detail .split__rugs-detail-panel--left');
+const diamonds = Array.from(document.querySelectorAll('.traditional-inline-detail .detail-diamond'));
+const cycleLabels = Array.from(document.querySelectorAll('.traditional-inline-detail .detail-cycle-label'));
+const detailPageCount = diamonds.length || detailImageUrls.length;
+const detailSectionCount = cycleLabels.length || 1;
+const detailTotalSteps = detailPageCount * detailSectionCount;
+const detailPlaceholderIndex = detailPageCount - 1;
+const detailArrowLeft = document.querySelector('.traditional-inline-detail .detail-image-arrow--left');
+const detailArrowRight = document.querySelector('.traditional-inline-detail .detail-image-arrow--right');
+const detailPanel = document.querySelector('.traditional-inline-detail');
+
+function setCycleLabel(index) {
+  if (!cycleLabels.length) return;
+  detailCycleIndex = (index + cycleLabels.length) % cycleLabels.length;
+  cycleLabels.forEach((label, labelIndex) => {
+    label.classList.toggle('detail-cycle-label--active', labelIndex === detailCycleIndex);
+  });
+}
+
+function setDetailImage(index) {
+  if (!detailLeftPanel) return;
+  detailImageIndex = (index + detailPageCount) % detailPageCount;
+  const isPlaceholderState = detailImageIndex === detailPlaceholderIndex;
+  if (detailPanel) {
+    detailPanel.classList.toggle('is-placeholder', isPlaceholderState);
+  }
+  if (!isPlaceholderState) {
+    const imageIndex = detailImageIndex % detailImageUrls.length;
+    detailLeftPanel.style.setProperty('--detail-image-url', `url("${detailImageUrls[imageIndex]}")`);
+  }
+  diamonds.forEach((diamond, i) => {
+    diamond.classList.toggle('detail-diamond--active', i === detailImageIndex);
+  });
+}
+
+function setDetailState(step) {
+  if (!detailPageCount) return;
+  const normalizedStep = ((step % detailTotalSteps) + detailTotalSteps) % detailTotalSteps;
+  detailStepIndex = normalizedStep;
+  const nextCycleIndex = Math.floor(normalizedStep / detailPageCount) % detailSectionCount;
+  const nextImageIndex = normalizedStep % detailPageCount;
+  setCycleLabel(nextCycleIndex);
+  setDetailImage(nextImageIndex);
+}
+
+function showPreviousDetailImage(event) {
+  event.preventDefault();
+  setDetailState(detailStepIndex - 1);
+}
+
+function showNextDetailImage(event) {
+  event.preventDefault();
+  setDetailState(detailStepIndex + 1);
+}
+
+if (detailArrowLeft) {
+  detailArrowLeft.addEventListener('click', showPreviousDetailImage);
+}
+if (detailArrowRight) {
+  detailArrowRight.addEventListener('click', showNextDetailImage);
+}
+
+const hopscotchLink = document.querySelector('a[data-inline-detail="hopscotch"]');
+if (hopscotchLink) {
+  hopscotchLink.addEventListener('click', function (e) {
+    e.preventDefault();
+    toggleHopscotchPanel();
+  });
+}
+
+setDetailState(0);
+</script>
 </body>
 </html>

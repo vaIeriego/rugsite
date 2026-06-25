@@ -2171,7 +2171,8 @@ if (
         titleRect.top < navRect.bottom &&
         titleRect.right > navRect.left &&
         titleRect.left < navRect.right;
-      const forceDark = whiteNavActiveForColor && overlapsNav;
+      const detailPageTitleDark = document.body.classList.contains("page-hopscotch-detail");
+      const forceDark = detailPageTitleDark || (whiteNavActiveForColor && overlapsNav);
       floatingTitle.classList.toggle("is-dark", forceDark);
       // Strict color override rule: black only when in front of visible white nav, white otherwise.
       floatingTitle.style.setProperty(
