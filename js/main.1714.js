@@ -472,6 +472,8 @@ const initTraditionalPinnedRowShift = () => {
   let animationFromShiftPx = 0;
   let animationStartTimeMs = 0;
   let initialCardIntroDone = false;
+  let detailPanelOpen = false;
+  let pendingSyncLogicalIndexes = [];
   const SECTION_SHIFT_DURATION_MS = 3200;
   const SECTION_SHIFT_START_DELAY_MS = 220;
   const SHIFT_SETTLE_EPSILON = 0.08;
@@ -487,6 +489,7 @@ const initTraditionalPinnedRowShift = () => {
   };
 
   const scheduleAutoShift = () => {
+    if (detailPanelOpen) return;
     clearAutoShiftTimer();
     autoShiftTimer = window.setTimeout(() => {
       autoShiftTimer = 0;
@@ -739,6 +742,10 @@ const initTraditionalPinnedRowShift = () => {
         requestReveal();
       }
 
+      if (dequeueAndMoveToNextSyncSection()) {
+        return;
+      }
+
       scheduleAutoShift();
     }
   };
@@ -768,6 +775,41 @@ const initTraditionalPinnedRowShift = () => {
     animationStartTimeMs = nowMs + SECTION_SHIFT_START_DELAY_MS;
     targetShiftPx = clamp(physicalAnchorsPx[safeIndex] ?? 0, 0, maxShiftPx);
     requestTick();
+  };
+
+  const getCurrentTargetLogicalIndex = () => {
+    const nearestIndex = getNearestPhysicalIndex(targetShiftPx);
+    return (
+      ((nearestIndex % LOGICAL_SECTION_COUNT) + LOGICAL_SECTION_COUNT) %
+      LOGICAL_SECTION_COUNT
+    );
+  };
+
+  const dequeueAndMoveToNextSyncSection = () => {
+    if (!pendingSyncLogicalIndexes.length) return false;
+    const nextLogicalIndex = pendingSyncLogicalIndexes.shift();
+    pendingWrapToFirst = false;
+    pendingWrapToLast = false;
+    moveToPhysicalIndex(nextLogicalIndex);
+    return true;
+  };
+
+  const queueSyncLogicalSection = (logicalIndex) => {
+    const safeLogicalIndex = clamp(logicalIndex, 0, LOGICAL_SECTION_COUNT - 1);
+    const lastQueuedIndex = pendingSyncLogicalIndexes.length
+      ? pendingSyncLogicalIndexes[pendingSyncLogicalIndexes.length - 1]
+      : null;
+    if (lastQueuedIndex === safeLogicalIndex) return;
+
+    const currentTargetLogicalIndex = getCurrentTargetLogicalIndex();
+    if (!rafId && !pendingSyncLogicalIndexes.length && currentTargetLogicalIndex === safeLogicalIndex) {
+      return;
+    }
+
+    pendingSyncLogicalIndexes.push(safeLogicalIndex);
+    if (!rafId) {
+      dequeueAndMoveToNextSyncSection();
+    }
   };
 
   const moveNextLooping = () => {
@@ -817,6 +859,36 @@ const initTraditionalPinnedRowShift = () => {
     pendingWrapToLast = false;
     moveToPhysicalIndex(nearestIndex - 1);
   };
+
+  const getLogicalIndexForKey = (key) => {
+    const normalizedKey = String(key || "").trim().toLowerCase();
+    return SECTION_KEYS_IN_ORDER.indexOf(normalizedKey);
+  };
+
+  const jumpToLogicalSection = (logicalIndex) => {
+    if (!physicalAnchorsPx.length) return;
+    clearAutoShiftTimer();
+    queueSyncLogicalSection(logicalIndex);
+    if (!detailPanelOpen) {
+      scheduleAutoShift();
+    }
+  };
+
+  window.addEventListener("traditional:detail-visibility", (event) => {
+    detailPanelOpen = Boolean(event?.detail?.isOpen);
+    if (detailPanelOpen) {
+      clearAutoShiftTimer();
+      return;
+    }
+    scheduleAutoShift();
+  });
+
+  window.addEventListener("traditional:sync-section", (event) => {
+    const requestedKey = event?.detail?.key;
+    const logicalIndex = getLogicalIndexForKey(requestedKey);
+    if (logicalIndex < 0) return;
+    jumpToLogicalSection(logicalIndex);
+  });
 
   if (sequencePrev) {
     sequencePrev.addEventListener("click", () => {

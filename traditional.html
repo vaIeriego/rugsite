@@ -418,7 +418,18 @@ function toggleHopscotchPanel() {
   panel.style.setProperty('visibility', visible ? 'visible' : 'hidden', 'important');
   panel.style.setProperty('pointer-events', visible ? 'auto' : 'none', 'important');
   panel.style.setProperty('transform', visible ? 'translateY(0)' : 'translateY(150px)', 'important');
+  window.dispatchEvent(
+    new CustomEvent('traditional:detail-visibility', {
+      detail: { isOpen: visible },
+    })
+  );
   if (visible) {
+    setDetailState(0);
+    window.dispatchEvent(
+      new CustomEvent('traditional:sync-section', {
+        detail: { key: 'horizon', index: 0 },
+      })
+    );
     const fixedViewportOffset = 160;
     const alignDropdownInView = (behavior) => {
       const panelRect = panel.getBoundingClientRect();
@@ -430,19 +441,33 @@ function toggleHopscotchPanel() {
   }
 }
 
-const detailImageUrls = [
-  'images/SquiggleBorderSeaweedRug_2000x.jpg',
-  'images/SquiggleBorderSoftClayRug_2000x.jpg.webp',
-  'images/SquiggleBorderBlueJeansRug_2000x-1.jpg.webp',
-  'images/SquiggleBorderGoldenReefRug_2000x.jpg'
-];
+const detailEntryLinks = Array.from(
+  document.querySelectorAll('.traditional-sequence__row--top .traditional-sequence__link')
+).slice(0, 6);
+const detailImageUrls = detailEntryLinks
+  .map((link) => link.querySelector('.traditional-sequence__img--base'))
+  .map((img) => (img ? img.getAttribute('src') : ''))
+  .filter((src) => Boolean(src));
+if (!detailImageUrls.length) {
+  detailImageUrls.push(
+    'images/SquiggleBorderSeaweedRug_2000x.jpg',
+    'images/SquiggleBorderSoftClayRug_2000x.jpg.webp',
+    'images/SquiggleBorderBlueJeansRug_2000x-1.jpg.webp',
+    'images/SquiggleBorderGoldenReefRug_2000x.jpg',
+    'images/SquiggleBorderCamelRug_2000x.jpg',
+    'images/SquiggleBorderMulberryRug_2000x-1.jpg'
+  );
+}
 let detailImageIndex = 0;
 let detailCycleIndex = 0;
 let detailStepIndex = 0;
+let detailImageStartIndex = 0;
+const detailSectionKeys = ['horizon', 'heritage', 'legacy'];
 const detailLeftPanel = document.querySelector('.traditional-inline-detail .split__rugs-detail-panel--left');
 const diamonds = Array.from(document.querySelectorAll('.traditional-inline-detail .detail-diamond'));
 const cycleLabels = Array.from(document.querySelectorAll('.traditional-inline-detail .detail-cycle-label'));
 const detailPageCount = diamonds.length || detailImageUrls.length;
+const detailImageSlotsPerCycle = Math.max(1, detailPageCount - 1);
 const detailSectionCount = cycleLabels.length || 1;
 const detailTotalSteps = detailPageCount * detailSectionCount;
 const detailPlaceholderIndex = detailPageCount - 1;
@@ -452,10 +477,20 @@ const detailPanel = document.querySelector('.traditional-inline-detail');
 
 function setCycleLabel(index) {
   if (!cycleLabels.length) return;
-  detailCycleIndex = (index + cycleLabels.length) % cycleLabels.length;
+  const nextCycleIndex = (index + cycleLabels.length) % cycleLabels.length;
+  const cycleChanged = nextCycleIndex !== detailCycleIndex;
+  detailCycleIndex = nextCycleIndex;
   cycleLabels.forEach((label, labelIndex) => {
     label.classList.toggle('detail-cycle-label--active', labelIndex === detailCycleIndex);
   });
+  if (cycleChanged) {
+    const key = detailSectionKeys[detailCycleIndex] || detailSectionKeys[0];
+    window.dispatchEvent(
+      new CustomEvent('traditional:sync-section', {
+        detail: { key, index: detailCycleIndex },
+      })
+    );
+  }
 }
 
 function setDetailImage(index) {
@@ -466,7 +501,8 @@ function setDetailImage(index) {
     detailPanel.classList.toggle('is-placeholder', isPlaceholderState);
   }
   if (!isPlaceholderState) {
-    const imageIndex = detailImageIndex % detailImageUrls.length;
+    const imageStepIndex = detailImageIndex % detailImageSlotsPerCycle;
+    const imageIndex = (detailImageStartIndex + imageStepIndex) % detailImageUrls.length;
     detailLeftPanel.style.setProperty('--detail-image-url', `url("${detailImageUrls[imageIndex]}")`);
   }
   diamonds.forEach((diamond, i) => {
@@ -491,6 +527,9 @@ function showPreviousDetailImage(event) {
 
 function showNextDetailImage(event) {
   event.preventDefault();
+  if (detailImageIndex === detailPlaceholderIndex) {
+    detailImageStartIndex = 0;
+  }
   setDetailState(detailStepIndex + 1);
 }
 
@@ -501,13 +540,19 @@ if (detailArrowRight) {
   detailArrowRight.addEventListener('click', showNextDetailImage);
 }
 
-const hopscotchLink = document.querySelector('a[data-inline-detail="hopscotch"]');
-if (hopscotchLink) {
-  hopscotchLink.addEventListener('click', function (e) {
+detailEntryLinks.forEach((link, linkIndex) => {
+  link.addEventListener('click', function (e) {
     e.preventDefault();
-    toggleHopscotchPanel();
+    const startImageIndex = Math.max(0, Math.min(linkIndex, detailImageUrls.length - 1));
+    const panelIsVisible = detailPanel && detailPanel.classList.contains('is-visible');
+    if (!panelIsVisible) {
+      toggleHopscotchPanel();
+    }
+    detailImageStartIndex = startImageIndex;
+    const baseSectionStep = detailCycleIndex * detailPageCount;
+    setDetailState(baseSectionStep);
   });
-}
+});
 
 setDetailState(0);
 </script>
