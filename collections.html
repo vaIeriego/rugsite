@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en" class="hero-fouc-pending">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Local dev: avoid stale CSS/JS while iterating (use with npm run dev:fresh for no-cache static server). -->
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<title>Collections</title>
+<!-- Sync FOUC guard: keep home topbar paint stable before JS hydration. -->
+<style>
+html.hero-fouc-pending body.page-home #topbar,
+html.hero-fouc-pending body.page-home #topbar.is-solid {
+background: transparent !important;
+box-shadow: none !important;
+}
+html.hero-fouc-pending body.page-home #topbar::before,
+html.hero-fouc-pending body.page-home #topbar.is-solid::before {
+opacity: 0 !important;
+}
+html.hero-fouc-pending .hero-title-float:not(.is-layout-ready) {
+opacity: 0 !important;
+visibility: hidden !important;
+pointer-events: none !important;
+}
+html.hero-fouc-pending body.page-home #heroTitle {
+opacity: 0 !important;
+visibility: hidden !important;
+}
+</style>
+<style>
+body.page-collections .split,
+body.page-collections #contact {
+display: none !important;
+}
+
+body.page-collections .hero-follow-image {
+margin-top: 118px;
+}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Montserrat:wght@300;400;500;700&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.1740.css">
+</head>
+<body class="page-home page-collections">
+
+<!-- ========== FIXED TOP BAR ========== -->
+<header class="topbar" id="topbar">
+<nav class="topbar__nav-left" aria-label="Work">
+<a href="index.html#home" class="topbar__inquire">Rugs</a>
+<a href="collections.html" class="topbar__inquire">Collections</a>
+</nav>
+<nav class="topbar__nav-right" aria-label="Site links">
+<a href="about.html" class="topbar__inquire">About</a>
+<a href="about.html" class="topbar__inquire">Contact</a>
+<a href="#contact" class="topbar__inquire topbar__resume-link">Resume</a>
+</nav>
+<button class="hamburger topbar__hamburger" id="hamburger" type="button" aria-label="Open menu" aria-controls="navOverlay" aria-expanded="false">
+<span class="hamburger__line"></span>
+<span class="hamburger__line"></span>
+</button>
+</header>
+
+<!-- ========== SPLIT HERO ==========-->
+<section class="split" id="home">
+
+<!-- FULL HERO — three rugs -->
+<div class="split__rugs split__rugs--single" aria-hidden="true">
+<figure class="split__rug split__rug--single">
+<img src="images/image.png" alt="Decorative rug hero image" draggable="false" style="-webkit-user-drag: none; user-select: none;">
+</figure>
+</div>
+
+<!-- TITLE — absolute overlay centered across hero -->
+<div class="text-block" id="textBlock">
+<h1 class="text-block__title" id="heroTitle"><a href="index.html#home" class="text-block__title-home" aria-label="VALERIE GONZALEZ">V<span class="kern-after-v">A</span>LERI<span class="kern-after-l">E</span> G<span class="kern-after-g">O</span>NZALEZ</a></h1>
+</div>
+
+</section>
+
+<section class="hero-follow-image" aria-label="Featured image">
+<img class="hero-follow-image__mark" src="images/v_123.png" alt="v123" decoding="async" draggable="false" style="-webkit-user-drag: none; user-select: none;">
+<p class="hero-follow-image__sub">print designer | rugs</p>
+<a href="about.html" class="hero-follow-image__contact">CONTACT</a>
+<div class="hero-square-carousel" aria-label="Featured square image carousel">
+<div class="hero-square-carousel__viewport">
+<div class="hero-square-carousel__track">
+<article class="hero-square-carousel__item">
+<div class="hero-square-carousel__item-img-wrap">
+<img class="hero-square-carousel__item-img hero-square-carousel__item-img--base" src="images/carousel-square.jpg?v=1" alt="Square featured rug 1" draggable="false" style="-webkit-user-drag: none; user-select: none;">
+<img class="hero-square-carousel__item-img hero-square-carousel__item-img--hover" src="images/project-placeholder.jpg" alt="Square featured rug 1 alternate view" draggable="false" style="-webkit-user-drag: none; user-select: none;">
+</div>
+<span class="hero-square-carousel__item-label"><span class="hero-square-carousel__item-label-main">Jeanne</span><span class="hero-square-carousel__item-label-sub">Denim</span></span>
+</article>
+<article class="hero-square-carousel__item">
+<div class="hero-square-carousel__item-img-wrap">
+<img class="hero-square-carousel__item-img hero-square-carousel__item-img--base" src="images/carousel-square.jpg?v=1" alt="Square featured rug 2" draggable="false" style="-webkit-user-drag: none; user-select: none;">
+<img class="hero-square-carousel__item-img hero-square-carousel__item-img--hover" src="images/project-placeholder.jpg" alt="Square featured rug 2 alternate view" draggable="false" style="-webkit-user-drag: none; user-select: none;">
+</div>
+<span class="hero-square-carousel__item-label"><span class="hero-square-carousel__item-label-main">Jeanne</span><span class="hero-square-carousel__item-label-sub">Honey</span></span>
+</article>
+<article class="hero-square-carousel__item">
+<div class="hero-square-carousel__item-img-wrap">
+<img class="hero-square-carousel__item-img hero-square-carousel__item-img--base" src="images/carousel-square.jpg?v=1" alt="Square featured rug 3" draggable="false" style="-webkit-user-drag: none; user-select: none;">
+<img class="hero-square-carousel__item-img hero-square-carousel__item-img--hover" src="images/project-placeholder.jpg" alt="Square featured rug 3 alternate view" draggable="false" style="-webkit-user-drag: none; user-select: none;">
+</div>
+<span class="hero-square-carousel__item-label"><span class="hero-square-carousel__item-label-main">Jeanne</span><span class="hero-square-carousel__item-label-sub">Cocoa</span></span>
+</article>
+<article class="hero-square-carousel__item">
+<div class="hero-square-carousel__item-img-wrap">
+<img class="hero-square-carousel__item-img hero-square-carousel__item-img--base" src="images/carousel-square.jpg?v=1" alt="Square featured rug 4" draggable="false" style="-webkit-user-drag: none; user-select: none;">
+<img class="hero-square-carousel__item-img hero-square-carousel__item-img--hover" src="images/project-placeholder.jpg" alt="Square featured rug 4 alternate view" draggable="false" style="-webkit-user-drag: none; user-select: none;">
+</div>
+<span class="hero-square-carousel__item-label"><span class="hero-square-carousel__item-label-main">Jeanne</span><span class="hero-square-carousel__item-label-sub">Violet</span></span>
+</article>
+<article class="hero-square-carousel__item">
+<div class="hero-square-carousel__item-img-wrap">
+<img class="hero-square-carousel__item-img hero-square-carousel__item-img--base" src="images/carousel-square.jpg?v=1" alt="Square featured rug 5" draggable="false" style="-webkit-user-drag: none; user-select: none;">
+<img class="hero-square-carousel__item-img hero-square-carousel__item-img--hover" src="images/project-placeholder.jpg" alt="Square featured rug 5 alternate view" draggable="false" style="-webkit-user-drag: none; user-select: none;">
+</div>
+<span class="hero-square-carousel__item-label"><span class="hero-square-carousel__item-label-main">Jeanne</span><span class="hero-square-carousel__item-label-sub">Espresso</span></span>
+</article>
+<article class="hero-square-carousel__item">
+<div class="hero-square-carousel__item-img-wrap">
+<img class="hero-square-carousel__item-img hero-square-carousel__item-img--base" src="images/carousel-square.jpg?v=1" alt="Square featured rug 6" draggable="false" style="-webkit-user-drag: none; user-select: none;">
+<img class="hero-square-carousel__item-img hero-square-carousel__item-img--hover" src="images/project-placeholder.jpg" alt="Square featured rug 6 alternate view" draggable="false" style="-webkit-user-drag: none; user-select: none;">
+</div>
+<span class="hero-square-carousel__item-label"><span class="hero-square-carousel__item-label-main">Jeanne</span><span class="hero-square-carousel__item-label-sub">Starfish</span></span>
+</article>
+<article class="hero-square-carousel__item">
+<div class="hero-square-carousel__item-img-wrap">
+<img class="hero-square-carousel__item-img hero-square-carousel__item-img--base" src="images/carousel-square.jpg?v=1" alt="Square featured rug 7" draggable="false" style="-webkit-user-drag: none; user-select: none;">
+<img class="hero-square-carousel__item-img hero-square-carousel__item-img--hover" src="images/project-placeholder.jpg" alt="Square featured rug 7 alternate view" draggable="false" style="-webkit-user-drag: none; user-select: none;">
+</div>
+<span class="hero-square-carousel__item-label"><span class="hero-square-carousel__item-label-main">Jeanne</span><span class="hero-square-carousel__item-label-sub">Peony</span></span>
+</article>
+<article class="hero-square-carousel__item">
+<div class="hero-square-carousel__item-img-wrap">
+<img class="hero-square-carousel__item-img hero-square-carousel__item-img--base" src="images/carousel-square.jpg?v=1" alt="Square featured rug 8" draggable="false" style="-webkit-user-drag: none; user-select: none;">
+<img class="hero-square-carousel__item-img hero-square-carousel__item-img--hover" src="images/project-placeholder.jpg" alt="Square featured rug 8 alternate view" draggable="false" style="-webkit-user-drag: none; user-select: none;">
+</div>
+<span class="hero-square-carousel__item-label"><span class="hero-square-carousel__item-label-main">Jeanne</span><span class="hero-square-carousel__item-label-sub">Guava</span></span>
+</article>
+</div>
+</div>
+<div class="hero-square-carousel__controls" aria-hidden="false">
+<button class="hero-square-carousel__arrow hero-square-carousel__arrow--left" type="button" aria-label="Previous images"><</button>
+<button class="hero-square-carousel__arrow hero-square-carousel__arrow--right" type="button" aria-label="Next images">></button>
+</div>
+</div>
+
+<div class="hero-traditional-layout" aria-label="Traditional collage and overview">
+<div class="hero-square-carousel__extras">
+<div class="hero-square-carousel__diag-stack">
+<div class="hero-square-carousel__kees-rects">
+<div class="hero-square-carousel__kees-brown-frame">
+<img class="hero-square-carousel__kees-rect hero-square-carousel__kees-rect--brown" src="images/kees-rect-brown.svg?v=2" alt="" decoding="async" draggable="false" style="-webkit-user-drag: none; user-select: none;">
+</div>
+<img class="hero-square-carousel__kees-rect hero-square-carousel__kees-rect--yellow" src="images/kees-yellow-square.png?v=1" width="143" height="237" alt="" decoding="async" draggable="false" style="-webkit-user-drag: none; user-select: none;">
+<div id="traditional-orange-strip" class="hero-square-carousel__orange-frame">
+<img class="hero-square-carousel__kees-rect hero-square-carousel__kees-rect--orange" src="images/kees-rect-orange.svg?v=4" alt="" decoding="async" draggable="false" style="-webkit-user-drag: none; user-select: none;">
+</div>
+</div>
+</div>
+<aside class="hero-square-carousel__kees" aria-label="Collection Heritage overview">
+<p class="hero-square-carousel__kees-eyebrow">Collection</p>
+<h2 class="hero-square-carousel__kees-title">Traditional</h2>
+<p class="hero-square-carousel__kees-copy">
+Inspired by timeless Persian motifs and classic vintage designs, our Traditional
+collection brings richness, character, and enduring style into the home.
+Featuring ornate medallions, distressed detailing, and layered color palettes,
+these rugs create a warm, collected look with an heirloom-inspired feel.
+</p>
+<a class="hero-square-carousel__kees-cta" href="traditional.html">Explore Collection</a>
+</aside>
+</div>
+</div>
+
+<div class="hero-square-carousel-collections">
+<section class="hero-square-carousel__collection-two section-editorial-reference section-floral-reference" aria-label="Collection Floral details">
+<div class="hero-square-carousel__collection-two-text">
+<p class="hero-square-carousel__collection-two-eyebrow">New Fabric</p>
+<h2 class="hero-square-carousel__collection-two-title">Botanical</h2>
+<p class="hero-square-carousel__collection-two-copy">
+Inspired by classic florals and nature-driven motifs, our Botanical
+collection brings softness, charm, and timeless beauty into the home.
+Featuring vintage-inspired patterns, delicate detailing, and elegant
+color palettes, these rugs create a warm and inviting atmosphere
+with a fresh, romantic feel.
+</p>
+<a class="hero-square-carousel__collection-two-cta" href="#collection">Explore Collection</a>
+</div>
+<figure class="hero-square-carousel__collection-two-image-wrap" aria-hidden="true">
+<img class="hero-square-carousel__collection-two-image" src="images/collection-2-image-transparent.png" alt="" draggable="false" style="-webkit-user-drag: none; user-select: none;">
+<div class="hero-square-carousel__collection-two-collage-overlay" aria-hidden="true">
+<span class="hero-square-carousel__floral-block hero-square-carousel__floral-block--violet"></span>
+<span class="hero-square-carousel__floral-block hero-square-carousel__floral-block--red"></span>
+<span class="hero-square-carousel__floral-block hero-square-carousel__floral-block--pink"></span>
+<span class="hero-square-carousel__floral-block hero-square-carousel__floral-block--lavender"></span>
+</div>
+</figure>
+</section>
+<section class="hero-square-carousel__collection-three section-editorial-reference" aria-label="Collection Geo/Mod details">
+<figure class="hero-square-carousel__collection-three-image-wrap" aria-hidden="true">
+<img class="hero-square-carousel__collection-three-image" src="images/rousseau-left.png" alt="" draggable="false" style="-webkit-user-drag: none; user-select: none;">
+<div class="hero-square-carousel__collection-three-collage-overlay" aria-hidden="true">
+<span class="hero-square-carousel__geo-block hero-square-carousel__geo-block--tan"></span>
+<span class="hero-square-carousel__geo-block hero-square-carousel__geo-block--green"></span>
+<span class="hero-square-carousel__geo-block hero-square-carousel__geo-block--purple"></span>
+</div>
+</figure>
+<div class="hero-square-carousel__collection-three-text">
+<p class="hero-square-carousel__collection-three-eyebrow">Collection</p>
+<h2 class="hero-square-carousel__collection-three-title">Luxe</h2>
+<p class="hero-square-carousel__collection-three-copy">
+Sophisticated and fashion-forward, our Luxe collection blends
+elevated textures, refined neutrals, and modern glamour to create
+statement pieces with timeless appeal. Designed to bring warmth,
+elegance, and a designer-inspired feel into any space, these rugs
+feature soft palettes, subtle sheen, and richly layered details for a
+polished contemporary look.
+</p>
+<a class="hero-square-carousel__collection-three-cta" href="#collection">Explore Collection</a>
+</div>
+</section>
+<section class="hero-square-carousel__collection-four section-editorial-reference" aria-label="Collection Reni details">
+<div class="hero-square-carousel__collection-four-text">
+<p class="hero-square-carousel__collection-four-eyebrow">Collection</p>
+<h2 class="hero-square-carousel__collection-four-title">Natural</h2>
+<p class="hero-square-carousel__collection-four-copy">
+Grounded in organic textures and earthy tones, our Natural collection embraces
+relaxed living through simplicity and craftsmanship. Designed with soft neutrals,
+woven textures, and understated patterns, these rugs offer a calm, effortless
+aesthetic that complements modern and casual interiors alike.
+</p>
+<a class="hero-square-carousel__collection-four-cta" href="#collection">Explore Collection</a>
+</div>
+<figure class="hero-square-carousel__collection-four-image-wrap" aria-hidden="true">
+<img class="hero-square-carousel__collection-four-image" src="images/reni-new.png" alt="" draggable="false" style="-webkit-user-drag: none; user-select: none;">
+<div class="hero-square-carousel__collection-four-collage-overlay" aria-hidden="true">
+<span class="hero-square-carousel__hopper-block hero-square-carousel__hopper-block--sand"></span>
+<span class="hero-square-carousel__hopper-block hero-square-carousel__hopper-block--blue"></span>
+<span class="hero-square-carousel__hopper-block hero-square-carousel__hopper-block--magenta"></span>
+</div>
+</figure>
+</section>
+<section class="hero-square-carousel__collection-five section-editorial-reference" aria-label="Collection Matisse details">
+<figure class="hero-square-carousel__collection-five-image-wrap" aria-hidden="true">
+<img class="hero-square-carousel__collection-five-image" src="images/matisse.png" alt="" draggable="false" style="-webkit-user-drag: none; user-select: none;">
+<div class="hero-square-carousel__collection-five-collage-overlay" aria-hidden="true">
+<span class="hero-square-carousel__matisse-block hero-square-carousel__matisse-block--blue"></span>
+<span class="hero-square-carousel__matisse-block hero-square-carousel__matisse-block--pink"></span>
+<span class="hero-square-carousel__matisse-block hero-square-carousel__matisse-block--periwinkle"></span>
+</div>
+</figure>
+<div class="hero-square-carousel__collection-five-text">
+<p class="hero-square-carousel__collection-five-eyebrow">Collection</p>
+<h2 class="hero-square-carousel__collection-five-title">Prints</h2>
+<p class="hero-square-carousel__collection-five-copy">
+A selection of print and textile designs exploring color, ornament, florals, folk motifs, and decorative pattern through both structured and painterly approaches. These works span editorial concepts, production-ready repeats, and surface explorations developed across home and textile applications.
+</p>
+<a class="hero-square-carousel__collection-five-cta" href="#collection">Explore Collection</a>
+</div>
+</section>
+</div>
+</section>
+
+<!-- ========== FULL-SCREEN NAV OVERLAY ========== -->
+<nav class="nav-overlay" id="navOverlay" aria-hidden="true">
+<button class="nav-overlay__close" id="navClose" type="button" aria-label="Close menu">✕</button>
+<ul class="nav-overlay__list">
+<li><a href="collections.html">Collection</a></li>
+<li><a href="about.html">About</a></li>
+<li><a href="about.html">Contact</a></li>
+</ul>
+</nav>
+
+<!-- ========== COLLECTION ========== -->
+<section id="collection" class="section collection" aria-hidden="true" style="height:0; min-height:0; margin:0; padding:0;"></section>
+
+<section id="contact" class="milton-contact-footer" aria-label="Contact details">
+<div class="milton-contact-footer__inner">
+<p class="milton-contact-footer__mark">
+<img class="milton-contact-footer__mark-img" src="images/v_123.png" alt="v123" decoding="async" draggable="false" style="-webkit-user-drag: none; user-select: none;">
+</p>
+<a class="milton-contact-footer__line" href="mailto:info@miltontextiles.com">info@miltontextiles.com</a>
+<p class="milton-contact-footer__line"><a href="#home">Instagram</a><span aria-hidden="true">•</span><a href="collections.html">Pinterest</a></p>
+<p class="milton-contact-footer__line">Made in the USA</p>
+<p class="milton-contact-footer__line">Site by G&amp;W</p>
+<p class="milton-contact-footer__copyright">All Rights Reserved &copy; <span id="year"></span> Milton Textiles</p>
+</div>
+</section>
+<script src="js/image-protect.js?v=1"></script>
+<script src="js/main.1715.js"></script>
+<script>
+(function () {
+	const blocks = [
+		{
+			root: '.hero-square-carousel__kees',
+			cta: '.hero-square-carousel__kees-cta',
+			title: '.hero-square-carousel__kees-title',
+			blurb: '.hero-square-carousel__kees-copy',
+		},
+		{
+			root: '.hero-square-carousel__collection-two-text',
+			cta: '.hero-square-carousel__collection-two-cta',
+			title: '.hero-square-carousel__collection-two-title',
+			blurb: '.hero-square-carousel__collection-two-copy',
+		},
+		{
+			root: '.hero-square-carousel__collection-three-text',
+			cta: '.hero-square-carousel__collection-three-cta',
+			title: '.hero-square-carousel__collection-three-title',
+			blurb: '.hero-square-carousel__collection-three-copy',
+		},
+		{
+			root: '.hero-square-carousel__collection-four-text',
+			cta: '.hero-square-carousel__collection-four-cta',
+			title: '.hero-square-carousel__collection-four-title',
+			blurb: '.hero-square-carousel__collection-four-copy',
+		},
+		{
+			root: '.hero-square-carousel__collection-five-text',
+			cta: '.hero-square-carousel__collection-five-cta',
+			title: '.hero-square-carousel__collection-five-title',
+			blurb: '.hero-square-carousel__collection-five-copy',
+		},
+	];
+
+	const normalize = (text) => String(text || '').replace(/\s+/g, ' ').trim();
+
+	blocks.forEach((block) => {
+		const rootEl = document.querySelector(block.root);
+		if (!rootEl) return;
+		const ctaEl = rootEl.querySelector(block.cta);
+		const titleEl = rootEl.querySelector(block.title);
+		const blurbEl = rootEl.querySelector(block.blurb);
+		if (!ctaEl || !titleEl || !blurbEl) return;
+
+		ctaEl.addEventListener('click', (event) => {
+			event.preventDefault();
+			const params = new URLSearchParams();
+			params.set('collectionTitle', normalize(titleEl.textContent));
+			params.set('collectionBlurb', normalize(blurbEl.textContent));
+			window.location.href = `traditional.html?${params.toString()}`;
+		});
+	});
+})();
+</script>
+
+</body>
+</html>

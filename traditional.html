@@ -225,11 +225,11 @@ visibility: hidden !important;
 <header class="topbar" id="topbar">
 <nav class="topbar__nav-left" aria-label="Work">
 <a href="index.html#home" class="topbar__inquire">Rugs</a>
-<a href="index.html#collection" class="topbar__inquire">Collections</a>
+<a href="collections.html" class="topbar__inquire">Collections</a>
 </nav>
 <nav class="topbar__nav-right" aria-label="Site links">
 <a href="about.html" class="topbar__inquire">About</a>
-<a href="contact.html" class="topbar__inquire">Contact</a>
+<a href="about.html" class="topbar__inquire">Contact</a>
 <a href="#contact" class="topbar__inquire topbar__resume-link">Resume</a>
 </nav>
 <button class="hamburger topbar__hamburger" id="hamburger" type="button" aria-label="Open menu" aria-controls="navOverlay" aria-expanded="false">
@@ -269,7 +269,7 @@ these rugs create a warm, collected look with an heirloom-inspired feel.
 <div class="traditional-sequence__viewport">
 <div class="traditional-sequence__row traditional-sequence__row--top">
 <figure class="traditional-sequence__card">
-<a class="traditional-sequence__link" href="hopscotch-clover.html" data-inline-detail="hopscotch" aria-label="Open Hopscotch Clover page">
+<a class="traditional-sequence__link" href="about.html" data-inline-detail="hopscotch" aria-label="Open About Me page">
 <div class="traditional-sequence__media">
 <img class="traditional-sequence__img traditional-sequence__img--base" src="images/SquiggleBorderSeaweedRug_2000x.jpg" alt="Hopscotch Clover swatch" decoding="async" draggable="false" style="-webkit-user-drag: none; user-select: none;">
 <img class="traditional-sequence__img traditional-sequence__img--hover" src="images/SquiggleBorderSoftClayRug_2000x.jpg.webp" alt="" decoding="async" draggable="false" style="-webkit-user-drag: none; user-select: none;">
@@ -379,17 +379,17 @@ these rugs create a warm, collected look with an heirloom-inspired feel.
 <p class="traditional-intro-copy__line">HORIZON SOL <span aria-hidden="true">|</span> HERITAGE &amp; HEARTH <span aria-hidden="true">|</span> LEGACY HOME</p>
 </div>
 <div class="traditional-intro-links" aria-label="Collection navigation links">
-<a href="index.html#collection" class="traditional-intro-links__link traditional-intro-links__link--back">Back To Collections</a>
-<a href="index.html#collection" class="traditional-intro-links__link traditional-intro-links__link--botanicals">Botanicals</a>
+<a href="collections.html" class="traditional-intro-links__link traditional-intro-links__link--back">Back To Collections</a>
+<a href="collections.html" class="traditional-intro-links__link traditional-intro-links__link--botanicals">Botanicals</a>
 </div>
 </section>
 
 <nav class="nav-overlay" id="navOverlay" aria-hidden="true">
 <button class="nav-overlay__close" id="navClose" type="button" aria-label="Close menu">✕</button>
 <ul class="nav-overlay__list">
-<li><a href="index.html#collection">Collection</a></li>
+<li><a href="collections.html">Collection</a></li>
 <li><a href="about.html">About</a></li>
-<li><a href="contact.html">Contact</a></li>
+<li><a href="about.html">Contact</a></li>
 </ul>
 </nav>
 
@@ -399,7 +399,7 @@ these rugs create a warm, collected look with an heirloom-inspired feel.
 <img class="milton-contact-footer__mark-img" src="images/v_123.png" alt="v123" decoding="async" draggable="false" style="-webkit-user-drag: none; user-select: none;">
 </p>
 <a class="milton-contact-footer__line" href="mailto:info@miltontextiles.com">info@miltontextiles.com</a>
-<p class="milton-contact-footer__line"><a href="index.html#home">Instagram</a><span aria-hidden="true">•</span><a href="index.html#collection">Pinterest</a></p>
+<p class="milton-contact-footer__line"><a href="index.html#home">Instagram</a><span aria-hidden="true">•</span><a href="collections.html">Pinterest</a></p>
 <p class="milton-contact-footer__line">Made in the USA</p>
 <p class="milton-contact-footer__line">Site by G&amp;W</p>
 <p class="milton-contact-footer__copyright">All Rights Reserved &copy; <span id="year"></span> Milton Textiles</p>
@@ -409,6 +409,124 @@ these rugs create a warm, collected look with an heirloom-inspired feel.
 <script src="js/image-protect.js?v=1"></script>
 <script src="js/main.1714.js"></script>
 <script>
+const COLLECTION_META = {
+  traditional: {
+    title: 'Traditional',
+    blurb:
+      'Inspired by timeless Persian motifs and classic vintage designs, our Traditional collection brings richness, character, and enduring style into the home. Featuring ornate medallions, distressed detailing, and layered color palettes, these rugs create a warm, collected look with an heirloom-inspired feel.',
+  },
+  botanical: {
+    title: 'Botanical',
+    blurb:
+      'Inspired by classic florals and nature-driven motifs, our Botanical collection brings softness, charm, and timeless beauty into the home. Featuring vintage-inspired patterns, delicate detailing, and elegant color palettes, these rugs create a warm and inviting atmosphere with a fresh, romantic feel.',
+  },
+  luxe: {
+    title: 'Luxe',
+    blurb:
+      'Sophisticated and fashion-forward, our Luxe collection blends elevated textures, refined neutrals, and modern glamour to create statement pieces with timeless appeal. Designed to bring warmth, elegance, and a designer-inspired feel into any space, these rugs feature soft palettes, subtle sheen, and richly layered details for a polished contemporary look.',
+  },
+  natural: {
+    title: 'Natural',
+    blurb:
+      'Grounded in organic textures and earthy tones, our Natural collection embraces relaxed living through simplicity and craftsmanship. Designed with soft neutrals, woven textures, and understated patterns, these rugs offer a calm, effortless aesthetic that complements modern and casual interiors alike.',
+  },
+  prints: {
+    title: 'Prints',
+    blurb:
+      'A selection of print and textile designs exploring color, ornament, florals, folk motifs, and decorative pattern through both structured and painterly approaches. These works span editorial concepts, production-ready repeats, and surface explorations developed across home and textile applications.',
+  },
+};
+
+const COLLECTION_LINK_MAP = {
+  botanical: {
+    leftLabel: 'Traditional Collection',
+    leftTarget: 'traditional',
+    rightLabel: 'Luxe',
+    rightTarget: 'luxe',
+  },
+  luxe: {
+    leftLabel: 'Botanicals',
+    leftTarget: 'botanical',
+    rightLabel: 'Natural',
+    rightTarget: 'natural',
+  },
+  natural: {
+    leftLabel: 'Luxe',
+    leftTarget: 'luxe',
+    rightLabel: 'Prints',
+    rightTarget: 'prints',
+  },
+  prints: {
+    leftLabel: 'Natural',
+    leftTarget: 'natural',
+    rightLabel: 'Traditional',
+    rightTarget: 'traditional',
+  },
+  traditional: {
+    leftLabel: 'Prints',
+    leftTarget: 'prints',
+    rightLabel: 'Botanicals',
+    rightTarget: 'botanical',
+  },
+};
+
+function normalizeCollectionKey(value) {
+  const normalized = String(value || '').trim().toLowerCase();
+  if (normalized === 'botanicals') return 'botanical';
+  return normalized;
+}
+
+function buildCollectionHref(collectionKey) {
+  const meta = COLLECTION_META[collectionKey];
+  if (!meta) return 'collections.html';
+  const params = new URLSearchParams();
+  params.set('collectionTitle', meta.title);
+  params.set('collectionBlurb', meta.blurb);
+  return `traditional.html?${params.toString()}`;
+}
+
+function applyCollectionNavigationLinks(collectionKey) {
+  const mapping = COLLECTION_LINK_MAP[collectionKey];
+  if (!mapping) return;
+  const leftLink = document.querySelector('.traditional-intro-links__link--back');
+  const rightLink = document.querySelector('.traditional-intro-links__link--botanicals');
+  if (leftLink) {
+    leftLink.textContent = mapping.leftLabel;
+    leftLink.setAttribute('href', buildCollectionHref(mapping.leftTarget));
+  }
+  if (rightLink) {
+    rightLink.textContent = mapping.rightLabel;
+    rightLink.setAttribute('href', buildCollectionHref(mapping.rightTarget));
+  }
+}
+
+function applyCollectionPayloadFromQuery() {
+  const params = new URLSearchParams(window.location.search);
+  const incomingTitle = (params.get('collectionTitle') || '').trim();
+  const incomingBlurb = (params.get('collectionBlurb') || '').trim();
+  const titleEl = document.querySelector('.hero-square-carousel__kees-title');
+  const blurbEl = document.querySelector('.hero-square-carousel__kees-copy');
+  const collectionSubEls = Array.from(
+    document.querySelectorAll('.hero-follow-image__sub, .traditional-intro-copy__sub')
+  );
+  if (incomingTitle && titleEl) {
+    titleEl.textContent = incomingTitle;
+  }
+  if (incomingBlurb && blurbEl) {
+    blurbEl.textContent = incomingBlurb;
+  }
+  if (incomingTitle && collectionSubEls.length) {
+    const subLabel = `${incomingTitle.toLowerCase()} collection`;
+    collectionSubEls.forEach((el) => {
+      el.textContent = subLabel;
+    });
+  }
+  const currentKey = normalizeCollectionKey(incomingTitle || (titleEl ? titleEl.textContent : 'traditional'));
+  applyCollectionNavigationLinks(currentKey);
+}
+
+applyCollectionPayloadFromQuery();
+
 function toggleHopscotchPanel() {
   const panel = document.querySelector('.traditional-inline-detail');
   if (!panel) return;
@@ -444,6 +562,7 @@ function toggleHopscotchPanel() {
 const detailEntryLinks = Array.from(
   document.querySelectorAll('.traditional-sequence__row--top .traditional-sequence__link')
 ).slice(0, 6);
+const detailSequenceRowTop = document.querySelector('.traditional-sequence__row--top');
 const detailImageUrls = detailEntryLinks
   .map((link) => link.querySelector('.traditional-sequence__img--base'))
   .map((img) => (img ? img.getAttribute('src') : ''))
@@ -466,6 +585,7 @@ const detailSectionKeys = ['horizon', 'heritage', 'legacy'];
 const detailLeftPanel = document.querySelector('.traditional-inline-detail .split__rugs-detail-panel--left');
 const diamonds = Array.from(document.querySelectorAll('.traditional-inline-detail .detail-diamond'));
 const cycleLabels = Array.from(document.querySelectorAll('.traditional-inline-detail .detail-cycle-label'));
+const collectionSubtagItems = Array.from(document.querySelectorAll('.traditional-copy-block__subtag-item'));
 const detailPageCount = diamonds.length || detailImageUrls.length;
 const detailImageSlotsPerCycle = Math.max(1, detailPageCount - 1);
 const detailSectionCount = cycleLabels.length || 1;
@@ -540,19 +660,28 @@ if (detailArrowRight) {
   detailArrowRight.addEventListener('click', showNextDetailImage);
 }
 
-detailEntryLinks.forEach((link, linkIndex) => {
-  link.addEventListener('click', function (e) {
+if (detailSequenceRowTop) {
+  detailSequenceRowTop.addEventListener('click', function (e) {
+    const link = e.target.closest('.traditional-sequence__link');
+    if (!link || !detailSequenceRowTop.contains(link)) return;
     e.preventDefault();
-    const startImageIndex = Math.max(0, Math.min(linkIndex, detailImageUrls.length - 1));
+    const baseImg = link.querySelector('.traditional-sequence__img--base');
+    const baseSrc = baseImg ? baseImg.getAttribute('src') : '';
+    const mappedIndex = detailImageUrls.indexOf(baseSrc);
+    const startImageIndex = Math.max(0, mappedIndex);
     const panelIsVisible = detailPanel && detailPanel.classList.contains('is-visible');
     if (!panelIsVisible) {
       toggleHopscotchPanel();
     }
     detailImageStartIndex = startImageIndex;
-    const baseSectionStep = detailCycleIndex * detailPageCount;
+    const activeSubtagItem = collectionSubtagItems.find((item) => item.classList.contains('is-active'));
+    const activeSubtagKey = (activeSubtagItem && activeSubtagItem.dataset.collectionKey) || '';
+    const activeSectionIndex = detailSectionKeys.indexOf(activeSubtagKey);
+    const targetSectionIndex = activeSectionIndex >= 0 ? activeSectionIndex : detailCycleIndex;
+    const baseSectionStep = targetSectionIndex * detailPageCount;
     setDetailState(baseSectionStep);
   });
-});
+}
 
 setDetailState(0);
 </script>

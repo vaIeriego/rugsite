@@ -4582,6 +4582,7 @@ body.page-traditional .traditional-intro-copy__line {
   color: #ffffff;
   white-space: nowrap;
   justify-content: center;
+  visibility: hidden;
 }
 
 body.page-traditional .traditional-intro-copy__line span {
