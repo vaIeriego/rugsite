@@ -1731,6 +1731,7 @@ const mainHeroSplit = document.querySelector(
 const preRect = document.querySelector(".contact__pre-rect");
 const heroTitle = document.getElementById("heroTitle");
 const ENABLE_HERO_TITLE_SCROLL_ANIMATION = true;
+const IS_COLLECTIONS_PAGE = document.body.classList.contains("page-collections");
 const IS_TRADITIONAL_PAGE = document.body.classList.contains("page-traditional");
 const TRADITIONAL_NAV_START_Y = 1;
 const TRADITIONAL_NAV_RAMP_PX = 30;
@@ -2171,6 +2172,16 @@ if (
         titleRect.top < navRect.bottom &&
         titleRect.right > navRect.left &&
         titleRect.left < navRect.right;
+      if (IS_COLLECTIONS_PAGE) {
+        floatingTitle.classList.toggle("is-dark", !overlapsNav);
+        floatingTitle.style.setProperty(
+          "color",
+          overlapsNav ? "#ffffff" : "#1c1b18",
+          "important"
+        );
+        floatingTitle.classList.remove("is-hidden");
+        return;
+      }
       const detailPageTitleDark = document.body.classList.contains("page-hopscotch-detail");
       const forceDark = detailPageTitleDark || (whiteNavActiveForColor && overlapsNav);
       floatingTitle.classList.toggle("is-dark", forceDark);

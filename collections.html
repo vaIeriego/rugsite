@@ -29,13 +29,64 @@ visibility: hidden !important;
 }
 </style>
 <style>
-body.page-collections .split,
 body.page-collections #contact {
 display: none !important;
 }
 
+body.page-collections .topbar {
+background: transparent !important;
+box-shadow: none !important;
+}
+
+body.page-collections .topbar::before {
+background: #000000 !important;
+opacity: var(--hero-nav-fade-progress) !important;
+}
+
+body.page-collections .topbar .topbar__inquire,
+body.page-collections .topbar:not(.is-solid):not(.nav-sheet-visible) .topbar__inquire {
+color: #1c1b18 !important;
+}
+
+body.page-collections .topbar .hamburger__line,
+body.page-collections .topbar:not(.is-solid):not(.nav-sheet-visible) .hamburger__line {
+background-color: #1c1b18 !important;
+}
+
+body.page-collections .topbar.is-solid .topbar__inquire,
+body.page-collections .topbar.nav-sheet-visible .topbar__inquire {
+color: #ffffff !important;
+}
+
+body.page-collections .topbar.is-solid .hamburger__line,
+body.page-collections .topbar.nav-sheet-visible .hamburger__line {
+background-color: #ffffff !important;
+}
+
+body.page-collections .hero-title-float {
+color: #1c1b18 !important;
+}
+
+body.page-collections .split__rugs {
+display: none !important;
+}
+
+body.page-collections .split {
+background: transparent !important;
+animation: none !important;
+height: 120px !important;
+min-height: 120px !important;
+}
+
+body.page-collections .hero-follow-image__mark,
+body.page-collections .hero-follow-image__sub,
+body.page-collections .hero-follow-image__contact,
+body.page-collections .hero-square-carousel {
+display: none !important;
+}
+
 body.page-collections .hero-follow-image {
-margin-top: 118px;
+margin-top: 0;
 }
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -43,7 +94,7 @@ margin-top: 118px;
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Montserrat:wght@300;400;500;700&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/styles.1740.css">
 </head>
-<body class="page-home page-collections">
+<body class="page-home page-traditional page-collections">
 
 <!-- ========== FIXED TOP BAR ========== -->
 <header class="topbar" id="topbar">
