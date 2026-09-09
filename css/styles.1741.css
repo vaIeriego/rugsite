@@ -2765,6 +2765,12 @@ body.olive-follow-active .contact__split-right {
   opacity: 1;
 }
 
+/* Keep parallax transform alive on the traditional collection bottom section. */
+body.page-traditional .hero-follow-image--traditional-intro.scroll-reveal.scroll-reveal-no-lift {
+  transform: translate3d(0, var(--mid-panel-parallax-y, 0px), 0) !important;
+  will-change: transform;
+}
+
 body.page-traditional .traditional-post-hero-reveal {
   opacity: 0;
   transform: translate3d(0, 60px, 0);
@@ -4229,14 +4235,17 @@ body.page-home .milton-contact-footer {
   min-height: clamp(180px, 44vw, 360px);
   margin-top: 30px;
   background: #aabcbc;
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   padding: clamp(70px, 9vw, 120px) 24px;
+  box-sizing: border-box;
 }
 
 body.page-home .milton-contact-footer__inner {
   text-align: center;
   color: #121212;
+  margin: 0 auto;
 }
 
 body.page-home .milton-contact-footer__mark {
@@ -4249,14 +4258,14 @@ body.page-home .milton-contact-footer__mark {
 
 body.page-home .milton-contact-footer__mark-img {
   display: block;
-  width: clamp(30px, calc((3.2vw - 3px) * 0.9), 48px);
+  width: clamp(27.6px, calc((3.2vw - 3px) * 0.9 * 0.92), 44.16px);
   height: auto;
   margin: 0 auto;
 }
 
 body.page-home .milton-contact-footer__line {
   margin: 0;
-  font-size: calc(clamp(0.95rem, 1.2vw, 1.36rem) - 6pt);
+  font-size: calc(clamp(0.95rem, 1.2vw, 1.36rem) - 6pt - 4px + 1.5px);
   letter-spacing: 0.16em;
   text-transform: uppercase;
   line-height: 1.85;
@@ -4276,7 +4285,7 @@ body.page-home .milton-contact-footer__line span {
 
 body.page-home .milton-contact-footer__copyright {
   margin: 4px 0 0;
-  font-size: calc(clamp(0.95rem, 1.17vw, 1.28rem) - 6pt);
+  font-size: calc(clamp(0.95rem, 1.17vw, 1.28rem) - 6pt - 4px + 1.5px);
   letter-spacing: 0.16em;
   text-transform: uppercase;
   line-height: 1.8;
@@ -4508,6 +4517,14 @@ body.page-traditional .traditional-mid-panel {
   align-items: center;
   justify-content: center;
   background: transparent;
+  overflow: visible;
+}
+
+body.page-traditional .traditional-mid-panel__rect,
+body.page-traditional .hero-follow-image--traditional-intro {
+  --mid-panel-parallax-y: 0px;
+  transform: translate3d(0, var(--mid-panel-parallax-y), 0);
+  will-change: transform;
 }
 
 body.page-traditional .traditional-mid-panel__rect {
@@ -4515,6 +4532,14 @@ body.page-traditional .traditional-mid-panel__rect {
   height: 660px;
   background: #d8d8d8;
   flex-shrink: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.page-traditional .traditional-mid-panel__rect,
+  body.page-traditional .hero-follow-image--traditional-intro {
+    transform: none;
+    will-change: auto;
+  }
 }
 
 body.page-traditional .hero-follow-image--traditional-intro {
@@ -4717,7 +4742,10 @@ body.page-traditional .traditional-intro-links__link:focus-visible {
 
 body.page-traditional .milton-contact-footer {
   margin-top: 0;
-  padding-top: 0;
+  padding: clamp(70px, 9vw, 120px) 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 body.page-traditional .traditional-room-flood {
@@ -4786,6 +4814,7 @@ body.page-traditional .traditional-copy-block {
   margin-top: 140px;
   margin-bottom: 10px;
   padding: 0 20px 0;
+  scroll-margin-top: 88px;
 }
 
 /* Keep traditional copy box and carousel arrows fixed; no scroll-linked lift. */
@@ -5554,6 +5583,30 @@ body.page-traditional .traditional-sequence__controls {
 .project-split__nav-link:hover,
 .project-split__nav-link:focus-visible {
   color: #111;
+}
+
+/* Soft rise when split-slideshow elements scroll into view. */
+body.page-traditional .project-split-rise {
+  opacity: 0;
+  transform: translate3d(0, 40px, 0);
+  transition:
+    opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--project-split-rise-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+body.page-traditional .project-split-rise.is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.page-traditional .project-split-rise {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
 }
 
 @media (max-width: 900px) {

@@ -26,6 +26,12 @@ const isRefreshLikeLoad = !!(
   navEntry &&
   (navEntry.type === "reload" || navEntry.type === "back_forward")
 );
+const START_AT_COLLECTION = document.documentElement.classList.contains(
+  "start-at-collection"
+);
+if (START_AT_COLLECTION && document.body) {
+  document.body.classList.add("start-at-collection", "nav-scroll-hydrated");
+}
 try {
   if ("scrollRestoration" in window.history) {
     window.history.scrollRestoration = "manual";
@@ -219,6 +225,23 @@ const initTraditionalCopyBlockWaterfallReveal = () => {
 
   textBlock.classList.remove("fixed-rise-reveal", "scroll-reveal", "is-revealed");
   textBlock.style.removeProperty("--reveal-delay");
+
+  // Slideshow pagination landings use the text→images entrance fade instead.
+  if (START_AT_COLLECTION) {
+    [title, bodyCopy, ...lineTargets].forEach((node) => {
+      if (!node) return;
+      node.classList.remove(
+        "traditional-body-waterfall",
+        "traditional-copy-main-rise",
+        "traditional-copy-line-reveal",
+        "traditional-copy-line-slow-rise",
+        "is-revealed"
+      );
+      node.style.removeProperty("--traditional-main-delay");
+      node.style.removeProperty("--traditional-line-delay");
+    });
+    return;
+  }
 
   if (title) {
     title.classList.remove(
@@ -415,6 +438,71 @@ const initFixedOneShotReveals = () => {
   window.addEventListener("load", revealVisibleNow, { once: true });
 };
 
+const initProjectSplitRiseReveal = () => {
+  if (!document.body.classList.contains("page-traditional")) return;
+  const root = document.getElementById("projectSplit");
+  if (!root) return;
+
+  // Chrome only: left header labels, pager arrows, and project links.
+  const targets = [
+    root.querySelector(".project-split__detail-chrome .detail-cycle-labels"),
+    root.querySelector(".project-split__pager"),
+    root.querySelector(".project-split__nav"),
+  ].filter(Boolean);
+
+  if (!targets.length) return;
+
+  targets.forEach((node) => {
+    node.classList.add("project-split-rise");
+    node.style.setProperty("--project-split-rise-delay", "0ms");
+  });
+
+  const revealAll = () => {
+    targets.forEach((node) => {
+      if (node) node.classList.add("is-revealed");
+    });
+  };
+
+  const isSectionInView = () => {
+    const rect = root.getBoundingClientRect();
+    return (
+      rect.top <= window.innerHeight * 0.9 &&
+      rect.bottom >= window.innerHeight * 0.06
+    );
+  };
+
+  const revealVisibleNow = () => {
+    if (targets.every((node) => node.classList.contains("is-revealed"))) return;
+    if (isSectionInView()) revealAll();
+  };
+
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reducedMotion || !("IntersectionObserver" in window)) {
+    revealAll();
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    (entries, io) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        revealAll();
+        io.disconnect();
+      });
+    },
+    {
+      threshold: 0.12,
+      rootMargin: "0px 0px -6% 0px",
+    }
+  );
+
+  observer.observe(root);
+  revealVisibleNow();
+  window.addEventListener("scroll", revealVisibleNow, { passive: true });
+  window.addEventListener("resize", revealVisibleNow, { passive: true });
+  window.addEventListener("load", revealVisibleNow, { once: true });
+};
+
 const bindTraditionalRouteExitFade = () => {
   if (document.body.classList.contains("page-traditional")) return;
   const traditionalCta = document.querySelector(
@@ -439,9 +527,108 @@ const bindTraditionalRouteExitFade = () => {
   });
 };
 
+const initCollectionEntranceFade = () => {
+  if (!START_AT_COLLECTION) return;
+  if (!document.body.classList.contains("page-traditional")) return;
+
+  const prefersReducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+  // Text: start at 1/5s, fade for 3s. Images: 1.5s sooner than text-fade midpoint, also 3s.
+  const TEXT_FADE_DELAY_SEC = 0.2;
+  const FADE_DURATION_SEC = 3;
+  const IMAGE_FADE_DELAY_SEC = Math.max(
+    0,
+    TEXT_FADE_DELAY_SEC + FADE_DURATION_SEC / 2 - 1.5
+  );
+
+  const textGroup = document.querySelector(
+    ".traditional-copy-block .hero-square-carousel__kees"
+  );
+  const viewport = document.querySelector(".traditional-sequence__viewport");
+
+  // Cards stay fully opaque; cover overlay fades away so shift motion stays smooth.
+  const lockCardsOpaque = () => {
+    document.querySelectorAll(".traditional-sequence__card").forEach((card) => {
+      card.classList.add("is-visible");
+      card.dataset.dominoRevealed = "true";
+      card.classList.remove(
+        "traditional-card-reveal",
+        "collection-entrance-fade",
+        "is-revealed"
+      );
+      card.style.setProperty("--traditional-domino-delay", "0ms");
+    });
+  };
+  lockCardsOpaque();
+
+  if (textGroup) {
+    textGroup.classList.add("collection-entrance-fade");
+    textGroup.style.setProperty(
+      "--collection-entrance-fade-delay",
+      prefersReducedMotion ? "0s" : `${TEXT_FADE_DELAY_SEC}s`
+    );
+  }
+
+  if (viewport) {
+    viewport.style.setProperty(
+      "--collection-entrance-fade-delay",
+      prefersReducedMotion ? "0s" : `${IMAGE_FADE_DELAY_SEC}s`
+    );
+  }
+
+  window.__collectionImageFadeDelayMs = prefersReducedMotion
+    ? 0
+    : Math.round(IMAGE_FADE_DELAY_SEC * 1000);
+  window.__lockCollectionEntranceCards = lockCardsOpaque;
+
+  const armTextReveal = () => {
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => {
+        if (textGroup) textGroup.classList.add("is-revealed");
+      });
+    });
+  };
+
+  // Image cover lifts only after the carousel track is sized and base images are
+  // decoded — avoids blocky pops from layout reflow or late-loading JPEGs.
+  const armImageReveal = (onArmed) => {
+    if (!viewport || viewport.classList.contains("is-revealed")) {
+      if (typeof onArmed === "function") onArmed();
+      return;
+    }
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => {
+        viewport.classList.add("is-revealed");
+        const clearCover = () => {
+          viewport.classList.add("is-reveal-done");
+        };
+        window.setTimeout(
+          clearCover,
+          (IMAGE_FADE_DELAY_SEC + FADE_DURATION_SEC) * 1000 + 120
+        );
+        if (typeof onArmed === "function") onArmed();
+      });
+    });
+  };
+
+  window.__armCollectionImageEntrance = armImageReveal;
+
+  if (prefersReducedMotion) {
+    if (textGroup) textGroup.classList.add("is-revealed");
+    if (viewport) {
+      viewport.classList.add("is-revealed", "is-reveal-done");
+    }
+    return;
+  }
+
+  armTextReveal();
+};
+
 startTraditionalEntryFade();
 lockTraditionalScrollRevealTargets();
 initTraditionalCopyBlockWaterfallReveal();
+initCollectionEntranceFade();
 bindTraditionalRouteExitFade();
 
 const initTraditionalPinnedRowShift = () => {
@@ -498,6 +685,7 @@ const initTraditionalPinnedRowShift = () => {
   let initialCardIntroDone = false;
   let detailPanelOpen = false;
   let pendingSyncLogicalIndexes = [];
+  let entranceShiftActive = START_AT_COLLECTION;
   const SECTION_SHIFT_DURATION_MS = 3200;
   const SECTION_SHIFT_START_DELAY_MS = 220;
   const SHIFT_SETTLE_EPSILON = 0.08;
@@ -513,7 +701,7 @@ const initTraditionalPinnedRowShift = () => {
   };
 
   const scheduleAutoShift = () => {
-    if (detailPanelOpen) return;
+    if (detailPanelOpen || entranceShiftActive) return;
     clearAutoShiftTimer();
     autoShiftTimer = window.setTimeout(() => {
       autoShiftTimer = 0;
@@ -531,7 +719,7 @@ const initTraditionalPinnedRowShift = () => {
 
   const revealVisibleCards = () => {
     if (!activeCards.length) return;
-    if (prefersReducedMotionSimple) {
+    if (START_AT_COLLECTION || prefersReducedMotionSimple) {
       activeCards.forEach((card) => {
         card.classList.add("is-visible");
         card.dataset.dominoRevealed = "true";
@@ -588,6 +776,7 @@ const initTraditionalPinnedRowShift = () => {
   };
 
   const requestReveal = () => {
+    if (entranceShiftActive) return;
     if (revealRafId) return;
     revealRafId = window.requestAnimationFrame(() => {
       revealRafId = 0;
@@ -669,11 +858,19 @@ const initTraditionalPinnedRowShift = () => {
       card.style.width = `${cardWidth}px`;
       card.style.flex = `0 0 ${cardWidth}px`;
       card.style.setProperty("--square-size", `${cardWidth}px`);
-      card.classList.add("traditional-card-reveal");
-      if (card.dataset.dominoRevealed === "true") {
+      if (START_AT_COLLECTION) {
+        // Pagination landing: no per-card opacity pop — cover wash handles reveal.
+        card.classList.remove("traditional-card-reveal");
         card.classList.add("is-visible");
+        card.dataset.dominoRevealed = "true";
+        card.style.setProperty("--traditional-domino-delay", "0ms");
       } else {
-        card.classList.remove("is-visible");
+        card.classList.add("traditional-card-reveal");
+        if (card.dataset.dominoRevealed === "true") {
+          card.classList.add("is-visible");
+        } else {
+          card.classList.remove("is-visible");
+        }
       }
       const isSectionStart = index > 0 && index % SQUARES_PER_SECTION === 0;
       card.classList.toggle("traditional-sequence__card--section-start", isSectionStart);
@@ -770,6 +967,9 @@ const initTraditionalPinnedRowShift = () => {
         return;
       }
 
+      if (entranceShiftActive) {
+        entranceShiftActive = false;
+      }
       scheduleAutoShift();
     }
   };
@@ -781,6 +981,34 @@ const initTraditionalPinnedRowShift = () => {
   };
 
   setupTrack();
+  if (typeof window.__lockCollectionEntranceCards === "function") {
+    window.__lockCollectionEntranceCards();
+  }
+
+  const waitForCarouselImages = () => {
+    const imgs = Array.from(
+      scrollRow.querySelectorAll(".traditional-sequence__img--base")
+    );
+    if (!imgs.length) return Promise.resolve();
+    return Promise.all(
+      imgs.map((img) => {
+        const decodeSafe = () =>
+          typeof img.decode === "function"
+            ? img.decode().catch(() => undefined)
+            : Promise.resolve();
+        if (img.complete) return decodeSafe();
+        return new Promise((resolve) => {
+          const done = () => {
+            img.removeEventListener("load", done);
+            img.removeEventListener("error", done);
+            decodeSafe().then(resolve);
+          };
+          img.addEventListener("load", done);
+          img.addEventListener("error", done);
+        });
+      })
+    );
+  };
 
   const moveToPhysicalIndex = (nextIndex) => {
     if (!physicalAnchorsPx.length) return;
@@ -926,6 +1154,54 @@ const initTraditionalPinnedRowShift = () => {
       // Right arrow: move squares visually to the left.
       moveNextLooping();
     });
+  }
+
+  // Slideshow pagination only: start from Legacy so the mid-fade shift
+  // arrives on Horizon Sol (cover lifts during that transition).
+  if (START_AT_COLLECTION) {
+    const imageFadeDelayMs =
+      typeof window.__collectionImageFadeDelayMs === "number"
+        ? window.__collectionImageFadeDelayMs
+        : 200;
+    const horizonLogicalIndex = Math.max(0, getLogicalIndexForKey("horizon"));
+    // Previous logical section in the loop (Legacy) so moveNext lands on Horizon.
+    const entranceFromIndex = LOGICAL_SECTION_COUNT - 1;
+
+    const beginEntranceMotion = () => {
+      const startShiftWithFade = () => {
+        if (prefersReducedMotionSimple) {
+          jumpToPhysicalIndex(horizonLogicalIndex);
+          entranceShiftActive = false;
+          if (scrollViewport) {
+            scrollViewport.classList.add("is-revealed", "is-reveal-done");
+          }
+          scheduleAutoShift();
+          return;
+        }
+
+        jumpToPhysicalIndex(entranceFromIndex);
+        clearAutoShiftTimer();
+        window.setTimeout(() => {
+          entranceShiftActive = true;
+          initialCardIntroDone = true;
+          moveNextLooping();
+        }, imageFadeDelayMs);
+      };
+
+      if (typeof window.__armCollectionImageEntrance === "function") {
+        window.__armCollectionImageEntrance(startShiftWithFade);
+      } else {
+        if (scrollViewport) scrollViewport.classList.add("is-revealed");
+        startShiftWithFade();
+      }
+    };
+
+    Promise.race([
+      waitForCarouselImages(),
+      new Promise((resolve) => {
+        window.setTimeout(resolve, 1800);
+      }),
+    ]).then(beginEntranceMotion);
   }
 
   window.addEventListener(
@@ -1249,6 +1525,135 @@ const initTraditionalBottomImageParallax = () => {
 };
 
 initTraditionalBottomImageParallax();
+
+const initTraditionalMidPanelParallax = () => {
+  if (!document.body.classList.contains("page-traditional")) return;
+
+  const panel = document.querySelector(".traditional-mid-panel");
+  const rect = document.querySelector(".traditional-mid-panel__rect");
+  const followSection = document.querySelector(
+    ".hero-follow-image--traditional-intro"
+  );
+  if (!panel || !rect) return;
+
+  const parallaxNodes = [rect, followSection].filter(Boolean);
+
+  const prefersReducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+  if (prefersReducedMotion) {
+    parallaxNodes.forEach((node) => {
+      node.style.setProperty("--mid-panel-parallax-y", "0px");
+    });
+    return;
+  }
+
+  // Grey rect: classic center-relative parallax.
+  // Traditional collection (below): 1:1 scroll rise; endpoint = 100px below grey rect.
+  const SPEED = 0.11;
+  const MAX_PX = 280;
+  const FOLLOW_END_GAP_PX = 300;
+  const FOLLOW_RISE_SPAN_VH = 0.42;
+  const LERP = 0.12;
+  const END_LERP = 0.05;
+  const END_ZONE = MAX_PX * 0.38;
+  const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+
+  let currentY = 0;
+  let targetY = 0;
+  let currentFollowY = 0;
+  let rafId = 0;
+  let running = false;
+
+  const applyY = () => {
+    rect.style.setProperty("--mid-panel-parallax-y", `${currentY.toFixed(2)}px`);
+    if (followSection) {
+      const y = `${currentFollowY.toFixed(2)}px`;
+      followSection.style.setProperty("--mid-panel-parallax-y", y);
+      // Inline transform so parallax isn't blocked by other CSS transform rules.
+      followSection.style.transform = `translate3d(0, ${y}, 0)`;
+    }
+  };
+
+  const measureAndApplyFollow = () => {
+    if (!followSection) {
+      currentFollowY = 0;
+      return;
+    }
+    const followBounds = followSection.getBoundingClientRect();
+    const rectBounds = rect.getBoundingClientRect();
+    const scrollY = window.scrollY || window.pageYOffset || 0;
+    const layoutTop = followBounds.top - currentFollowY;
+    const docTop = layoutTop + scrollY;
+    const activateAt = docTop - window.innerHeight;
+    const span = Math.max(1, window.innerHeight * FOLLOW_RISE_SPAN_VH);
+    const progress = clamp((scrollY - activateAt) / span, 0, 1);
+    // Endpoint: collection top sits 100px below the grey rectangle bottom.
+    const endY = rectBounds.bottom + FOLLOW_END_GAP_PX - layoutTop;
+    // Direct 1:1 with scroll — no lerp/slide.
+    currentFollowY = endY * progress;
+  };
+
+  const measureTarget = () => {
+    const panelBounds = panel.getBoundingClientRect();
+    const followBounds = followSection
+      ? followSection.getBoundingClientRect()
+      : null;
+    const top = panelBounds.top;
+    const bottom = Math.max(
+      panelBounds.bottom,
+      followBounds ? followBounds.bottom - currentFollowY : panelBounds.bottom
+    );
+    const followLayoutTop = followBounds
+      ? followBounds.top - currentFollowY
+      : Number.POSITIVE_INFINITY;
+    const inRange =
+      (bottom > -240 && top < window.innerHeight + 240) ||
+      (followLayoutTop < window.innerHeight + 240 &&
+        followLayoutTop + (followBounds ? followBounds.height : 0) > -240);
+    if (!inRange) {
+      targetY = 0;
+      currentFollowY = 0;
+      return;
+    }
+    const viewportCenter = window.innerHeight * 0.5;
+    const nodeCenter = top + panelBounds.height * 0.5;
+    targetY = clamp((nodeCenter - viewportCenter) * SPEED, -MAX_PX, MAX_PX);
+    measureAndApplyFollow();
+  };
+
+  const tick = () => {
+    measureTarget();
+    const distFromEnd = MAX_PX - Math.abs(targetY);
+    const nearEnd = distFromEnd < END_ZONE;
+    const lerp = nearEnd
+      ? END_LERP + (LERP - END_LERP) * (distFromEnd / END_ZONE)
+      : LERP;
+    // Grey rect keeps soft settle; collection rise is already applied 1:1.
+    currentY += (targetY - currentY) * lerp;
+    if (Math.abs(targetY - currentY) < 0.15) currentY = targetY;
+    applyY();
+    if (Math.abs(targetY - currentY) > 0.15) {
+      rafId = window.requestAnimationFrame(tick);
+      return;
+    }
+    running = false;
+    rafId = 0;
+  };
+
+  const requestUpdate = () => {
+    if (running) return;
+    running = true;
+    rafId = window.requestAnimationFrame(tick);
+  };
+
+  window.addEventListener("scroll", requestUpdate, { passive: true });
+  window.addEventListener("resize", requestUpdate, { passive: true });
+  window.addEventListener("load", requestUpdate, { once: true });
+  requestUpdate();
+};
+
+initTraditionalMidPanelParallax();
 
 const hamburger = document.getElementById("hamburger");
 const nav = document.getElementById("navOverlay");
@@ -1949,15 +2354,23 @@ const HERO_NAV_EXTRA_SCROLL_PX = 20;
 const applyInitialHomeNavStateFromScroll = () => {
   if (!topbar || !mainHeroSplit) return;
   const navHeight = topbar.offsetHeight || 68;
-  const shouldSolid = IS_TRADITIONAL_PAGE
-    ? (window.scrollY || window.pageYOffset || 0) > TRADITIONAL_NAV_START_Y
-    : mainHeroSplit.getBoundingClientRect().bottom <= navHeight + 1;
+  const scrollY = window.scrollY || window.pageYOffset || 0;
+  const shouldSolid = START_AT_COLLECTION
+    ? true
+    : IS_TRADITIONAL_PAGE
+      ? scrollY > TRADITIONAL_NAV_START_Y
+      : mainHeroSplit.getBoundingClientRect().bottom <= navHeight + 1;
   topbar.classList.remove("topbar-pop-in", "topbar-pop-out", "topbar-exit-extend");
   topbar.classList.toggle("is-solid", shouldSolid);
   topbar.classList.toggle("nav-sheet-visible", shouldSolid);
   topbar.style.setProperty("--hero-nav-fade-progress", shouldSolid ? "1" : "0");
   topbar.style.setProperty("--hero-nav-links-progress", shouldSolid ? "1" : "0");
   topbar.style.setProperty("--hero-nav-sheet-extra", "0px");
+  if (START_AT_COLLECTION) {
+    topbar.style.setProperty("--hero-nav-lift-progress", "1");
+    topbar.style.setProperty("--hero-nav-collapse-progress", "1");
+    document.body.classList.add("nav-scroll-hydrated");
+  }
 };
 
 // Hard reset stale nav lock state on startup/restore (prevents refresh disappearance).
@@ -2062,6 +2475,7 @@ if (topbar && mainHeroSplit) {
       }
     }
     if (IS_TRADITIONAL_PAGE) {
+      // After pagination landing, follow real scroll so the hero is reachable again.
       hasPassedHero = currentScrollY > TRADITIONAL_NAV_START_Y;
       titleBackInHero = !hasPassedHero;
     }
@@ -2329,7 +2743,8 @@ if (
     let lockedSourceFontPx = 0;
     let whiteNavActiveForColor = false;
     let heroRefreshFreezeUntil = performance.now() + 1000;
-    const shouldRunTraditionalTitleIntro = IS_TRADITIONAL_PAGE && !isRefreshLikeLoad;
+    const shouldRunTraditionalTitleIntro =
+      IS_TRADITIONAL_PAGE && !isRefreshLikeLoad && !START_AT_COLLECTION;
     let traditionalTitleIntroStartTs = 0;
     let traditionalTitleIntroHasStarted = !shouldRunTraditionalTitleIntro;
     let traditionalTitleIntroFramePending = false;
@@ -2497,7 +2912,8 @@ if (
           1
         );
         const titleShrinkLinear = clamp(
-          (currentScrollY - TRADITIONAL_NAV_START_Y) / TRADITIONAL_TITLE_SHRINK_RAMP_PX,
+          (currentScrollY - TRADITIONAL_NAV_START_Y) /
+            TRADITIONAL_TITLE_SHRINK_RAMP_PX,
           0,
           1
         );
@@ -2536,10 +2952,13 @@ if (
           traditionalTitleIntroHasStarted &&
           currentScrollY <= TRADITIONAL_NAV_START_Y &&
           introProgress < 1;
-        const traditionalTopScale = shouldRunTraditionalTitleIntro ? topScale : endScale;
+        const traditionalTopScale =
+          shouldRunTraditionalTitleIntro || START_AT_COLLECTION ? topScale : endScale;
         const topStateScale =
           currentScrollY <= TRADITIONAL_NAV_START_Y
-            ? endScale + (traditionalTopScale - endScale) * introProgress
+            ? shouldRunTraditionalTitleIntro
+              ? endScale + (traditionalTopScale - endScale) * introProgress
+              : traditionalTopScale
             : traditionalTopScale;
         const fixedScale = topStateScale + (endScale - topStateScale) * titleShrinkProgress;
         const fixedScaleX = fixedScale * horizontalSquish;
@@ -2573,6 +2992,7 @@ if (
         springTargetScaleX = fixedScaleX;
         springTargetScaleY = fixedScaleY;
         if (
+          START_AT_COLLECTION ||
           introActive ||
           inRefreshFreeze ||
           !Number.isFinite(springScaleX) ||
@@ -2596,6 +3016,7 @@ if (
         }
 
         whiteNavActiveForColor = navIsSolid;
+        topbar.classList.toggle("is-solid", navIsSolid);
         topbar.classList.toggle("nav-sheet-visible", navIsSolid);
         topbar.style.setProperty(
           "--hero-nav-collapse-progress",
@@ -3846,8 +4267,7 @@ const initPostHeroScrollReveal = () => {
         "hero-follow-image--traditional-intro"
       );
       if (isTraditionalIntroSection) {
-        addRevealItem(block, 0, { noLift: true });
-
+        // Do not put scroll-reveal on this section — it overrides parallax transform.
         const introCopy = block.querySelector(".traditional-intro-copy");
         const introLinks = block.querySelector(".traditional-intro-links");
         if (introCopy) addRevealItem(introCopy, 120);
@@ -4041,6 +4461,7 @@ const lockHomeStaticScrollTargets = () => {
 lockHomeHeroPosition();
 lockHomeStaticScrollTargets();
 initFixedOneShotReveals();
+initProjectSplitRiseReveal();
 window.addEventListener("load", lockHomeHeroPosition, { once: true });
 window.addEventListener("pageshow", lockHomeHeroPosition);
 window.addEventListener("resize", lockHomeHeroPosition, { passive: true });

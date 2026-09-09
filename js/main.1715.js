@@ -2081,11 +2081,11 @@ if (
     const verticalStretch = 1.09;
     /** Target docked font size for Valerie text (pt). */
     const HERO_DOCK_TARGET_FONT_PT = 25;
-    /** Start from the current hero placement and keep that gap while scaling toward nav dock. */
-    const HERO_TITLE_BOTTOM_GAP_START_PX = 20;
-    const HERO_TITLE_BOTTOM_GAP_END_PX = 20;
-    /** Lower value keeps title larger for longer, closer to reference motion. */
-    const HERO_TITLE_SCALE_SCROLL_STEEPNESS = 0.65;
+    /** Title bottom stays this far above the hero image bottom until nav dock. */
+    const HERO_TITLE_BOTTOM_GAP_START_PX = 30;
+    const HERO_TITLE_BOTTOM_GAP_END_PX = 30;
+    /** Higher = shrink reaches dock size sooner across scroll. */
+    const HERO_TITLE_SCALE_SCROLL_STEEPNESS = 1.4;
     /** Home nav collapse/lift should be quick and scroll-driven (not timer-driven). */
     const HERO_NAV_SCROLL_COLLAPSE_START = 0.68;
     const HERO_NAV_SCROLL_COLLAPSE_WINDOW = 0.26;
@@ -2093,21 +2093,17 @@ if (
     const HERO_DOCK_Y_OFFSET_PX = 0;
     /** Extra dock offset when nav links are hidden (hamburger mode). */
     const HERO_DOCK_COMPACT_EXTRA_Y_PX = 6;
-    /** Maximum allowed lift above periwinkle section bottom before docking. */
-    const HERO_MAX_EDGE_LIFT_PX = 20;
+    /** Hard pin while over the hero: text bottom = heroBottom − this. */
+    const HERO_TITLE_BOTTOM_FLOOR_PX = 30;
     const CSS_PT_TO_PX = 96 / 72;
     /** Delayed scale response for Valerie (no bounce/overshoot). */
-    const TITLE_SCALE_LAG = 0.24;
-    /** Subtle per-frame scale smoothing while keeping Y fully scroll-driven. */
-    const TITLE_SCALE_BLEND = 0.4;
+    const TITLE_SCALE_LAG = 0.32;
+    /** Fast catch-up with a slight delay — scale only; Y stays scroll-exact. */
+    const TITLE_SCALE_BLEND = 0.3;
     /** Reduce baseline compensation strength so scale ease does less vertical travel. */
     const TITLE_Y_SCALE_COMPENSATION_FACTOR = 0.18;
     const TITLE_SPRING_SETTLE_Y = 0.08;
     const TITLE_SPRING_SETTLE_SCALE = 0.0008;
-    /** Start docking earlier to avoid a visible pause before nav entry. */
-    const HERO_DOCK_BLEND_START = 0.6;
-    /** Blend band around dock stop to eliminate any remaining handoff jolt. */
-    const HERO_DOCK_TRANSITION_BAND_PX = 26;
     let springRaf = 0;
     let springLastTs = 0;
     let springInit = false;
@@ -2160,8 +2156,8 @@ if (
       const baseHeight =
         sourceRectHeight > 0 ? sourceRectHeight : heroTitle.getBoundingClientRect().height || 0;
       const boundaryTop =
-        heroRectLive.bottom - HERO_MAX_EDGE_LIFT_PX - baseHeight * renderedScaleY;
-      // Hard boundary: keep the title bottom at or above 20px from the hero bottom edge.
+        heroRectLive.bottom - HERO_TITLE_BOTTOM_FLOOR_PX - baseHeight * renderedScaleY;
+      // Hard boundary: keep the title bottom at or above 30px from the hero bottom edge.
       return Math.min(y, boundaryTop);
     };
     const updateFloatingTitleColor = () => {
@@ -2206,20 +2202,19 @@ if (
       const dtScale = clamp((ts - (springLastTs || ts)) / 16.67, 0.5, 2.5);
       springLastTs = ts;
       const lag = 1 - Math.pow(1 - TITLE_SCALE_LAG, dtScale);
-      // No bounce: ease scale only, while keeping vertical baseline fixed.
+      // Delay on scale only — placement stays locked to the scroll target.
       springScaleX += (springTargetScaleX - springScaleX) * lag;
       springScaleY += (springTargetScaleY - springScaleY) * lag;
-      const baseHeight =
-        sourceRectHeight > 0 ? sourceRectHeight : heroTitle.getBoundingClientRect().height || 0;
-      const yScaleCompensation =
-        baseHeight *
-        (springTargetScaleY - springScaleY) *
-        TITLE_Y_SCALE_COMPENSATION_FACTOR;
-      springY = springTargetY + yScaleCompensation;
-      springY = clampTopToPeriwinkleEdge(springY, springScaleY);
+      springY = springTargetY;
       springYVel = 0;
       springScaleXVel = 0;
       springScaleYVel = 0;
+      if (Math.abs(springTargetScaleX - springScaleX) < TITLE_SPRING_SETTLE_SCALE) {
+        springScaleX = springTargetScaleX;
+      }
+      if (Math.abs(springTargetScaleY - springScaleY) < TITLE_SPRING_SETTLE_SCALE) {
+        springScaleY = springTargetScaleY;
+      }
 
       applyFloatingTransform(springY, springScaleX, springScaleY);
       updateFloatingTitleColor();
@@ -2229,7 +2224,7 @@ if (
         Math.abs(springTargetScaleX - springScaleX) <= TITLE_SPRING_SETTLE_SCALE &&
         Math.abs(springTargetScaleY - springScaleY) <= TITLE_SPRING_SETTLE_SCALE;
       if (settled) {
-        springY = clampTopToPeriwinkleEdge(springTargetY, springTargetScaleY);
+        springY = springTargetY;
         springScaleX = springTargetScaleX;
         springScaleY = springTargetScaleY;
         springYVel = 0;
@@ -2450,8 +2445,8 @@ if (
         1
       );
       const navLiftProgress = 1 - Math.pow(1 - navLiftLinear, 1.9);
-      // Separate easing just for size interpolation so scaling feels smoother.
-      const scaleEase = scaleP * scaleP * (3 - 2 * scaleP);
+      // Snappier size curve so shrink/grow feels faster across scroll.
+      const scaleEase = scaleP;
       const gapEase = scaleP;
       const targetHeroBottomGap =
         HERO_TITLE_BOTTOM_GAP_START_PX +
@@ -2473,68 +2468,58 @@ if (
       whiteNavActiveForColor = whiteNavVisibleNow;
       topbar.classList.toggle("nav-sheet-visible", navFadeProgress > 0.01);
       const dockOffsetPx = getHeroDockOffsetPx();
-      const scale = 1 + (endScale - 1) * scaleEase;
-      const scaleX = scale * horizontalSquish;
-      const scaleY = scale * verticalStretch;
+      const endScaleX = endScale * horizontalSquish;
+      const endScaleY = endScale * verticalStretch;
       const heroRect = mainHeroSplit.getBoundingClientRect();
-
-      const heroAnchoredTop =
-        heroRect.bottom - targetHeroBottomGap - baseTitleHeight * scaleY;
-      /* Dock to fixed nav-bar center so title is independent from nav-link collapse motion. */
       const navDockCenterY = navRect.top + navRect.height * 0.5;
-      const dockTopLive =
-        navDockCenterY -
-        (baseTitleHeight * scaleY) * 0.5;
-      // Never let enlarged Valerie leave the periwinkle section.
-      const boundaryTop =
-        heroRect.bottom - HERO_MAX_EDGE_LIFT_PX - baseTitleHeight * scaleY;
-      const constrainedHeroTop = Math.min(heroAnchoredTop, boundaryTop);
-      const dockBlendLinear = clamp(
-        (scaleP - HERO_DOCK_BLEND_START) / (1 - HERO_DOCK_BLEND_START),
-        0,
-        1
-      );
-      const dockBlend = dockBlendLinear * dockBlendLinear * (3 - 2 * dockBlendLinear);
-      const blendedTop =
-        constrainedHeroTop + (dockTopLive - constrainedHeroTop) * dockBlend;
-      const y = blendedTop + dockOffsetPx;
-      const clampedToHeroBoundary = clampTopToPeriwinkleEdge(y, scaleY);
-      // Release the hero-edge clamp as we approach nav to prevent a "hold" before docking.
-      const boundaryReleaseLinear = clamp((scaleP - 0.56) / 0.34, 0, 1);
-      const boundaryRelease =
-        boundaryReleaseLinear * boundaryReleaseLinear * (3 - 2 * boundaryReleaseLinear);
-      const heroBoundaryY =
-        clampedToHeroBoundary + (y - clampedToHeroBoundary) * boundaryRelease;
-      const dockStopY = dockTopLive + dockOffsetPx;
-      // Continuous transition around dock stop (no branch snap) for seamless motion.
-      const d = dockStopY - heroBoundaryY;
-      const band = HERO_DOCK_TRANSITION_BAND_PX;
-      const t = clamp((d + band) / (2 * band), 0, 1);
-      const smooth = t * t * (3 - 2 * t);
-      const clampedY = heroBoundaryY + (dockStopY - heroBoundaryY) * smooth;
+      // Dock geometry always uses final nav size — never grow/shrink while parked in the bar.
+      const dockStopY =
+        navDockCenterY - baseTitleHeight * endScaleY * 0.5 + dockOffsetPx;
+      const heroTopAtDockSize =
+        heroRect.bottom - HERO_TITLE_BOTTOM_FLOOR_PX - baseTitleHeight * endScaleY;
+      const isDocked = heroTopAtDockSize <= dockStopY;
+
+      let scaleX;
+      let scaleY;
+      let clampedY;
+      if (isDocked) {
+        scaleX = endScaleX;
+        scaleY = endScaleY;
+        clampedY = dockStopY;
+      } else {
+        const scale = 1 + (endScale - 1) * scaleEase;
+        scaleX = scale * horizontalSquish;
+        scaleY = scale * verticalStretch;
+        clampedY =
+          heroRect.bottom - HERO_TITLE_BOTTOM_FLOOR_PX - baseTitleHeight * scaleY;
+      }
 
       springTargetY = clampedY;
       springTargetScaleX = scaleX;
       springTargetScaleY = scaleY;
-      // Single-path motion: apply directly from scroll-driven targets to avoid choppy dual-layer lag.
-      if (springRaf) {
-        window.cancelAnimationFrame(springRaf);
-        springRaf = 0;
-        springLastTs = 0;
-      }
       springInit = true;
+      // Placement is scroll-exact; scale has a slight delayed catch-up.
       springY = clampedY;
-      if (inRefreshFreeze || !Number.isFinite(springScaleX) || !Number.isFinite(springScaleY)) {
-        springScaleX = springTargetScaleX;
-        springScaleY = springTargetScaleY;
-      } else {
-        springScaleX += (springTargetScaleX - springScaleX) * TITLE_SCALE_BLEND;
-        springScaleY += (springTargetScaleY - springScaleY) * TITLE_SCALE_BLEND;
-        if (Math.abs(springTargetScaleX - springScaleX) < TITLE_SPRING_SETTLE_SCALE) {
-          springScaleX = springTargetScaleX;
+      if (isDocked || inRefreshFreeze || !Number.isFinite(springScaleX) || !Number.isFinite(springScaleY)) {
+        springScaleX = scaleX;
+        springScaleY = scaleY;
+        if (springRaf) {
+          window.cancelAnimationFrame(springRaf);
+          springRaf = 0;
+          springLastTs = 0;
         }
-        if (Math.abs(springTargetScaleY - springScaleY) < TITLE_SPRING_SETTLE_SCALE) {
-          springScaleY = springTargetScaleY;
+      } else {
+        springScaleX += (scaleX - springScaleX) * TITLE_SCALE_BLEND;
+        springScaleY += (scaleY - springScaleY) * TITLE_SCALE_BLEND;
+        if (Math.abs(scaleX - springScaleX) < TITLE_SPRING_SETTLE_SCALE) {
+          springScaleX = scaleX;
+        }
+        if (Math.abs(scaleY - springScaleY) < TITLE_SPRING_SETTLE_SCALE) {
+          springScaleY = scaleY;
+        }
+        if (!springRaf) {
+          springLastTs = 0;
+          springRaf = window.requestAnimationFrame(runSpringFrame);
         }
       }
       applyFloatingTransform(springY, springScaleX, springScaleY);

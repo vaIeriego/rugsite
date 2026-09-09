@@ -6,6 +6,16 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <title>Traditional Collection</title>
+<script>
+(function () {
+  try {
+    var params = new URLSearchParams(window.location.search);
+    if (params.get('start') === 'collection' || window.location.hash === '#collectionStart') {
+      document.documentElement.classList.add('start-at-collection');
+    }
+  } catch (_err) {}
+})();
+</script>
 <style>
 html.hero-fouc-pending body.page-home #topbar,
 html.hero-fouc-pending body.page-home #topbar.is-solid {
@@ -25,11 +35,65 @@ html.hero-fouc-pending body.page-home #heroTitle {
 opacity: 0 !important;
 visibility: hidden !important;
 }
+/* Pagination-arrow landings only:
+   - text soft-fades in
+   - carousel stays under a page-colored cover from first paint, then the cover
+     fades away as one wash (cards stay fully opaque so shift never chops) */
+html.start-at-collection body.page-traditional .traditional-copy-block .hero-square-carousel__kees {
+  opacity: 0;
+}
+html.start-at-collection body.page-traditional .traditional-sequence__row--top {
+  transition: none !important;
+}
+html.start-at-collection body.page-traditional .collection-entrance-fade {
+  transition: opacity 3s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--collection-entrance-fade-delay, 0.2s);
+}
+html.start-at-collection body.page-traditional .traditional-copy-block .hero-square-carousel__kees.collection-entrance-fade.is-revealed {
+  opacity: 1;
+}
+/* Cover from first paint — do not wait for a JS class or images flash in. */
+html.start-at-collection body.page-traditional .traditional-sequence__viewport {
+  position: relative;
+  --collection-entrance-fade-delay: 0.2s;
+}
+html.start-at-collection body.page-traditional .traditional-sequence__viewport::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  background: var(--clr-bg, #f4f3ee);
+  opacity: 1;
+  pointer-events: none;
+  transition: opacity 3s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--collection-entrance-fade-delay, 0.2s);
+}
+html.start-at-collection body.page-traditional .traditional-sequence__viewport.is-revealed::after {
+  opacity: 0;
+}
+html.start-at-collection body.page-traditional .traditional-sequence__viewport.is-reveal-done::after {
+  content: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  html.start-at-collection body.page-traditional .traditional-copy-block .hero-square-carousel__kees,
+  html.start-at-collection body.page-traditional .collection-entrance-fade {
+    opacity: 1 !important;
+    transition: none !important;
+  }
+  html.start-at-collection body.page-traditional .traditional-sequence__viewport::after {
+    opacity: 0 !important;
+    transition: none !important;
+  }
+}
+/* Pagination landing: keep docked Valerie readable on solid nav. */
+html.start-at-collection body.page-home .hero-title-float.is-layout-ready {
+  color: #1c1b18;
+}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Montserrat:wght@300;400;500;700&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.1741.css?v=collectionStandard">
+  <link rel="stylesheet" href="css/styles.1741.css?v=footerTextLogoTune">
   <style>
   body.page-traditional .traditional-sequence {
     margin-bottom: 0 !important;
@@ -203,6 +267,20 @@ visibility: hidden !important;
 <span class="hamburger__line"></span>
 </button>
 </header>
+<script>
+(function () {
+  if (!document.documentElement.classList.contains('start-at-collection')) return;
+  document.body.classList.add('start-at-collection', 'nav-scroll-hydrated');
+  var topbar = document.getElementById('topbar');
+  if (!topbar) return;
+  topbar.classList.add('is-solid', 'nav-sheet-visible');
+  topbar.style.setProperty('--hero-nav-fade-progress', '1');
+  topbar.style.setProperty('--hero-nav-links-progress', '1');
+  topbar.style.setProperty('--hero-nav-lift-progress', '1');
+  topbar.style.setProperty('--hero-nav-collapse-progress', '1');
+  topbar.style.setProperty('--hero-nav-sheet-extra', '0px');
+})();
+</script>
 
 <section class="split split--traditional-landing" id="home">
 <div class="split__rugs split__rugs--single split__rugs--traditional" aria-hidden="true"></div>
@@ -211,7 +289,7 @@ visibility: hidden !important;
 </div>
 </section>
 
-<section class="traditional-copy-block" aria-label="Collection Traditional overview">
+<section class="traditional-copy-block" id="collectionStart" aria-label="Collection Traditional overview">
 <aside class="hero-square-carousel__kees">
 <h2 class="hero-square-carousel__kees-title">Traditional</h2>
 <p class="hero-square-carousel__kees-copy">
@@ -407,7 +485,7 @@ these rugs create a warm, collected look with an heirloom-inspired feel.
 </section>
 
 <script src="js/image-protect.js?v=1"></script>
-<script src="js/main.1714.js?v=introWaterfall"></script>
+<script src="js/main.1714.js?v=collectionRiseEnd300"></script>
 <script>
 const COLLECTION_META = {
   traditional: {
@@ -477,7 +555,17 @@ function normalizeCollectionKey(value) {
   return normalized;
 }
 
-function buildCollectionHref(collectionKey) {
+const COLLECTION_START_PARAM = 'start';
+const COLLECTION_START_VALUE = 'collection';
+
+function shouldStartAtCollection(params = new URLSearchParams(window.location.search)) {
+  return (
+    params.get(COLLECTION_START_PARAM) === COLLECTION_START_VALUE ||
+    window.location.hash === '#collectionStart'
+  );
+}
+
+function buildCollectionHref(collectionKey, options = {}) {
   const key = normalizeCollectionKey(collectionKey);
   const meta = COLLECTION_META[key];
   if (!meta) return 'collections.html';
@@ -485,6 +573,9 @@ function buildCollectionHref(collectionKey) {
   params.set('collectionKey', key);
   params.set('collectionTitle', meta.title);
   params.set('collectionBlurb', meta.blurb);
+  if (options.startAtCollection) {
+    params.set(COLLECTION_START_PARAM, COLLECTION_START_VALUE);
+  }
   return `traditional.html?${params.toString()}`;
 }
 
@@ -493,6 +584,8 @@ function applyCollectionNavigationLinks(collectionKey) {
   if (!mapping) return;
   const leftHref = buildCollectionHref(mapping.leftTarget);
   const rightHref = buildCollectionHref(mapping.rightTarget);
+  const leftProjectHref = buildCollectionHref(mapping.leftTarget, { startAtCollection: true });
+  const rightProjectHref = buildCollectionHref(mapping.rightTarget, { startAtCollection: true });
 
   const leftLink = document.querySelector('.traditional-intro-links__link--back');
   const rightLink = document.querySelector('.traditional-intro-links__link--botanicals');
@@ -508,8 +601,54 @@ function applyCollectionNavigationLinks(collectionKey) {
     rightLink.setAttribute('href', rightHref);
   }
   // Match destinations only — keep "Previous/Next Project" labels.
-  if (prevProjectLink) prevProjectLink.setAttribute('href', leftHref);
-  if (nextProjectLink) nextProjectLink.setAttribute('href', rightHref);
+  // Land at collection title/gallery (skip hero) when arriving from slideshow pagination.
+  if (prevProjectLink) prevProjectLink.setAttribute('href', leftProjectHref);
+  if (nextProjectLink) nextProjectLink.setAttribute('href', rightProjectHref);
+}
+
+function scrollToCollectionStartIfNeeded() {
+  if (!shouldStartAtCollection()) return;
+  document.documentElement.classList.add('start-at-collection');
+
+  const target = document.getElementById('collectionStart');
+  if (!target) return;
+
+  const root = document.documentElement;
+  const body = document.body;
+  const previousRootScrollBehavior = root.style.scrollBehavior;
+  const previousBodyScrollBehavior = body ? body.style.scrollBehavior : '';
+
+  const scrollNow = () => {
+    root.style.scrollBehavior = 'auto';
+    if (body) body.style.scrollBehavior = 'auto';
+
+    const topbar = document.querySelector('.topbar');
+    const offset = topbar ? Math.ceil(topbar.getBoundingClientRect().height) : 0;
+    const y = Math.max(
+      0,
+      Math.round(window.scrollY + target.getBoundingClientRect().top - offset - 12 - 50)
+    );
+    root.scrollTop = y;
+    if (body) body.scrollTop = y;
+    window.scrollTo({ left: 0, top: y, behavior: 'auto' });
+
+    root.style.scrollBehavior = previousRootScrollBehavior;
+    if (body) body.style.scrollBehavior = previousBodyScrollBehavior;
+  };
+
+  try {
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual';
+    }
+  } catch (_err) {
+    // ignore
+  }
+
+  // Instant jump — hero stays above so you can scroll back to it.
+  scrollNow();
+  window.requestAnimationFrame(scrollNow);
+  window.addEventListener('load', scrollNow, { once: true });
+  window.setTimeout(scrollNow, 0);
 }
 
 function applyCollectionPayloadFromQuery() {
@@ -556,19 +695,24 @@ function applyCollectionPayloadFromQuery() {
   applyCollectionNavigationLinks(currentKey);
 
   // Keep shareable URLs consistent for every collection.
-  if (!keyFromQuery || params.get('collectionTitle') !== title) {
+  const startAtCollection = shouldStartAtCollection(params);
+  if (!keyFromQuery || params.get('collectionTitle') !== title || startAtCollection) {
     const next = new URLSearchParams();
     next.set('collectionKey', currentKey);
     next.set('collectionTitle', title);
     next.set('collectionBlurb', blurb);
+    if (startAtCollection) {
+      next.set(COLLECTION_START_PARAM, COLLECTION_START_VALUE);
+    }
     const nextSearch = `?${next.toString()}`;
-    if (window.location.search !== nextSearch) {
-      window.history.replaceState({}, '', `traditional.html${nextSearch}${window.location.hash || ''}`);
+    if (window.location.search !== nextSearch || window.location.hash) {
+      window.history.replaceState({}, '', `traditional.html${nextSearch}`);
     }
   }
 }
 
 applyCollectionPayloadFromQuery();
+scrollToCollectionStartIfNeeded();
 if (typeof window.syncTraditionalIntroLinksAlignment === "function") {
   window.syncTraditionalIntroLinksAlignment();
 }
