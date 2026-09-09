@@ -29,56 +29,8 @@ visibility: hidden !important;
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Montserrat:wght@300;400;500;700&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.1740.css">
-  <!-- Inline detail styles for injected hopscotch content -->
+  <link rel="stylesheet" href="css/styles.1741.css?v=collectionStandard">
   <style>
-  .traditional-inline-detail {
-    position: relative !important;
-    z-index: 1 !important;
-    display: block !important;
-    opacity: 0;
-    transform: translateY(150px);
-    transition: opacity 0.45s ease, transform 0.45s ease, max-height 0.45s ease !important;
-    margin: 0 auto !important;
-    padding: 0 !important;
-    width: 100% !important;
-    max-width: none !important;
-    max-height: 0 !important;
-    overflow-x: auto !important;
-    overflow-y: hidden !important;
-    box-sizing: border-box !important;
-    visibility: hidden;
-    pointer-events: none !important;
-    border: none !important;
-    background: none !important;
-    box-shadow: none !important;
-  }
-  .traditional-inline-detail.is-visible {
-    display: block !important;
-    opacity: 1 !important;
-    transform: translateY(0) !important;
-    margin: 30px auto 20px !important;
-    max-height: 1500px !important;
-    visibility: visible !important;
-    pointer-events: auto !important;
-  }
-  .traditional-inline-detail .split__rugs--detail-split {
-    display: grid !important;
-    grid-template-columns: 1fr 1fr !important;
-    gap: 0 !important;
-    background: none !important;
-    height: calc(min(90vh, 760px) + 199px) !important;
-    min-height: 839px !important;
-    position: relative !important;
-  }
-  .traditional-inline-detail .split__rugs--single,
-  .traditional-inline-detail .split__rugs--traditional {
-    position: static !important;
-    inset: auto !important;
-    width: 100% !important;
-    min-height: auto !important;
-    background: none !important;
-  }
   body.page-traditional .traditional-sequence {
     margin-bottom: 0 !important;
     padding-bottom: 0 !important;
@@ -89,134 +41,148 @@ visibility: hidden !important;
   body.page-traditional .traditional-sequence__row--bottom {
     margin-top: 0 !important;
   }
+  body.page-traditional .traditional-mid-panel {
+    margin: 0 0 370px !important;
+    padding: 300px 0 0 !important;
+  }
+  body.page-traditional .project-split {
+    margin-top: 236px !important;
+  }
+  body.page-traditional .traditional-intro-copy__sub,
+  body.page-traditional .traditional-copy-block .hero-follow-image__sub {
+    font-family: 'Montserrat', system-ui, sans-serif !important;
+    font-size: calc(1rem + 10pt) !important;
+    font-weight: 500 !important;
+    line-height: 1.02 !important;
+    letter-spacing: 0.13em !important;
+    text-transform: uppercase !important;
+    color: #141412 !important;
+  }
+  body.page-traditional .traditional-copy-block .hero-follow-image__sub {
+    margin-top: 170px !important;
+  }
   body.page-traditional .hero-follow-image--traditional-intro {
-    margin-top: 140px !important;
-  }
-  .traditional-inline-detail.is-visible + .hero-follow-image--traditional-intro {
-    margin-top: 20px !important;
-  }
-  .traditional-inline-detail {
     margin-top: 0 !important;
+    margin-bottom: 400px !important;
   }
-  .traditional-inline-detail .split__rugs-detail-panel {
-    min-width: 0 !important;
-    height: 100% !important;
+  /* Project-split slideshow chrome + arrows */
+  .project-split__viewport {
     position: relative !important;
-    overflow: visible !important;
-    padding: 0 !important;
+    background: #f7f4ee !important;
   }
-  .traditional-inline-detail .split__rugs-detail-panel--left {
-    background: transparent !important;
-    position: relative !important;
-  }
-  .traditional-inline-detail .split__rugs-detail-panel--left::before {
-    content: "" !important;
+  .project-split__detail-chrome {
     position: absolute !important;
-    top: 116px !important;
-    right: 100px !important;
-    bottom: 124px !important;
-    left: 100px !important;
-    background-image: var(--detail-image-url, url("images/SquiggleBorderSeaweedRug_2000x.jpg")) !important;
-    background-size: 93% !important;
-    background-position: center center !important;
-    background-repeat: no-repeat !important;
-    display: block !important;
-  }
-  .traditional-inline-detail .detail-image-arrows {
-    position: absolute !important;
-    inset: 116px 58px 124px !important;
-    pointer-events: auto !important;
+    inset: 0 !important;
     z-index: 2 !important;
+    pointer-events: none !important;
   }
-  .traditional-inline-detail .detail-image-arrow {
+  .project-split__detail-chrome .detail-cycle-labels {
     position: absolute !important;
-    top: 50% !important;
-    width: 28.5px !important;
-    height: 28.5px !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    transform: translateY(-50%) !important;
-    cursor: pointer !important;
-  }
-  .traditional-inline-detail .detail-image-arrow::before {
-    content: "" !important;
-    width: 11.1px !important;
-    height: 11.1px !important;
-    display: block !important;
-    border-top: 2.8px solid #a7a69f !important;
-    border-right: 2.8px solid #a7a69f !important;
-  }
-  .traditional-inline-detail .detail-image-arrow--left { left: 0 !important; }
-  .traditional-inline-detail .detail-image-arrow--right { right: 0 !important; }
-  .traditional-inline-detail .detail-image-arrow--left::before { transform: rotate(-135deg) !important; }
-  .traditional-inline-detail .detail-image-arrow--right::before { transform: rotate(45deg) !important; }
-  .traditional-inline-detail .detail-cycle-labels {
-    position: absolute !important;
-    top: 106px !important;
-    left: 128px !important;
+    top: 8% !important;
+    left: 16% !important;
     display: flex !important;
     align-items: center !important;
     gap: 0 !important;
-    z-index: 2 !important;
     font-family: 'Montserrat', sans-serif !important;
-    font-size: 10.72px !important;
-    letter-spacing: 1.5008px !important;
+    font-size: clamp(8px, 0.85vw, 10.72px) !important;
+    letter-spacing: 0.12em !important;
     text-transform: uppercase !important;
     color: #b8b3a7 !important;
   }
-  .traditional-inline-detail .detail-cycle-label {
+  .project-split__detail-chrome .detail-cycle-label {
     display: inline-block !important;
     white-space: nowrap !important;
     color: #b8b3a7 !important;
   }
-  .traditional-inline-detail .detail-cycle-sep {
+  .project-split__detail-chrome .detail-cycle-sep {
     display: inline-block !important;
-    margin: 0 10px !important;
+    margin: 0 8px !important;
     color: #b8b3a7 !important;
   }
-  .traditional-inline-detail .detail-cycle-label--active {
+  .project-split__detail-chrome .detail-cycle-label--active {
     color: #11100e !important;
   }
-  .traditional-inline-detail .detail-diamonds {
+  .project-split__detail-chrome .detail-diamonds {
     position: absolute !important;
     left: 50% !important;
-    bottom: 95px !important;
+    bottom: 8% !important;
     display: flex !important;
     align-items: center !important;
-    gap: 26px !important;
+    gap: clamp(14px, 2vw, 26px) !important;
     transform: translateX(-50%) !important;
-    z-index: 2 !important;
   }
-  .traditional-inline-detail .detail-diamond {
+  .project-split__detail-chrome .detail-diamond {
     display: block !important;
     width: 6.1px !important;
     height: 6.1px !important;
     background: #d9d5c8 !important;
     transform: rotate(45deg) !important;
   }
-  .traditional-inline-detail .detail-diamond--active { background: #11100e !important; }
-  .traditional-inline-detail .split__rugs-detail-panel--right {
-    background: var(--clr-bg) !important;
+  .project-split__detail-chrome .detail-diamond--active {
+    background: #11100e !important;
   }
-  .traditional-inline-detail .detail-right-rectangle {
+  .project-split__slide img {
+    object-fit: contain !important;
+    padding: 12% 14% 16% !important;
+    box-sizing: border-box !important;
+    background: #f7f4ee !important;
+  }
+  .project-split__pager.detail-image-arrows {
     position: absolute !important;
-    top: calc(50% - 4px) !important;
-    left: 50% !important;
-    width: calc(60.16% - 5px) !important;
-    height: calc(25.98% + 552.5px) !important;
-    background: #9f9d8f !important;
-    transform: translate(-50%, -50%) !important;
+    inset: 12% 4% 16% !important;
+    z-index: 30 !important;
+    pointer-events: none !important;
   }
-  .traditional-inline-detail .detail-right-line {
-    display: none !important;
+  .project-split__arrow.detail-image-arrow {
+    position: absolute !important;
+    top: 50% !important;
+    width: 28.5px !important;
+    height: 28.5px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    transform: translateY(-50%) !important;
+    cursor: pointer !important;
+    pointer-events: auto !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    color: transparent !important;
+    font-size: 0 !important;
+    line-height: 0 !important;
   }
-  .traditional-inline-detail.is-placeholder .detail-right-rectangle {
-    left: calc(50% - 90px) !important;
-    width: calc(60.16% + 255px) !important;
-    top: 146px !important;
-    height: calc(100% - 300px) !important;
-    transform: translateX(-50%) !important;
+  .project-split__arrow.detail-image-arrow::before {
+    content: "" !important;
+    width: 9px !important;
+    height: 9px !important;
+    display: block !important;
+    border-top: 2px solid rgba(17, 16, 14, 0.82) !important;
+    border-right: 2px solid rgba(17, 16, 14, 0.82) !important;
+    transition: border-color 0.24s ease !important;
+  }
+  .project-split__arrow.detail-image-arrow--left {
+    left: 0 !important;
+    right: auto !important;
+  }
+  .project-split__arrow.detail-image-arrow--right {
+    right: 0 !important;
+    left: auto !important;
+  }
+  .project-split__arrow.detail-image-arrow--left::before {
+    transform: rotate(-135deg) !important;
+  }
+  .project-split__arrow.detail-image-arrow--right::before {
+    transform: rotate(45deg) !important;
+  }
+  .project-split__arrow.detail-image-arrow:hover::before,
+  .project-split__arrow.detail-image-arrow:focus-visible::before {
+    border-top-color: #11100e !important;
+    border-right-color: #11100e !important;
   }
   </style>
  </head>
@@ -269,7 +235,7 @@ these rugs create a warm, collected look with an heirloom-inspired feel.
 <div class="traditional-sequence__viewport">
 <div class="traditional-sequence__row traditional-sequence__row--top">
 <figure class="traditional-sequence__card">
-<a class="traditional-sequence__link" href="about.html" data-inline-detail="hopscotch" aria-label="Open About Me page">
+<a class="traditional-sequence__link" href="about.html" aria-label="Open About Me page">
 <div class="traditional-sequence__media">
 <img class="traditional-sequence__img traditional-sequence__img--base" src="images/SquiggleBorderSeaweedRug_2000x.jpg" alt="Hopscotch Clover swatch" decoding="async" draggable="false" style="-webkit-user-drag: none; user-select: none;">
 <img class="traditional-sequence__img traditional-sequence__img--hover" src="images/SquiggleBorderSoftClayRug_2000x.jpg.webp" alt="" decoding="async" draggable="false" style="-webkit-user-drag: none; user-select: none;">
@@ -333,47 +299,80 @@ these rugs create a warm, collected look with an heirloom-inspired feel.
 </div>
 </section>
 
-<div class="traditional-inline-detail" aria-hidden="true">
-  <div class="split__rugs split__rugs--single split__rugs--traditional split__rugs--detail-split" aria-hidden="true">
-    <div class="split__rugs-detail-panel split__rugs-detail-panel--left">
-      <div class="detail-cycle-labels" aria-hidden="true">
-        <span class="detail-cycle-label detail-cycle-label--active">Horizon Sol</span>
-        <span class="detail-cycle-sep" aria-hidden="true">|</span>
-        <span class="detail-cycle-label">Heritage &amp; Hearth</span>
-        <span class="detail-cycle-sep" aria-hidden="true">|</span>
-        <span class="detail-cycle-label">Legacy Home</span>
+<article class="project-split" id="projectSplit" aria-label="Project details">
+  <div class="project-split__media" aria-label="Project image slideshow">
+    <div class="project-split__viewport">
+      <div class="project-split__track" id="projectSplitTrack">
+        <figure class="project-split__slide is-active">
+          <img src="images/SquiggleBorderSeaweedRug_2000x.jpg" alt="Hopscotch Clover" draggable="false">
+        </figure>
+        <figure class="project-split__slide">
+          <img src="images/SquiggleBorderSoftClayRug_2000x.jpg.webp" alt="Hopscotch Shell" draggable="false">
+        </figure>
+        <figure class="project-split__slide">
+          <img src="images/SquiggleBorderBlueJeansRug_2000x-1.jpg.webp" alt="Hopscotch Neptune" draggable="false">
+        </figure>
+        <figure class="project-split__slide">
+          <img src="images/SquiggleBorderGoldenReefRug_2000x.jpg" alt="Zelda Provence" draggable="false">
+        </figure>
+        <figure class="project-split__slide">
+          <img src="images/SquiggleBorderCamelRug_2000x.jpg" alt="Zelda Crass" draggable="false">
+        </figure>
+        <figure class="project-split__slide">
+          <img src="images/SquiggleBorderMulberryRug_2000x-1.jpg" alt="Zelda Island" draggable="false">
+        </figure>
       </div>
-      <div class="detail-image-arrows" aria-hidden="true">
-        <span class="detail-image-arrow detail-image-arrow--left"></span>
-      </div>
-      <div class="detail-diamonds" aria-hidden="true">
-        <span class="detail-diamond detail-diamond--active"></span>
-        <span class="detail-diamond"></span>
-        <span class="detail-diamond"></span>
-        <span class="detail-diamond"></span>
-        <span class="detail-diamond"></span>
-        <span class="detail-diamond"></span>
-        <span class="detail-diamond"></span>
+      <div class="project-split__detail-chrome" aria-hidden="true">
+        <div class="detail-cycle-labels">
+          <span class="detail-cycle-label detail-cycle-label--active">Horizon Sol</span>
+          <span class="detail-cycle-sep">|</span>
+          <span class="detail-cycle-label">Heritage &amp; Hearth</span>
+          <span class="detail-cycle-sep">|</span>
+          <span class="detail-cycle-label">Legacy Home</span>
+        </div>
+        <div class="detail-diamonds">
+          <span class="detail-diamond detail-diamond--active"></span>
+          <span class="detail-diamond"></span>
+          <span class="detail-diamond"></span>
+          <span class="detail-diamond"></span>
+          <span class="detail-diamond"></span>
+          <span class="detail-diamond"></span>
+        </div>
       </div>
     </div>
-    <div class="split__rugs-detail-panel split__rugs-detail-panel--right">
-      <div class="detail-image-arrows" aria-hidden="true">
-        <span class="detail-image-arrow detail-image-arrow--right"></span>
-      </div>
-      <div class="detail-right-rectangle" aria-hidden="true"></div>
-      <div class="detail-right-line" aria-hidden="true"></div>
+    <div class="project-split__pager detail-image-arrows" aria-hidden="false">
+      <button class="project-split__arrow project-split__arrow--prev detail-image-arrow detail-image-arrow--left" type="button" aria-label="Previous project image"></button>
+      <button class="project-split__arrow project-split__arrow--next detail-image-arrow detail-image-arrow--right" type="button" aria-label="Next project image"></button>
     </div>
   </div>
-</div>
+
+  <div class="project-split__copy">
+    <h2 class="project-split__title">In Progress: Jonathan Adler: Accent Rugs for Retail (2025)</h2>
+    <p class="project-split__category"><em>Category: Product Design / Textile Design</em></p>
+    <p class="project-split__intro">This project involved creating original rug artwork for Jonathan Adler’s first retail collection developed specifically for retailers such as TJMaxx and Burlington. The designs needed to translate Adler’s bold, playful design language into a more commercially viable aesthetic suited for large-scale retail distribution.</p>
+    <p class="project-split__block"><strong>Goal:</strong> Balance Jonathan Adler’s signature use of color, pattern, and personality with the more understated trends of the commercial retail market. The objective was to create designs that felt elevated and recognizable as “Adler,” while remaining accessible, versatile, and market-appropriate for a broader retail audience.</p>
+    <p class="project-split__block"><strong>Solution:</strong> Develop original patterns that leveraged strategic use of print, color, and repetition to create visual interest without overwhelming the eye. By softening palettes, simplifying forms, and refining contrast, the designs maintained Adler’s integrity while aligning with retail consumer expectations. The result was a cohesive first batch of rug designs that successfully bridged bold creativity and commercial appeal.</p>
+    <p class="project-split__programs"><em>Program Used: Adobe Photoshop, Adobe Illustrator, NedGraphics</em></p>
+    <nav class="project-split__nav" aria-label="Project navigation">
+      <a class="project-split__nav-link project-split__nav-link--prev" href="collections.html">« Previous Project</a>
+      <a class="project-split__nav-link project-split__nav-link--next" href="collections.html">Next Project »</a>
+    </nav>
+  </div>
+</article>
+
+<section class="traditional-mid-panel" aria-hidden="true">
+  <div class="traditional-mid-panel__rect"></div>
+</section>
 
 <section class="hero-follow-image hero-follow-image--traditional-intro" aria-label="Traditional collection intro">
 <div class="traditional-room-flood" aria-label="Room image flood section">
 <div class="traditional-room-flood__inner">
-<div class="traditional-room-flood__frame has-image" id="traditionalRoomFloodFrame">
-<img class="traditional-room-flood__image" id="traditionalRoomFloodImage" src="images/4521P346AA_074_e.webp" alt="Traditional collection rug" decoding="async" draggable="false" style="-webkit-user-drag: none; user-select: none;">
+<div class="traditional-room-flood__frame" id="traditionalRoomFloodFrame">
+<img class="traditional-room-flood__image" id="traditionalRoomFloodImage" src="images/4521P346AA_074_e.webp" alt="" decoding="async" draggable="false" style="-webkit-user-drag: none; user-select: none;" hidden>
 </div>
 </div>
 </div>
+<div class="traditional-intro-overlay">
 <div class="traditional-intro-copy" aria-label="Traditional collection labels">
 <p class="traditional-intro-copy__sub">traditional collection</p>
 <p class="traditional-intro-copy__line">HORIZON SOL <span aria-hidden="true">|</span> HERITAGE &amp; HEARTH <span aria-hidden="true">|</span> LEGACY HOME</p>
@@ -381,6 +380,7 @@ these rugs create a warm, collected look with an heirloom-inspired feel.
 <div class="traditional-intro-links" aria-label="Collection navigation links">
 <a href="collections.html" class="traditional-intro-links__link traditional-intro-links__link--back">Back To Collections</a>
 <a href="collections.html" class="traditional-intro-links__link traditional-intro-links__link--botanicals">Botanicals</a>
+</div>
 </div>
 </section>
 
@@ -407,7 +407,7 @@ these rugs create a warm, collected look with an heirloom-inspired feel.
 </section>
 
 <script src="js/image-protect.js?v=1"></script>
-<script src="js/main.1714.js"></script>
+<script src="js/main.1714.js?v=introWaterfall"></script>
 <script>
 const COLLECTION_META = {
   traditional: {
@@ -473,13 +473,16 @@ const COLLECTION_LINK_MAP = {
 function normalizeCollectionKey(value) {
   const normalized = String(value || '').trim().toLowerCase();
   if (normalized === 'botanicals') return 'botanical';
+  if (normalized === 'print') return 'prints';
   return normalized;
 }
 
 function buildCollectionHref(collectionKey) {
-  const meta = COLLECTION_META[collectionKey];
+  const key = normalizeCollectionKey(collectionKey);
+  const meta = COLLECTION_META[key];
   if (!meta) return 'collections.html';
   const params = new URLSearchParams();
+  params.set('collectionKey', key);
   params.set('collectionTitle', meta.title);
   params.set('collectionBlurb', meta.blurb);
   return `traditional.html?${params.toString()}`;
@@ -488,202 +491,147 @@ function buildCollectionHref(collectionKey) {
 function applyCollectionNavigationLinks(collectionKey) {
   const mapping = COLLECTION_LINK_MAP[collectionKey];
   if (!mapping) return;
+  const leftHref = buildCollectionHref(mapping.leftTarget);
+  const rightHref = buildCollectionHref(mapping.rightTarget);
+
   const leftLink = document.querySelector('.traditional-intro-links__link--back');
   const rightLink = document.querySelector('.traditional-intro-links__link--botanicals');
+  const prevProjectLink = document.querySelector('.project-split__nav-link--prev');
+  const nextProjectLink = document.querySelector('.project-split__nav-link--next');
+
   if (leftLink) {
     leftLink.textContent = mapping.leftLabel;
-    leftLink.setAttribute('href', buildCollectionHref(mapping.leftTarget));
+    leftLink.setAttribute('href', leftHref);
   }
   if (rightLink) {
     rightLink.textContent = mapping.rightLabel;
-    rightLink.setAttribute('href', buildCollectionHref(mapping.rightTarget));
+    rightLink.setAttribute('href', rightHref);
   }
+  // Match destinations only — keep "Previous/Next Project" labels.
+  if (prevProjectLink) prevProjectLink.setAttribute('href', leftHref);
+  if (nextProjectLink) nextProjectLink.setAttribute('href', rightHref);
 }
 
 function applyCollectionPayloadFromQuery() {
   const params = new URLSearchParams(window.location.search);
+  const keyFromQuery = normalizeCollectionKey(params.get('collectionKey') || '');
   const incomingTitle = (params.get('collectionTitle') || '').trim();
   const incomingBlurb = (params.get('collectionBlurb') || '').trim();
+
+  let currentKey = keyFromQuery;
+  if (!currentKey && incomingTitle) {
+    currentKey = normalizeCollectionKey(incomingTitle);
+  }
+  if (!COLLECTION_META[currentKey]) {
+    currentKey = 'traditional';
+  }
+
+  const meta = COLLECTION_META[currentKey];
+  const title = incomingTitle || meta.title;
+  const blurb = incomingBlurb || meta.blurb;
+
   const titleEl = document.querySelector('.hero-square-carousel__kees-title');
   const blurbEl = document.querySelector('.hero-square-carousel__kees-copy');
   const collectionSubEls = Array.from(
     document.querySelectorAll('.hero-follow-image__sub, .traditional-intro-copy__sub')
   );
-  if (incomingTitle && titleEl) {
-    titleEl.textContent = incomingTitle;
+  const overviewSection = document.querySelector('.traditional-copy-block');
+  const introSection = document.querySelector('.hero-follow-image--traditional-intro');
+
+  if (titleEl) titleEl.textContent = title;
+  if (blurbEl) blurbEl.textContent = blurb;
+  collectionSubEls.forEach((el) => {
+    el.textContent = `${title.toLowerCase()} collection`;
+  });
+  if (overviewSection) {
+    overviewSection.setAttribute('aria-label', `Collection ${title} overview`);
   }
-  if (incomingBlurb && blurbEl) {
-    blurbEl.textContent = incomingBlurb;
+  if (introSection) {
+    introSection.setAttribute('aria-label', `${title} collection intro`);
   }
-  if (incomingTitle && collectionSubEls.length) {
-    const subLabel = `${incomingTitle.toLowerCase()} collection`;
-    collectionSubEls.forEach((el) => {
-      el.textContent = subLabel;
-    });
-  }
-  const currentKey = normalizeCollectionKey(incomingTitle || (titleEl ? titleEl.textContent : 'traditional'));
+
+  document.title = `${title} Collection`;
+  document.body.dataset.collectionKey = currentKey;
+
   applyCollectionNavigationLinks(currentKey);
+
+  // Keep shareable URLs consistent for every collection.
+  if (!keyFromQuery || params.get('collectionTitle') !== title) {
+    const next = new URLSearchParams();
+    next.set('collectionKey', currentKey);
+    next.set('collectionTitle', title);
+    next.set('collectionBlurb', blurb);
+    const nextSearch = `?${next.toString()}`;
+    if (window.location.search !== nextSearch) {
+      window.history.replaceState({}, '', `traditional.html${nextSearch}${window.location.hash || ''}`);
+    }
+  }
 }
 
 applyCollectionPayloadFromQuery();
-
-function toggleHopscotchPanel() {
-  const panel = document.querySelector('.traditional-inline-detail');
-  if (!panel) return;
-  const visible = panel.classList.toggle('is-visible');
-  panel.setAttribute('aria-hidden', visible ? 'false' : 'true');
-  panel.style.setProperty('opacity', visible ? '1' : '0', 'important');
-  panel.style.setProperty('visibility', visible ? 'visible' : 'hidden', 'important');
-  panel.style.setProperty('pointer-events', visible ? 'auto' : 'none', 'important');
-  panel.style.setProperty('transform', visible ? 'translateY(0)' : 'translateY(150px)', 'important');
-  window.dispatchEvent(
-    new CustomEvent('traditional:detail-visibility', {
-      detail: { isOpen: visible },
-    })
-  );
-  if (visible) {
-    setDetailState(0);
-    window.dispatchEvent(
-      new CustomEvent('traditional:sync-section', {
-        detail: { key: 'horizon', index: 0 },
-      })
-    );
-    const fixedViewportOffset = 160;
-    const alignDropdownInView = (behavior) => {
-      const panelRect = panel.getBoundingClientRect();
-      const targetTop = window.pageYOffset + panelRect.top - fixedViewportOffset;
-      window.scrollTo({ top: Math.max(0, targetTop), behavior });
-    };
-    requestAnimationFrame(() => alignDropdownInView('smooth'));
-    setTimeout(() => alignDropdownInView('auto'), 320);
-  }
+if (typeof window.syncTraditionalIntroLinksAlignment === "function") {
+  window.syncTraditionalIntroLinksAlignment();
 }
+</script>
+<script>
+(() => {
+  const root = document.getElementById('projectSplit');
+  if (!root) return;
+  const slides = Array.from(root.querySelectorAll('.project-split__slide'));
+  const prevBtn = root.querySelector('.project-split__arrow--prev');
+  const nextBtn = root.querySelector('.project-split__arrow--next');
+  const pager = root.querySelector('.project-split__pager');
+  const diamonds = Array.from(root.querySelectorAll('.project-split__detail-chrome .detail-diamond'));
+  if (!slides.length || !prevBtn || !nextBtn) return;
 
-const detailEntryLinks = Array.from(
-  document.querySelectorAll('.traditional-sequence__row--top .traditional-sequence__link')
-).slice(0, 6);
-const detailSequenceRowTop = document.querySelector('.traditional-sequence__row--top');
-const detailImageUrls = detailEntryLinks
-  .map((link) => link.querySelector('.traditional-sequence__img--base'))
-  .map((img) => (img ? img.getAttribute('src') : ''))
-  .filter((src) => Boolean(src));
-if (!detailImageUrls.length) {
-  detailImageUrls.push(
-    'images/SquiggleBorderSeaweedRug_2000x.jpg',
-    'images/SquiggleBorderSoftClayRug_2000x.jpg.webp',
-    'images/SquiggleBorderBlueJeansRug_2000x-1.jpg.webp',
-    'images/SquiggleBorderGoldenReefRug_2000x.jpg',
-    'images/SquiggleBorderCamelRug_2000x.jpg',
-    'images/SquiggleBorderMulberryRug_2000x-1.jpg'
-  );
-}
-let detailImageIndex = 0;
-let detailCycleIndex = 0;
-let detailStepIndex = 0;
-let detailImageStartIndex = 0;
-const detailSectionKeys = ['horizon', 'heritage', 'legacy'];
-const detailLeftPanel = document.querySelector('.traditional-inline-detail .split__rugs-detail-panel--left');
-const diamonds = Array.from(document.querySelectorAll('.traditional-inline-detail .detail-diamond'));
-const cycleLabels = Array.from(document.querySelectorAll('.traditional-inline-detail .detail-cycle-label'));
-const collectionSubtagItems = Array.from(document.querySelectorAll('.traditional-copy-block__subtag-item'));
-const detailPageCount = diamonds.length || detailImageUrls.length;
-const detailImageSlotsPerCycle = Math.max(1, detailPageCount - 1);
-const detailSectionCount = cycleLabels.length || 1;
-const detailTotalSteps = detailPageCount * detailSectionCount;
-const detailPlaceholderIndex = detailPageCount - 1;
-const detailArrowLeft = document.querySelector('.traditional-inline-detail .detail-image-arrow--left');
-const detailArrowRight = document.querySelector('.traditional-inline-detail .detail-image-arrow--right');
-const detailPanel = document.querySelector('.traditional-inline-detail');
+  let index = Math.max(0, slides.findIndex((slide) => slide.classList.contains('is-active')));
+  if (index < 0) index = 0;
 
-function setCycleLabel(index) {
-  if (!cycleLabels.length) return;
-  const nextCycleIndex = (index + cycleLabels.length) % cycleLabels.length;
-  const cycleChanged = nextCycleIndex !== detailCycleIndex;
-  detailCycleIndex = nextCycleIndex;
-  cycleLabels.forEach((label, labelIndex) => {
-    label.classList.toggle('detail-cycle-label--active', labelIndex === detailCycleIndex);
+  const keepArrowsVisible = () => {
+    [prevBtn, nextBtn, pager].forEach((el) => {
+      if (!el) return;
+      el.hidden = false;
+      if ('disabled' in el) el.disabled = false;
+      el.style.setProperty('opacity', '1', 'important');
+      el.style.setProperty('visibility', 'visible', 'important');
+      el.style.setProperty('display', el === pager ? 'block' : 'flex', 'important');
+      el.style.setProperty('pointer-events', el === pager ? 'none' : 'auto', 'important');
+    });
+  };
+
+  const show = (nextIndex) => {
+    const total = slides.length;
+    index = ((nextIndex % total) + total) % total;
+    slides.forEach((slide, i) => {
+      const active = i === index;
+      slide.classList.toggle('is-active', active);
+      slide.setAttribute('aria-hidden', active ? 'false' : 'true');
+    });
+    diamonds.forEach((diamond, i) => {
+      diamond.classList.toggle('detail-diamond--active', i === index);
+    });
+    root.classList.toggle('is-first-slide', index === 0);
+    keepArrowsVisible();
+  };
+
+  prevBtn.addEventListener('click', (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    show(index - 1);
+    keepArrowsVisible();
+    prevBtn.blur();
   });
-  if (cycleChanged) {
-    const key = detailSectionKeys[detailCycleIndex] || detailSectionKeys[0];
-    window.dispatchEvent(
-      new CustomEvent('traditional:sync-section', {
-        detail: { key, index: detailCycleIndex },
-      })
-    );
-  }
-}
-
-function setDetailImage(index) {
-  if (!detailLeftPanel) return;
-  detailImageIndex = (index + detailPageCount) % detailPageCount;
-  const isPlaceholderState = detailImageIndex === detailPlaceholderIndex;
-  if (detailPanel) {
-    detailPanel.classList.toggle('is-placeholder', isPlaceholderState);
-  }
-  if (!isPlaceholderState) {
-    const imageStepIndex = detailImageIndex % detailImageSlotsPerCycle;
-    const imageIndex = (detailImageStartIndex + imageStepIndex) % detailImageUrls.length;
-    detailLeftPanel.style.setProperty('--detail-image-url', `url("${detailImageUrls[imageIndex]}")`);
-  }
-  diamonds.forEach((diamond, i) => {
-    diamond.classList.toggle('detail-diamond--active', i === detailImageIndex);
+  nextBtn.addEventListener('click', (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    show(index + 1);
+    keepArrowsVisible();
+    nextBtn.blur();
   });
-}
 
-function setDetailState(step) {
-  if (!detailPageCount) return;
-  const normalizedStep = ((step % detailTotalSteps) + detailTotalSteps) % detailTotalSteps;
-  detailStepIndex = normalizedStep;
-  const nextCycleIndex = Math.floor(normalizedStep / detailPageCount) % detailSectionCount;
-  const nextImageIndex = normalizedStep % detailPageCount;
-  setCycleLabel(nextCycleIndex);
-  setDetailImage(nextImageIndex);
-}
-
-function showPreviousDetailImage(event) {
-  event.preventDefault();
-  setDetailState(detailStepIndex - 1);
-}
-
-function showNextDetailImage(event) {
-  event.preventDefault();
-  if (detailImageIndex === detailPlaceholderIndex) {
-    detailImageStartIndex = 0;
-  }
-  setDetailState(detailStepIndex + 1);
-}
-
-if (detailArrowLeft) {
-  detailArrowLeft.addEventListener('click', showPreviousDetailImage);
-}
-if (detailArrowRight) {
-  detailArrowRight.addEventListener('click', showNextDetailImage);
-}
-
-if (detailSequenceRowTop) {
-  detailSequenceRowTop.addEventListener('click', function (e) {
-    const link = e.target.closest('.traditional-sequence__link');
-    if (!link || !detailSequenceRowTop.contains(link)) return;
-    e.preventDefault();
-    const baseImg = link.querySelector('.traditional-sequence__img--base');
-    const baseSrc = baseImg ? baseImg.getAttribute('src') : '';
-    const mappedIndex = detailImageUrls.indexOf(baseSrc);
-    const startImageIndex = Math.max(0, mappedIndex);
-    const panelIsVisible = detailPanel && detailPanel.classList.contains('is-visible');
-    if (!panelIsVisible) {
-      toggleHopscotchPanel();
-    }
-    detailImageStartIndex = startImageIndex;
-    const activeSubtagItem = collectionSubtagItems.find((item) => item.classList.contains('is-active'));
-    const activeSubtagKey = (activeSubtagItem && activeSubtagItem.dataset.collectionKey) || '';
-    const activeSectionIndex = detailSectionKeys.indexOf(activeSubtagKey);
-    const targetSectionIndex = activeSectionIndex >= 0 ? activeSectionIndex : detailCycleIndex;
-    const baseSectionStep = targetSectionIndex * detailPageCount;
-    setDetailState(baseSectionStep);
-  });
-}
-
-setDetailState(0);
+  keepArrowsVisible();
+  show(index);
+})();
 </script>
 </body>
 </html>

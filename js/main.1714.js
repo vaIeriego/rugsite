@@ -215,21 +215,29 @@ const initTraditionalCopyBlockWaterfallReveal = () => {
   const bodyCopy = textBlock.querySelector(".hero-square-carousel__kees-copy");
   const subLine = textBlock.querySelector(".hero-follow-image__sub");
   const collectionsLine = textBlock.querySelector(".traditional-copy-block__subtag");
-  const mainTargets = [title, bodyCopy].filter(Boolean);
   const lineTargets = [subLine, collectionsLine].filter(Boolean);
 
   textBlock.classList.remove("fixed-rise-reveal", "scroll-reveal", "is-revealed");
   textBlock.style.removeProperty("--reveal-delay");
 
-  mainTargets.forEach((node, index) => {
-    node.classList.remove(
+  if (title) {
+    title.classList.remove(
       "traditional-body-waterfall",
       "traditional-copy-main-rise",
       "is-revealed"
     );
-    node.classList.add("traditional-copy-main-rise");
-    node.style.setProperty("--traditional-main-delay", `${index * 120}ms`);
-  });
+    title.classList.add("traditional-copy-main-rise");
+    title.style.setProperty("--traditional-main-delay", "0ms");
+  }
+
+  if (bodyCopy) {
+    bodyCopy.classList.remove(
+      "traditional-body-waterfall",
+      "traditional-copy-main-rise",
+      "is-revealed"
+    );
+    bodyCopy.classList.add("traditional-body-waterfall");
+  }
 
   lineTargets.forEach((node, index) => {
     node.classList.remove(
@@ -241,8 +249,12 @@ const initTraditionalCopyBlockWaterfallReveal = () => {
     node.style.setProperty("--traditional-line-delay", `${index * 120}ms`);
   });
 
-  const revealMainText = () => {
-    mainTargets.forEach((node) => node.classList.add("is-revealed"));
+  const revealTitle = () => {
+    if (title) title.classList.add("is-revealed");
+  };
+
+  const revealBodyCopy = () => {
+    if (bodyCopy) bodyCopy.classList.add("is-revealed");
   };
 
   const revealCollectionLines = () => {
@@ -253,73 +265,85 @@ const initTraditionalCopyBlockWaterfallReveal = () => {
     "(prefers-reduced-motion: reduce)"
   ).matches;
   if (prefersReducedMotion) {
-    revealMainText();
+    revealTitle();
+    revealBodyCopy();
     revealCollectionLines();
     return;
   }
 
   window.setTimeout(() => {
-    window.requestAnimationFrame(revealMainText);
+    window.requestAnimationFrame(revealTitle);
   }, 80);
 
-  if (!lineTargets.length) return;
-
-  let observer = null;
-  let isListening = false;
-  const lineTrigger = subLine || collectionsLine;
-
-  const stopWatching = () => {
-    if (observer) {
-      observer.disconnect();
-      observer = null;
-    }
-    if (isListening) {
-      window.removeEventListener("scroll", revealLinesWhenVisible);
-      window.removeEventListener("resize", revealLinesWhenVisible);
-      window.removeEventListener("load", revealLinesWhenVisible);
-      isListening = false;
-    }
-  };
-
-  const revealLinesWhenVisible = () => {
-    if (lineTargets.every((node) => node.classList.contains("is-revealed"))) {
-      stopWatching();
+  const watchScrollReveal = (trigger, onReveal) => {
+    if (!trigger) {
+      onReveal();
       return;
     }
-    const rect = lineTrigger.getBoundingClientRect();
-    const isEnteringView =
-      rect.top <= window.innerHeight * 0.9 &&
-      rect.bottom >= window.innerHeight * 0.05;
-    if (!isEnteringView) return;
-    window.requestAnimationFrame(() => {
-      window.requestAnimationFrame(() => {
-        revealCollectionLines();
+
+    let observer = null;
+    let isListening = false;
+    let revealed = false;
+
+    const stopWatching = () => {
+      if (observer) {
+        observer.disconnect();
+        observer = null;
+      }
+      if (isListening) {
+        window.removeEventListener("scroll", revealWhenVisible);
+        window.removeEventListener("resize", revealWhenVisible);
+        window.removeEventListener("load", revealWhenVisible);
+        isListening = false;
+      }
+    };
+
+    const revealWhenVisible = () => {
+      if (revealed) {
         stopWatching();
+        return;
+      }
+      const rect = trigger.getBoundingClientRect();
+      const isEnteringView =
+        rect.top <= window.innerHeight * 0.88 &&
+        rect.bottom >= window.innerHeight * 0.06;
+      if (!isEnteringView) return;
+      revealed = true;
+      window.requestAnimationFrame(() => {
+        window.requestAnimationFrame(() => {
+          onReveal();
+          stopWatching();
+        });
       });
-    });
+    };
+
+    if ("IntersectionObserver" in window) {
+      observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            revealWhenVisible();
+          });
+        },
+        {
+          threshold: 0.12,
+          rootMargin: "0px 0px -12% 0px",
+        }
+      );
+      observer.observe(trigger);
+    }
+
+    window.addEventListener("scroll", revealWhenVisible, { passive: true });
+    window.addEventListener("resize", revealWhenVisible, { passive: true });
+    window.addEventListener("load", revealWhenVisible, { once: true });
+    isListening = true;
+    window.requestAnimationFrame(revealWhenVisible);
   };
 
-  if ("IntersectionObserver" in window) {
-    observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          revealLinesWhenVisible();
-        });
-      },
-      {
-        threshold: 0.08,
-        rootMargin: "0px 0px -10% 0px",
-      }
-    );
-    observer.observe(lineTrigger);
-  }
+  watchScrollReveal(bodyCopy, revealBodyCopy);
 
-  window.addEventListener("scroll", revealLinesWhenVisible, { passive: true });
-  window.addEventListener("resize", revealLinesWhenVisible, { passive: true });
-  window.addEventListener("load", revealLinesWhenVisible, { once: true });
-  isListening = true;
-  window.requestAnimationFrame(revealLinesWhenVisible);
+  if (!lineTargets.length) return;
+  watchScrollReveal(subLine || collectionsLine, revealCollectionLines);
 };
 
 const lockTraditionalScrollRevealTargets = () => {
@@ -1034,15 +1058,25 @@ const initTraditionalPostHeroReveal = () => {
 
 const initTraditionalIntroLinksAlignment = () => {
   if (!document.body.classList.contains("page-traditional")) return;
-  const line = document.querySelector(".traditional-intro-copy__line");
+  const title = document.querySelector(".traditional-intro-copy__sub");
   const links = document.querySelector(".traditional-intro-links");
-  if (!line || !links) return;
+  const overlay = document.querySelector(".traditional-intro-overlay");
+  if (!title || !links) return;
 
   let resizeRaf = 0;
   const sync = () => {
-    const width = Math.round(line.getBoundingClientRect().width);
-    if (width > 0) {
-      links.style.width = `${width}px`;
+    // Temporarily clear forced widths so title measures at its natural size.
+    links.style.removeProperty("width");
+    links.style.removeProperty("max-width");
+    if (overlay) overlay.style.removeProperty("width");
+
+    const width = Math.ceil(title.getBoundingClientRect().width);
+    if (width <= 0) return;
+    // Match pagination row to title width so outer arrows sit on title edges.
+    links.style.width = `${width}px`;
+    links.style.maxWidth = `${width}px`;
+    if (overlay) {
+      overlay.style.width = `${width}px`;
     }
   };
 
@@ -1054,12 +1088,112 @@ const initTraditionalIntroLinksAlignment = () => {
     });
   };
 
+  window.syncTraditionalIntroLinksAlignment = requestSync;
+
   requestSync();
   window.addEventListener("load", requestSync, { once: true });
   window.addEventListener("resize", requestSync, { passive: true });
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(requestSync).catch(() => {});
+  }
 };
 
 initTraditionalIntroLinksAlignment();
+
+const initTraditionalIntroWaterfallReveal = () => {
+  if (!document.body.classList.contains("page-traditional")) return;
+
+  const overlay = document.querySelector(".traditional-intro-overlay");
+  const title = document.querySelector(".traditional-intro-copy__sub");
+  const leftLink = document.querySelector(
+    ".traditional-intro-links__link--back"
+  );
+  const rightLink = document.querySelector(
+    ".traditional-intro-links__link--botanicals"
+  );
+  const steps = [
+    { node: title, delay: "0ms" },
+    { node: leftLink, delay: "220ms" },
+    { node: rightLink, delay: "420ms" },
+  ].filter((step) => step.node);
+
+  if (!overlay || !steps.length) return;
+
+  steps.forEach(({ node, delay }) => {
+    node.classList.remove(
+      "scroll-reveal",
+      "is-revealed",
+      "traditional-intro-waterfall"
+    );
+    node.classList.add("traditional-intro-waterfall");
+    node.style.setProperty("--traditional-intro-waterfall-delay", delay);
+  });
+
+  const revealAll = () => {
+    steps.forEach(({ node }) => node.classList.add("is-revealed"));
+  };
+
+  const prefersReducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+  if (prefersReducedMotion) {
+    revealAll();
+    return;
+  }
+
+  let revealed = false;
+  let observer = null;
+
+  const stopWatching = () => {
+    if (observer) {
+      observer.disconnect();
+      observer = null;
+    }
+    window.removeEventListener("scroll", revealWhenVisible);
+    window.removeEventListener("resize", revealWhenVisible);
+  };
+
+  const revealWhenVisible = () => {
+    if (revealed) {
+      stopWatching();
+      return;
+    }
+    const rect = overlay.getBoundingClientRect();
+    const isEnteringView =
+      rect.top <= window.innerHeight * 0.9 &&
+      rect.bottom >= window.innerHeight * 0.08;
+    if (!isEnteringView) return;
+    revealed = true;
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => {
+        revealAll();
+        stopWatching();
+      });
+    });
+  };
+
+  if ("IntersectionObserver" in window) {
+    observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          revealWhenVisible();
+        });
+      },
+      {
+        threshold: 0.15,
+        rootMargin: "0px 0px -10% 0px",
+      }
+    );
+    observer.observe(overlay);
+  }
+
+  window.addEventListener("scroll", revealWhenVisible, { passive: true });
+  window.addEventListener("resize", revealWhenVisible, { passive: true });
+  window.requestAnimationFrame(revealWhenVisible);
+};
+
+initTraditionalIntroWaterfallReveal();
 
 const initTraditionalRoomFloodUpload = () => {
   if (!document.body.classList.contains("page-traditional")) return;
