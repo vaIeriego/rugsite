@@ -13,6 +13,48 @@ function layoutViewportWidthPx() {
 const yearEl = document.getElementById("year");
 if (yearEl) yearEl.textContent = new Date().getFullYear();
 
+/** Footer color sequence — advances one step on every page load/refresh. */
+(() => {
+  const FOOTER_PALETTES = [
+    { bg: "#2f4590", text: "#ffffff" },
+    { bg: "#cf7b26", text: "#ffffff" },
+    { bg: "#4c3f4e", text: "#ffffff" },
+    { bg: "#eae1b8", text: "#000000" },
+    { bg: "#dd8379", text: "#000000" },
+    { bg: "#f6d322", text: "#000000" },
+    { bg: "#d1aca3", text: "#000000" },
+    { bg: "#90b476", text: "#ffffff" },
+    { bg: "#d82f2f", text: "#000000" },
+    { bg: "#f87c62", text: "#ffffff" },
+    { bg: "#9a9bb0", text: "#000000" },
+    { bg: "#56442c", text: "#ffffff" },
+    { bg: "#b6cbc6", text: "#000000" },
+    { bg: "#c9c9b9", text: "#000000" },
+  ];
+  const KEY = "milton-footer-palette-index";
+  let idx = 0;
+  try {
+    const raw = window.localStorage.getItem(KEY);
+    const parsed = Number.parseInt(raw || "0", 10);
+    if (Number.isFinite(parsed) && parsed >= 0) idx = parsed;
+  } catch (_) {
+    /* ignore storage errors */
+  }
+  const palette = FOOTER_PALETTES[idx % FOOTER_PALETTES.length];
+  const next = (idx + 1) % FOOTER_PALETTES.length;
+  try {
+    window.localStorage.setItem(KEY, String(next));
+  } catch (_) {
+    /* ignore storage errors */
+  }
+  const lightType = palette.text.toLowerCase() === "#ffffff";
+  document.querySelectorAll(".milton-contact-footer").forEach((footer) => {
+    footer.style.setProperty("--footer-bg", palette.bg);
+    footer.style.setProperty("--footer-fg", palette.text);
+    footer.classList.toggle("footer-type-light", lightType);
+  });
+})();
+
 /** Home hero: floating title layout runs before nav reads geometry (same scroll frame). */
 let syncFloatingTitleImmediate = null;
 

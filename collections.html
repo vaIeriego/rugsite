@@ -6,7 +6,7 @@
 <!-- Local dev: avoid stale CSS/JS while iterating (use with npm run dev:fresh for no-cache static server). -->
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
-<title>Collections</title>
+<title>Selected Work</title>
 <!-- Sync FOUC guard: keep home topbar paint stable before JS hydration. -->
 <style>
 html.hero-fouc-pending body.page-home #topbar,
@@ -39,31 +39,33 @@ box-shadow: none !important;
 }
 
 body.page-collections .topbar::before {
-background: #000000 !important;
+background: #ffffff !important;
 opacity: var(--hero-nav-fade-progress) !important;
 }
 
-body.page-collections .topbar .topbar__inquire,
-body.page-collections .topbar:not(.is-solid):not(.nav-sheet-visible) .topbar__inquire {
+body.page-home.page-collections .topbar .topbar__inquire,
+body.page-home.page-collections .topbar:not(.is-solid):not(.nav-sheet-visible) .topbar__inquire {
 color: #1c1b18 !important;
 }
 
-body.page-collections .topbar .hamburger__line,
-body.page-collections .topbar:not(.is-solid):not(.nav-sheet-visible) .hamburger__line {
+body.page-home.page-collections .topbar .hamburger__line,
+body.page-home.page-collections .topbar:not(.is-solid):not(.nav-sheet-visible) .hamburger__line {
 background-color: #1c1b18 !important;
 }
 
-body.page-collections .topbar.is-solid .topbar__inquire,
-body.page-collections .topbar.nav-sheet-visible .topbar__inquire {
-color: #ffffff !important;
+body.page-home.page-collections .topbar.is-solid .topbar__inquire,
+body.page-home.page-collections .topbar.nav-sheet-visible .topbar__inquire {
+color: #1c1b18 !important;
 }
 
-body.page-collections .topbar.is-solid .hamburger__line,
-body.page-collections .topbar.nav-sheet-visible .hamburger__line {
-background-color: #ffffff !important;
+body.page-home.page-collections .topbar.is-solid .hamburger__line,
+body.page-home.page-collections .topbar.nav-sheet-visible .hamburger__line {
+background-color: #1c1b18 !important;
 }
 
-body.page-collections .hero-title-float {
+body.page-collections .hero-title-float,
+body.page-collections .hero-title-float a,
+body.page-collections #heroTitle .text-block__title-home {
 color: #1c1b18 !important;
 }
 
@@ -92,19 +94,19 @@ margin-top: 0;
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Montserrat:wght@300;400;500;700&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.1740.css">
+<link rel="stylesheet" href="css/styles.1740.css?v=footerSaturated">
 </head>
 <body class="page-home page-traditional page-collections">
 
 <!-- ========== FIXED TOP BAR ========== -->
 <header class="topbar" id="topbar">
 <nav class="topbar__nav-left" aria-label="Work">
-<a href="index.html#home" class="topbar__inquire">Rugs</a>
-<a href="collections.html" class="topbar__inquire">Collections</a>
+<a href="project-list.html" class="topbar__inquire">PROJECT LIST</a>
+<a href="collections.html" class="topbar__inquire">SELECTED WORK</a>
 </nav>
 <nav class="topbar__nav-right" aria-label="Site links">
 <a href="about.html" class="topbar__inquire">About</a>
-<a href="about.html" class="topbar__inquire">Contact</a>
+<a href="contact.html" class="topbar__inquire">Contact</a>
 <a href="#contact" class="topbar__inquire topbar__resume-link">Resume</a>
 </nav>
 <button class="hamburger topbar__hamburger" id="hamburger" type="button" aria-label="Open menu" aria-controls="navOverlay" aria-expanded="false">
@@ -133,7 +135,7 @@ margin-top: 0;
 <section class="hero-follow-image" aria-label="Featured image">
 <img class="hero-follow-image__mark" src="images/v_123.png" alt="v123" decoding="async" draggable="false" style="-webkit-user-drag: none; user-select: none;">
 <p class="hero-follow-image__sub">print designer | rugs</p>
-<a href="about.html" class="hero-follow-image__contact">CONTACT</a>
+<a href="contact.html" class="hero-follow-image__contact">CONTACT</a>
 <div class="hero-square-carousel" aria-label="Featured square image carousel">
 <div class="hero-square-carousel__viewport">
 <div class="hero-square-carousel__track">
@@ -321,9 +323,9 @@ A selection of print and textile designs exploring color, ornament, florals, fol
 <nav class="nav-overlay" id="navOverlay" aria-hidden="true">
 <button class="nav-overlay__close" id="navClose" type="button" aria-label="Close menu">✕</button>
 <ul class="nav-overlay__list">
-<li><a href="collections.html">Collection</a></li>
+<li><a href="collections.html">SELECTED WORK</a></li>
 <li><a href="about.html">About</a></li>
-<li><a href="about.html">Contact</a></li>
+<li><a href="contact.html">Contact</a></li>
 </ul>
 </nav>
 
@@ -343,7 +345,7 @@ A selection of print and textile designs exploring color, ornament, florals, fol
 </div>
 </section>
 <script src="js/image-protect.js?v=1"></script>
-<script src="js/main.1715.js"></script>
+<script src="js/main.1715.js?v=collectionsNavGrey"></script>
 <script>
 (function () {
 	const keyFromTitle = (text) => {

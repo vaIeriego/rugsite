@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en" class="hero-fouc-pending">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<title>Project List</title>
+<script>
+(() => {
+  try {
+    if (window.sessionStorage.getItem("project-list-unlocked") === "1") {
+      document.documentElement.classList.add("project-list-unlocked");
+    }
+  } catch (_) {
+    /* ignore */
+  }
+})();
+</script>
+<style>
+html.hero-fouc-pending body.page-home #topbar,
+html.hero-fouc-pending body.page-home #topbar.is-solid {
+background: transparent !important;
+box-shadow: none !important;
+}
+html.hero-fouc-pending body.page-home #topbar::before,
+html.hero-fouc-pending body.page-home #topbar.is-solid::before {
+opacity: 0 !important;
+}
+html.hero-fouc-pending .hero-title-float:not(.is-layout-ready) {
+opacity: 0 !important;
+visibility: hidden !important;
+pointer-events: none !important;
+}
+html.hero-fouc-pending body.page-home #heroTitle {
+opacity: 0 !important;
+visibility: hidden !important;
+}
+html.project-list-unlocked .project-list-gate {
+display: none !important;
+}
+html:not(.project-list-unlocked) .project-list-access {
+display: none !important;
+}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Montserrat:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.1740.css?v=projectListYearGap">
+</head>
+<body class="page-home page-traditional page-hopscotch-detail page-project-list">
+
+<header class="topbar" id="topbar">
+<nav class="topbar__nav-left" aria-label="Work">
+<a href="project-list.html" class="topbar__inquire">PROJECT LIST</a>
+<a href="collections.html" class="topbar__inquire">SELECTED WORK</a>
+</nav>
+<nav class="topbar__nav-right" aria-label="Site links">
+<a href="about.html" class="topbar__inquire">About</a>
+<a href="contact.html" class="topbar__inquire">Contact</a>
+<a href="#contact" class="topbar__inquire topbar__resume-link">Resume</a>
+</nav>
+<button class="hamburger topbar__hamburger" id="hamburger" type="button" aria-label="Open menu" aria-controls="navOverlay" aria-expanded="false">
+<span class="hamburger__line"></span>
+<span class="hamburger__line"></span>
+</button>
+</header>
+
+<section class="split split--traditional-landing" id="home">
+<div class="split__rugs split__rugs--single split__rugs--traditional split__rugs--detail-split">
+<div class="split__rugs-detail-panel split__rugs-detail-panel--left">
+<div class="project-list-gate" id="projectListGateWrap">
+<p class="project-list-gate__label">Enter password to access</p>
+<form class="project-list-gate__form" id="projectListGate" novalidate>
+<input
+  class="project-list-gate__input"
+  id="projectListPassword"
+  type="password"
+  name="password"
+  autocomplete="current-password"
+  aria-label="Password"
+  required
+>
+<button class="project-list-gate__submit" type="submit">Enter</button>
+</form>
+<p class="project-list-gate__error" id="projectListGateError" hidden>Incorrect password</p>
+</div>
+<div class="project-list-access" id="projectListAccess">
+<p class="project-list-access__label">Project List</p>
+<div class="project-list-years" id="projectListYears">
+<div class="project-list-year" data-year="2025">
+<button class="project-list-year__toggle" type="button" aria-expanded="false" aria-controls="projectListProjects-2025">
+  <span class="project-list-year__current">2025</span>
+</button>
+<div class="project-list-year__projects" id="projectListProjects-2025" hidden>
+  <p class="project-list-access__item"><span class="project-list-access__item-lead">CHD Home Textiles:</span> Traditional Rugs (2026)</p>
+</div>
+</div>
+<div class="project-list-year" data-year="2026">
+<button class="project-list-year__toggle" type="button" aria-expanded="false" aria-controls="projectListProjects-2026">
+  <span class="project-list-year__current">2026</span>
+</button>
+<div class="project-list-year__projects" id="projectListProjects-2026" hidden></div>
+</div>
+<div class="project-list-year" data-year="2027">
+<button class="project-list-year__toggle" type="button" aria-expanded="false" aria-controls="projectListProjects-2027">
+  <span class="project-list-year__current">2027</span>
+</button>
+<div class="project-list-year__projects" id="projectListProjects-2027" hidden></div>
+</div>
+</div>
+</div>
+</div>
+<div class="split__rugs-detail-panel split__rugs-detail-panel--right" aria-hidden="true"></div>
+</div>
+<div class="text-block" id="textBlock">
+<h1 class="text-block__title" id="heroTitle"><a href="index.html#home" class="text-block__title-home" aria-label="VALERIE GONZALEZ">V<span class="kern-after-v">A</span>LERI<span class="kern-after-l">E</span> G<span class="kern-after-g">O</span>NZALEZ</a></h1>
+</div>
+</section>
+
+<main class="blank-detail-page" aria-label="Project List"></main>
+
+<section id="contact" class="milton-contact-footer" aria-label="Contact details">
+<div class="milton-contact-footer__inner">
+<p class="milton-contact-footer__mark">
+<img class="milton-contact-footer__mark-img" src="images/v_123.png" alt="v123" decoding="async" draggable="false" style="-webkit-user-drag: none; user-select: none;">
+</p>
+<a class="milton-contact-footer__line" href="mailto:info@miltontextiles.com">info@miltontextiles.com</a>
+<p class="milton-contact-footer__line"><a href="index.html#home">Instagram</a><span aria-hidden="true">•</span><a href="collections.html">Pinterest</a></p>
+<p class="milton-contact-footer__line">Made in the USA</p>
+<p class="milton-contact-footer__line">Site by G&amp;W</p>
+<p class="milton-contact-footer__copyright">All Rights Reserved &copy; <span id="year"></span> Milton Textiles</p>
+</div>
+</section>
+
+<nav class="nav-overlay" id="navOverlay" aria-hidden="true">
+<button class="nav-overlay__close" id="navClose" type="button" aria-label="Close menu">✕</button>
+<ul class="nav-overlay__list">
+<li><a href="project-list.html">PROJECT LIST</a></li>
+<li><a href="collections.html">SELECTED WORK</a></li>
+<li><a href="about.html">About</a></li>
+<li><a href="contact.html">Contact</a></li>
+</ul>
+</nav>
+
+<script src="js/image-protect.js?v=1"></script>
+<script src="js/main.1715.js?v=projectListAccess"></script>
+<script>
+(() => {
+  const UNLOCK_KEY = "project-list-unlocked";
+  const PASSWORD = "textiles@1889";
+  const form = document.getElementById("projectListGate");
+  const input = document.getElementById("projectListPassword");
+  const error = document.getElementById("projectListGateError");
+
+  const showAccess = () => {
+    document.documentElement.classList.add("project-list-unlocked");
+    document.body.classList.add("project-list-unlocked");
+  };
+
+  try {
+    if (window.sessionStorage.getItem(UNLOCK_KEY) === "1") {
+      showAccess();
+    }
+  } catch (_) {
+    /* ignore storage errors */
+  }
+
+  if (!form || !input) return;
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const value = String(input.value || "");
+    if (value !== PASSWORD) {
+      if (error) error.hidden = false;
+      input.select();
+      input.focus();
+      return;
+    }
+    if (error) error.hidden = true;
+    try {
+      window.sessionStorage.setItem(UNLOCK_KEY, "1");
+    } catch (_) {
+      /* ignore storage errors */
+    }
+    showAccess();
+  });
+})();
+
+(() => {
+  const yearsRoot = document.getElementById("projectListYears");
+  if (!yearsRoot) return;
+  const yearBlocks = Array.from(yearsRoot.querySelectorAll(".project-list-year"));
+
+  const closeAll = () => {
+    yearBlocks.forEach((block) => {
+      const toggle = block.querySelector(".project-list-year__toggle");
+      const projects = block.querySelector(".project-list-year__projects");
+      if (toggle) toggle.setAttribute("aria-expanded", "false");
+      if (projects) projects.hidden = true;
+      block.classList.remove("is-open");
+    });
+    yearsRoot.classList.remove("is-expanded");
+  };
+
+  yearBlocks.forEach((block) => {
+    const toggle = block.querySelector(".project-list-year__toggle");
+    const projects = block.querySelector(".project-list-year__projects");
+    if (!toggle || !projects) return;
+
+    toggle.addEventListener("click", (event) => {
+      event.stopPropagation();
+      const willOpen = projects.hidden;
+      closeAll();
+      if (!willOpen) return;
+      projects.hidden = false;
+      toggle.setAttribute("aria-expanded", "true");
+      block.classList.add("is-open");
+      yearsRoot.classList.add("is-expanded");
+    });
+  });
+
+  document.addEventListener("click", (event) => {
+    if (!yearsRoot.contains(event.target)) closeAll();
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") closeAll();
+  });
+})();
+</script>
+</body>
+</html>

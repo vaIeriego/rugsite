@@ -13,6 +13,48 @@ function layoutViewportWidthPx() {
 const yearEl = document.getElementById("year");
 if (yearEl) yearEl.textContent = new Date().getFullYear();
 
+/** Footer color sequence — advances one step on every page load/refresh. */
+(() => {
+  const FOOTER_PALETTES = [
+    { bg: "#2f4590", text: "#ffffff" },
+    { bg: "#cf7b26", text: "#ffffff" },
+    { bg: "#4c3f4e", text: "#ffffff" },
+    { bg: "#eae1b8", text: "#000000" },
+    { bg: "#dd8379", text: "#000000" },
+    { bg: "#f6d322", text: "#000000" },
+    { bg: "#d1aca3", text: "#000000" },
+    { bg: "#90b476", text: "#ffffff" },
+    { bg: "#d82f2f", text: "#000000" },
+    { bg: "#f87c62", text: "#ffffff" },
+    { bg: "#9a9bb0", text: "#000000" },
+    { bg: "#56442c", text: "#ffffff" },
+    { bg: "#b6cbc6", text: "#000000" },
+    { bg: "#c9c9b9", text: "#000000" },
+  ];
+  const KEY = "milton-footer-palette-index";
+  let idx = 0;
+  try {
+    const raw = window.localStorage.getItem(KEY);
+    const parsed = Number.parseInt(raw || "0", 10);
+    if (Number.isFinite(parsed) && parsed >= 0) idx = parsed;
+  } catch (_) {
+    /* ignore storage errors */
+  }
+  const palette = FOOTER_PALETTES[idx % FOOTER_PALETTES.length];
+  const next = (idx + 1) % FOOTER_PALETTES.length;
+  try {
+    window.localStorage.setItem(KEY, String(next));
+  } catch (_) {
+    /* ignore storage errors */
+  }
+  const lightType = palette.text.toLowerCase() === "#ffffff";
+  document.querySelectorAll(".milton-contact-footer").forEach((footer) => {
+    footer.style.setProperty("--footer-bg", palette.bg);
+    footer.style.setProperty("--footer-fg", palette.text);
+    footer.classList.toggle("footer-type-light", lightType);
+  });
+})();
+
 /** Home hero: floating title layout runs before nav reads geometry (same scroll frame). */
 let syncFloatingTitleImmediate = null;
 
@@ -2096,10 +2138,10 @@ if (
     /** Hard pin while over the hero: text bottom = heroBottom − this. */
     const HERO_TITLE_BOTTOM_FLOOR_PX = 30;
     const CSS_PT_TO_PX = 96 / 72;
-    /** Delayed scale response for Valerie (no bounce/overshoot). */
-    const TITLE_SCALE_LAG = 0.32;
-    /** Fast catch-up with a slight delay — scale only; Y stays scroll-exact. */
-    const TITLE_SCALE_BLEND = 0.3;
+    /** Delayed scale response — lower = more lag before extremes settle. */
+    const TITLE_SCALE_LAG = 0.18;
+    /** Per-scroll-frame catch-up; keeps a slight delay on zoom only. */
+    const TITLE_SCALE_BLEND = 0.16;
     /** Reduce baseline compensation strength so scale ease does less vertical travel. */
     const TITLE_Y_SCALE_COMPENSATION_FACTOR = 0.18;
     const TITLE_SPRING_SETTLE_Y = 0.08;
@@ -2169,12 +2211,9 @@ if (
         titleRect.right > navRect.left &&
         titleRect.left < navRect.right;
       if (IS_COLLECTIONS_PAGE) {
-        floatingTitle.classList.toggle("is-dark", !overlapsNav);
-        floatingTitle.style.setProperty(
-          "color",
-          overlapsNav ? "#ffffff" : "#1c1b18",
-          "important"
-        );
+        // Light grey nav sheet: keep title dark for contrast.
+        floatingTitle.classList.add("is-dark");
+        floatingTitle.style.setProperty("color", "#1c1b18", "important");
         floatingTitle.classList.remove("is-hidden");
         return;
       }
@@ -2445,8 +2484,9 @@ if (
         1
       );
       const navLiftProgress = 1 - Math.pow(1 - navLiftLinear, 1.9);
-      // Snappier size curve so shrink/grow feels faster across scroll.
-      const scaleEase = scaleP;
+      // Soft land at largest + smallest: ease slows as zoom approaches either end.
+      const scaleEase =
+        scaleP * scaleP * scaleP * (scaleP * (scaleP * 6 - 15) + 10);
       const gapEase = scaleP;
       const targetHeroBottomGap =
         HERO_TITLE_BOTTOM_GAP_START_PX +
@@ -2498,9 +2538,9 @@ if (
       springTargetScaleX = scaleX;
       springTargetScaleY = scaleY;
       springInit = true;
-      // Placement is scroll-exact; scale has a slight delayed catch-up.
+      // Placement is scroll-exact; zoom lags slightly into largest/smallest.
       springY = clampedY;
-      if (isDocked || inRefreshFreeze || !Number.isFinite(springScaleX) || !Number.isFinite(springScaleY)) {
+      if (inRefreshFreeze || !Number.isFinite(springScaleX) || !Number.isFinite(springScaleY)) {
         springScaleX = scaleX;
         springScaleY = scaleY;
         if (springRaf) {
