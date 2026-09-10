@@ -1382,17 +1382,31 @@ const initTraditionalIntroLinksAlignment = () => {
   if (!title || !links) return;
 
   let resizeRaf = 0;
+  const LINK_GAP_PX = 56;
   const sync = () => {
-    // Temporarily clear forced widths so title measures at its natural size.
+    // Temporarily clear forced widths so title/links measure at natural size.
     links.style.removeProperty("width");
     links.style.removeProperty("max-width");
+    links.style.removeProperty("gap");
+    links.style.removeProperty("justify-content");
     if (overlay) overlay.style.removeProperty("width");
 
-    const width = Math.ceil(title.getBoundingClientRect().width);
+    const titleWidth = Math.ceil(title.getBoundingClientRect().width);
+    const linkEls = Array.from(
+      links.querySelectorAll(".traditional-intro-links__link")
+    ).filter((el) => el.offsetParent !== null || el.getClientRects().length);
+    const linksContentWidth = linkEls.reduce((sum, el, index) => {
+      const w = el.getBoundingClientRect().width;
+      return sum + w + (index > 0 ? LINK_GAP_PX : 0);
+    }, 0);
+    const width = Math.max(titleWidth, Math.ceil(linksContentWidth));
     if (width <= 0) return;
-    // Match pagination row to title width so outer arrows sit on title edges.
+
+    // Match row to the wider of title vs spaced links; title stays centered above.
     links.style.width = `${width}px`;
     links.style.maxWidth = `${width}px`;
+    links.style.gap = `${LINK_GAP_PX}px`;
+    links.style.justifyContent = "space-between";
     if (overlay) {
       overlay.style.width = `${width}px`;
     }
