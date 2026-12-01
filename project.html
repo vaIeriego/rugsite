@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en" class="hero-fouc-pending">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<title>Project</title>
+<style>
+html.hero-fouc-pending body.page-home #topbar,
+html.hero-fouc-pending body.page-home #topbar.is-solid {
+background: transparent !important;
+box-shadow: none !important;
+}
+html.hero-fouc-pending body.page-home #topbar::before,
+html.hero-fouc-pending body.page-home #topbar.is-solid::before {
+opacity: 0 !important;
+}
+html.hero-fouc-pending .hero-title-float:not(.is-layout-ready) {
+opacity: 0 !important;
+visibility: hidden !important;
+pointer-events: none !important;
+}
+html.hero-fouc-pending body.page-home #heroTitle {
+opacity: 0 !important;
+visibility: hidden !important;
+}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Montserrat:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.1740.css?v=projectListLink">
+</head>
+<body class="page-home page-traditional page-hopscotch-detail page-project-list page-project-detail">
+
+<header class="topbar" id="topbar">
+<nav class="topbar__nav-left" aria-label="Work">
+<a href="project-list.html" class="topbar__inquire">PROJECT LIST</a>
+</nav>
+<nav class="topbar__nav-right" aria-label="Site links">
+<a href="about.html" class="topbar__inquire">About</a>
+<a href="contact.html" class="topbar__inquire">Contact</a>
+<a href="about.html#resume" class="topbar__inquire topbar__resume-link">Resume</a>
+</nav>
+<button class="hamburger topbar__hamburger" id="hamburger" type="button" aria-label="Open menu" aria-controls="navOverlay" aria-expanded="false">
+<span class="hamburger__line"></span>
+<span class="hamburger__line"></span>
+</button>
+</header>
+
+<section class="split split--traditional-landing" id="home">
+<div class="split__rugs split__rugs--single split__rugs--traditional split__rugs--detail-split">
+<div class="split__rugs-detail-panel split__rugs-detail-panel--left">
+<h1 class="project-detail__title" id="projectTitle">Project</h1>
+</div>
+<div class="split__rugs-detail-panel split__rugs-detail-panel--right" aria-hidden="true"></div>
+</div>
+<div class="text-block" id="textBlock">
+<h1 class="text-block__title" id="heroTitle"><a href="index.html#home" class="text-block__title-home" aria-label="VALERIE GONZALEZ">V<span class="kern-after-v">A</span>LERI<span class="kern-after-l">E</span> G<span class="kern-after-g">O</span>NZALEZ</a></h1>
+</div>
+</section>
+
+<main class="blank-detail-page" aria-label="Project"></main>
+
+<section id="contact" class="milton-contact-footer" aria-label="Contact details">
+<div class="milton-contact-footer__inner">
+<p class="milton-contact-footer__mark">
+<img class="milton-contact-footer__mark-img" src="images/v_123.png" alt="v123" decoding="async" draggable="false" style="-webkit-user-drag: none; user-select: none;">
+</p>
+<a class="milton-contact-footer__line" href="mailto:gonzalez@alumni.cooper.edu">gonzalez@alumni.cooper.edu</a>
+<p class="milton-contact-footer__line">NEW YORK</p>
+<p class="milton-contact-footer__copyright">ALL RIGHTS RESERVED © VALERIE MONDAY 2027</p>
+</div>
+</section>
+
+<nav class="nav-overlay" id="navOverlay" aria-hidden="true">
+<button class="nav-overlay__close" id="navClose" type="button" aria-label="Close menu">✕</button>
+<ul class="nav-overlay__list">
+<li><a href="project-list.html">PROJECT LIST</a></li>
+<li><a href="about.html">About</a></li>
+<li><a href="contact.html">Contact</a></li>
+</ul>
+</nav>
+
+<script src="js/image-protect.js?v=1"></script>
+<script src="js/main.1715.js?v=footerColors"></script>
+<script>
+(() => {
+  const params = new URLSearchParams(window.location.search);
+  const title = (params.get("title") || "Project").trim();
+  const heading = document.getElementById("projectTitle");
+  if (heading) heading.textContent = title;
+  document.title = title;
+})();
+</script>
+</body>
+</html>

@@ -93,7 +93,7 @@ html.start-at-collection body.page-home .hero-title-float.is-layout-ready {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Montserrat:wght@300;400;500;700&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.1741.css?v=wovensLinkSpace">
+  <link rel="stylesheet" href="css/styles.1741.css?v=exploreFadeHalf">
   <style>
   body.page-traditional .traditional-sequence {
     margin-bottom: 0 !important;
@@ -109,8 +109,73 @@ html.start-at-collection body.page-home .hero-title-float.is-layout-ready {
     margin: 0 0 370px !important;
     padding: 300px 0 0 !important;
   }
+  body.page-traditional .traditional-mid-panel__rect {
+    opacity: 0;
+  }
+  body.is-bath-spread .traditional-mid-panel {
+    position: relative;
+    z-index: 96;
+  }
+  body.is-bath-spread .traditional-mid-panel__rect {
+    position: relative;
+    z-index: 1;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    body.page-traditional .traditional-mid-panel__rect {
+      opacity: 1;
+    }
+  }
   body.page-traditional .project-split {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+    align-items: start !important;
+    width: min(1380px, calc(100% - 48px)) !important;
+  }
+  body.page-traditional .project-split-pin {
+    position: relative !important;
+    width: 100% !important;
     margin-top: 236px !important;
+    overflow: visible !important;
+  }
+  body.page-traditional .project-split-pin__sticky {
+    position: sticky !important;
+    top: 0 !important;
+    min-height: 0 !important;
+    display: block !important;
+    padding: 24px 0 48px !important;
+    overflow: hidden !important;
+    overscroll-behavior-x: none !important;
+  }
+  body.page-traditional .project-split-rail {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: flex-start !important;
+    gap: 60px !important;
+    width: max-content !important;
+    transform: translate3d(0, 0, 0);
+    will-change: transform;
+    transition: none !important;
+    backface-visibility: hidden;
+  }
+  body.page-traditional .project-split-rail__panel {
+    flex: 0 0 100vw !important;
+    width: 100vw !important;
+    max-width: 100vw !important;
+    box-sizing: border-box !important;
+    display: flex !important;
+    justify-content: center !important;
+    padding: 0 24px !important;
+    opacity: 1;
+    transition: none !important;
+    will-change: opacity, transform;
+  }
+  body.page-traditional .project-split__copy {
+    align-self: start !important;
+    transform: translateY(100px) !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    box-sizing: border-box !important;
   }
   body.page-traditional .traditional-intro-copy__sub,
   body.page-traditional .traditional-copy-block .hero-follow-image__sub {
@@ -130,78 +195,199 @@ html.start-at-collection body.page-home .hero-title-float.is-layout-ready {
     margin-bottom: 400px !important;
   }
   /* Project-split slideshow chrome + arrows */
-  .project-split__viewport {
-    position: relative !important;
-    background: #f7f4ee !important;
+  .project-split__media {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    aspect-ratio: auto !important;
   }
-  .project-split__detail-chrome {
-    position: absolute !important;
-    inset: 0 !important;
-    z-index: 2 !important;
-    pointer-events: none !important;
-  }
-  .project-split__detail-chrome .detail-cycle-labels {
-    position: absolute !important;
-    top: 8% !important;
-    left: 16% !important;
+  .project-split__media .detail-cycle-labels {
+    position: static !important;
+    top: auto !important;
+    left: auto !important;
     display: flex !important;
     align-items: center !important;
+    justify-content: flex-start !important;
     gap: 0 !important;
+    margin: 0 0 28px !important;
+    padding: 0 !important;
     font-family: 'Montserrat', sans-serif !important;
     font-size: clamp(8px, 0.85vw, 10.72px) !important;
     letter-spacing: 0.12em !important;
     text-transform: uppercase !important;
     color: #b8b3a7 !important;
+    white-space: nowrap !important;
+    z-index: 2 !important;
+    opacity: 1 !important;
+    transition: opacity 0.4s ease !important;
   }
-  .project-split__detail-chrome .detail-cycle-label {
+  .project-split__media .detail-cycle-labels.is-overlapped {
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+  .project-split__media .detail-cycle-label {
     display: inline-block !important;
     white-space: nowrap !important;
     color: #b8b3a7 !important;
   }
-  .project-split__detail-chrome .detail-cycle-sep {
+  .project-split__media .detail-cycle-sep {
     display: inline-block !important;
     margin: 0 8px !important;
     color: #b8b3a7 !important;
   }
-  .project-split__detail-chrome .detail-cycle-label--active {
+  .project-split__media .detail-cycle-label--active {
     color: #11100e !important;
   }
-  .project-split__detail-chrome .detail-diamonds {
-    position: absolute !important;
-    left: 50% !important;
-    bottom: 8% !important;
-    display: flex !important;
-    align-items: center !important;
-    gap: clamp(14px, 2vw, 26px) !important;
-    transform: translateX(-50%) !important;
+  .project-split__viewport {
+    position: relative !important;
+    width: 100% !important;
+    aspect-ratio: 0.95 / 1 !important;
+    min-height: 620px !important;
+    background: transparent !important;
+    overflow: visible !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    outline: none !important;
   }
-  .project-split__detail-chrome .detail-diamond {
+  .project-split__track {
+    position: relative !important;
+    /* Nearly full stage; side gutters keep arrows clear without shrinking the image */
+    width: calc(100% - 72px) !important;
+    height: 100% !important;
+    margin: 0 auto !important;
+    overflow: visible !important;
+    border-radius: 0 !important;
+  }
+  .project-split__media .detail-diamonds {
+    position: static !important;
+    left: auto !important;
+    bottom: auto !important;
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: clamp(8px, 1.2vw, 14px) !important;
+    transform: none !important;
+    /* Match image track width so diamonds center under the image */
+    width: 90% !important;
+    max-width: 100% !important;
+    margin: 78px auto 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    z-index: 2 !important;
+  }
+  .project-split .project-split__media .detail-diamonds {
+    margin-top: 38px !important;
+  }
+  /* Horizontal image strip (arrow-controlled) */
+  .project-split.is-hscroll .project-split__viewport {
+    overflow: hidden !important;
+  }
+  .project-split.is-hscroll .project-split__track {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: stretch !important;
+    width: max-content !important;
+    height: 100% !important;
+    margin: 0 !important;
+    transform: translate3d(0, 0, 0);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    will-change: transform;
+  }
+  .project-split.is-hscroll .project-split__slide {
+    position: relative !important;
+    inset: auto !important;
+    flex: 0 0 auto !important;
+    width: var(--project-split-slide-width, 100%) !important;
+    height: 100% !important;
+    opacity: 0 !important;
+    overflow: hidden !important;
+    pointer-events: none !important;
+    transition: none !important;
+  }
+  .project-split.is-hscroll .project-split__slide.is-active,
+  .project-split.is-hscroll .project-split__slide.is-shown {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+  }
+  .project-split__media .detail-diamond {
     display: block !important;
     width: 6.1px !important;
     height: 6.1px !important;
     background: #d9d5c8 !important;
     transform: rotate(45deg) !important;
+    border: 0 !important;
   }
-  .project-split__detail-chrome .detail-diamond--active {
+  .project-split__media .detail-diamond--active {
     background: #11100e !important;
   }
+  .project-split__media .detail-diamond.is-offstage {
+    display: none !important;
+  }
+  .project-split__slide {
+    background: transparent !important;
+    border: 0 !important;
+    overflow: visible !important;
+    inset: 0 !important;
+  }
   .project-split__slide img {
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
     object-fit: contain !important;
-    padding: 12% 14% 16% !important;
+    object-position: center center !important;
+    padding: 0 !important;
     box-sizing: border-box !important;
-    background: #f7f4ee !important;
+    background: transparent !important;
+    border: 0 !important;
+    outline: none !important;
+    box-shadow: none !important;
+    transform: none !important;
+  }
+  /* Keep full image visible; only tiny insets for type differentiation */
+  .project-split__slide--room-square {
+    inset: 0 !important;
+  }
+  .project-split__slide--single-rug {
+    inset: 0 4% !important;
+  }
+  .project-split__slide--rug-series {
+    inset: 0 !important;
+  }
+  .project-split--adler .project-split__track {
+    width: calc(100% - 72px) !important;
+  }
+  .project-split--adler .project-split__slide {
+    inset: 0 !important;
+  }
+  .project-split--adler .project-split__slide--room-square {
+    inset: 0 !important;
+  }
+  .project-split--adler .project-split__slide--single-rug {
+    inset: 0 4% !important;
+  }
+  .project-split--adler .project-split__slide--rug-series {
+    inset: 0 !important;
+  }
+  .project-split--adler .project-split__media .detail-diamonds {
+    width: 90% !important;
   }
   .project-split__pager.detail-image-arrows {
     position: absolute !important;
-    inset: 12% 4% 16% !important;
+    /* Sit over the image area only (below labels, above diamonds) */
+    top: 48px !important;
+    bottom: 90px !important;
+    left: 0 !important;
+    right: 0 !important;
     z-index: 30 !important;
     pointer-events: none !important;
   }
   .project-split__arrow.detail-image-arrow {
     position: absolute !important;
     top: 50% !important;
-    width: 28.5px !important;
-    height: 28.5px !important;
+    width: 35.625px !important;
+    height: 35.625px !important;
     margin: 0 !important;
     padding: 0 !important;
     border: 0 !important;
@@ -222,19 +408,19 @@ html.start-at-collection body.page-home .hero-title-float.is-layout-ready {
   }
   .project-split__arrow.detail-image-arrow::before {
     content: "" !important;
-    width: 9px !important;
-    height: 9px !important;
+    width: 11.25px !important;
+    height: 11.25px !important;
     display: block !important;
-    border-top: 2px solid rgba(17, 16, 14, 0.82) !important;
-    border-right: 2px solid rgba(17, 16, 14, 0.82) !important;
+    border-top: 1.35px solid rgba(17, 16, 14, 0.82) !important;
+    border-right: 1.35px solid rgba(17, 16, 14, 0.82) !important;
     transition: border-color 0.24s ease !important;
   }
   .project-split__arrow.detail-image-arrow--left {
-    left: 0 !important;
+    left: -35px !important;
     right: auto !important;
   }
   .project-split__arrow.detail-image-arrow--right {
-    right: 0 !important;
+    right: -35px !important;
     left: auto !important;
   }
   .project-split__arrow.detail-image-arrow--left::before {
@@ -266,6 +452,42 @@ html.start-at-collection body.page-home .hero-title-float.is-layout-ready {
   .project-split__nav-link:focus-visible {
     color: #111 !important;
   }
+
+  #bath-title-layer {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 0 !important;
+    z-index: 90 !important;
+    overflow: visible !important;
+    pointer-events: none !important;
+    transform: none !important;
+  }
+  #bath-title-layer .is-nav-stuck {
+    position: fixed !important;
+    top: var(--bath-title-stick-top, 0px) !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    margin: 0 !important;
+    transform: none !important;
+    z-index: 90 !important;
+    text-align: center !important;
+    pointer-events: none !important;
+    font-family: 'Montserrat', system-ui, sans-serif !important;
+    font-size: calc(1rem + 10pt) !important;
+    font-weight: 500 !important;
+    line-height: 1.02 !important;
+    letter-spacing: 0.13em !important;
+    text-transform: uppercase !important;
+    color: #141412 !important;
+  }
+  body.is-bath-spread .bath-title-placeholder {
+    display: block;
+    visibility: hidden;
+    pointer-events: none;
+  }
   </style>
  </head>
 <body class="page-home page-traditional">
@@ -273,7 +495,6 @@ html.start-at-collection body.page-home .hero-title-float.is-layout-ready {
 <header class="topbar" id="topbar">
 <nav class="topbar__nav-left" aria-label="Work">
 <a href="project-list.html" class="topbar__inquire">PROJECT LIST</a>
-<a href="collections.html" class="topbar__inquire">SELECTED WORK</a>
 </nav>
 <nav class="topbar__nav-right" aria-label="Site links">
 <a href="about.html" class="topbar__inquire">About</a>
@@ -331,7 +552,7 @@ these rugs create a warm, collected look with an heirloom-inspired feel.
 <div class="traditional-sequence__viewport">
 <div class="traditional-sequence__row traditional-sequence__row--top">
 <figure class="traditional-sequence__card">
-<a class="traditional-sequence__link" href="about.html" aria-label="Open About Me page">
+<a class="traditional-sequence__link" href="pattern-detail.html?slide=0" aria-label="Open Hopscotch Clover">
 <div class="traditional-sequence__media">
 <img class="traditional-sequence__img traditional-sequence__img--base" src="images/SquiggleBorderSeaweedRug_2000x.jpg" alt="Hopscotch Clover swatch" decoding="async" draggable="false" style="-webkit-user-drag: none; user-select: none;">
 <img class="traditional-sequence__img traditional-sequence__img--hover" src="images/SquiggleBorderSoftClayRug_2000x.jpg.webp" alt="" decoding="async" draggable="false" style="-webkit-user-drag: none; user-select: none;">
@@ -340,7 +561,7 @@ these rugs create a warm, collected look with an heirloom-inspired feel.
 </a>
 </figure>
 <figure class="traditional-sequence__card">
-<a class="traditional-sequence__link" href="images/SquiggleBorderSoftClayRug_2000x.jpg.webp" aria-label="Open Hopscotch Shell swatch">
+<a class="traditional-sequence__link" href="pattern-detail.html?slide=1" aria-label="Open Hopscotch Shell">
 <div class="traditional-sequence__media">
 <img class="traditional-sequence__img traditional-sequence__img--base" src="images/SquiggleBorderSoftClayRug_2000x.jpg.webp" alt="Hopscotch Shell swatch" decoding="async" draggable="false" style="-webkit-user-drag: none; user-select: none;">
 <img class="traditional-sequence__img traditional-sequence__img--hover" src="images/SquiggleBorderBlueJeansRug_2000x-1.jpg.webp" alt="" decoding="async" draggable="false" style="-webkit-user-drag: none; user-select: none;">
@@ -349,7 +570,7 @@ these rugs create a warm, collected look with an heirloom-inspired feel.
 </a>
 </figure>
 <figure class="traditional-sequence__card">
-<a class="traditional-sequence__link" href="images/SquiggleBorderBlueJeansRug_2000x-1.jpg.webp" aria-label="Open Hopscotch Neptune swatch">
+<a class="traditional-sequence__link" href="pattern-detail.html?slide=2" aria-label="Open Hopscotch Neptune">
 <div class="traditional-sequence__media">
 <img class="traditional-sequence__img traditional-sequence__img--base" src="images/SquiggleBorderBlueJeansRug_2000x-1.jpg.webp" alt="Hopscotch Neptune swatch" decoding="async" draggable="false" style="-webkit-user-drag: none; user-select: none;">
 <img class="traditional-sequence__img traditional-sequence__img--hover" src="images/SquiggleBorderSeaweedRug_2000x.jpg" alt="" decoding="async" draggable="false" style="-webkit-user-drag: none; user-select: none;">
@@ -358,7 +579,7 @@ these rugs create a warm, collected look with an heirloom-inspired feel.
 </a>
 </figure>
 <figure class="traditional-sequence__card">
-<a class="traditional-sequence__link" href="images/SquiggleBorderGoldenReefRug_2000x.jpg" aria-label="Open Zelda Provence swatch">
+<a class="traditional-sequence__link" href="pattern-detail.html?slide=3" aria-label="Open Zelda Provence">
 <div class="traditional-sequence__media">
 <img class="traditional-sequence__img traditional-sequence__img--base" src="images/SquiggleBorderGoldenReefRug_2000x.jpg" alt="Zelda Provence swatch" decoding="async" draggable="false" style="-webkit-user-drag: none; user-select: none;">
 <img class="traditional-sequence__img traditional-sequence__img--hover" src="images/SquiggleBorderCamelRug_2000x.jpg" alt="" decoding="async" draggable="false" style="-webkit-user-drag: none; user-select: none;">
@@ -367,7 +588,7 @@ these rugs create a warm, collected look with an heirloom-inspired feel.
 </a>
 </figure>
 <figure class="traditional-sequence__card">
-<a class="traditional-sequence__link" href="images/SquiggleBorderCamelRug_2000x.jpg" aria-label="Open Zelda Crass swatch">
+<a class="traditional-sequence__link" href="pattern-detail.html?slide=4" aria-label="Open Zelda Crass">
 <div class="traditional-sequence__media">
 <img class="traditional-sequence__img traditional-sequence__img--base" src="images/SquiggleBorderCamelRug_2000x.jpg" alt="Zelda Crass swatch" decoding="async" draggable="false" style="-webkit-user-drag: none; user-select: none;">
 <img class="traditional-sequence__img traditional-sequence__img--hover" src="images/SquiggleBorderMulberryRug_2000x-1.jpg" alt="" decoding="async" draggable="false" style="-webkit-user-drag: none; user-select: none;">
@@ -376,7 +597,7 @@ these rugs create a warm, collected look with an heirloom-inspired feel.
 </a>
 </figure>
 <figure class="traditional-sequence__card">
-<a class="traditional-sequence__link" href="images/SquiggleBorderMulberryRug_2000x-1.jpg" aria-label="Open Zelda Island swatch">
+<a class="traditional-sequence__link" href="pattern-detail.html?slide=5" aria-label="Open Zelda Island">
 <div class="traditional-sequence__media">
 <img class="traditional-sequence__img traditional-sequence__img--base" src="images/SquiggleBorderMulberryRug_2000x-1.jpg" alt="Zelda Island swatch" decoding="async" draggable="false" style="-webkit-user-drag: none; user-select: none;">
 <img class="traditional-sequence__img traditional-sequence__img--hover" src="images/SquiggleBorderGoldenReefRug_2000x.jpg" alt="" decoding="async" draggable="false" style="-webkit-user-drag: none; user-select: none;">
@@ -395,66 +616,45 @@ these rugs create a warm, collected look with an heirloom-inspired feel.
 </div>
 </section>
 
-<article class="project-split" id="projectSplit" aria-label="Project details">
-  <div class="project-split__media" aria-label="Project image slideshow">
-    <div class="project-split__viewport">
-      <div class="project-split__track" id="projectSplitTrack">
-        <figure class="project-split__slide is-active">
-          <img src="images/SquiggleBorderSeaweedRug_2000x.jpg" alt="Hopscotch Clover" draggable="false">
-        </figure>
-        <figure class="project-split__slide">
-          <img src="images/SquiggleBorderSoftClayRug_2000x.jpg.webp" alt="Hopscotch Shell" draggable="false">
-        </figure>
-        <figure class="project-split__slide">
-          <img src="images/SquiggleBorderBlueJeansRug_2000x-1.jpg.webp" alt="Hopscotch Neptune" draggable="false">
-        </figure>
-        <figure class="project-split__slide">
-          <img src="images/SquiggleBorderGoldenReefRug_2000x.jpg" alt="Zelda Provence" draggable="false">
-        </figure>
-        <figure class="project-split__slide">
-          <img src="images/SquiggleBorderCamelRug_2000x.jpg" alt="Zelda Crass" draggable="false">
-        </figure>
-        <figure class="project-split__slide">
-          <img src="images/SquiggleBorderMulberryRug_2000x-1.jpg" alt="Zelda Island" draggable="false">
-        </figure>
-      </div>
-      <div class="project-split__detail-chrome" aria-hidden="true">
-        <div class="detail-cycle-labels">
-          <span class="detail-cycle-label detail-cycle-label--active">Horizon Sol</span>
-          <span class="detail-cycle-sep">|</span>
-          <span class="detail-cycle-label">Heritage &amp; Hearth</span>
-          <span class="detail-cycle-sep">|</span>
-          <span class="detail-cycle-label">Legacy Home</span>
-        </div>
-        <div class="detail-diamonds">
-          <span class="detail-diamond detail-diamond--active"></span>
-          <span class="detail-diamond"></span>
-          <span class="detail-diamond"></span>
-          <span class="detail-diamond"></span>
-          <span class="detail-diamond"></span>
-          <span class="detail-diamond"></span>
-        </div>
-      </div>
-    </div>
-    <div class="project-split__pager detail-image-arrows" aria-hidden="false">
-      <button class="project-split__arrow project-split__arrow--prev detail-image-arrow detail-image-arrow--left" type="button" aria-label="Previous project image"></button>
-      <button class="project-split__arrow project-split__arrow--next detail-image-arrow detail-image-arrow--right" type="button" aria-label="Next project image"></button>
-    </div>
+<div class="project-split-pin" id="projectSplitPin">
+  <div class="project-split-pin__sticky" id="projectSplitSticky">
+    <div class="project-split-rail" id="projectSplitRail"></div>
   </div>
+</div>
 
-  <div class="project-split__copy" id="projectSplitCopy">
-    <h2 class="project-split__title">In Progress: Jonathan Adler: Accent Rugs for Retail (2025)</h2>
-    <p class="project-split__category"><em>Category: Product Design / Textile Design</em></p>
-    <p class="project-split__intro">This project involved creating original rug artwork for Jonathan Adler’s first retail collection developed specifically for retailers such as TJMaxx and Burlington. The designs needed to translate Adler’s bold, playful design language into a more commercially viable aesthetic suited for large-scale retail distribution.</p>
-    <p class="project-split__block project-split__block--goal"><strong>Goal:</strong> Balance Jonathan Adler’s signature use of color, pattern, and personality with the more understated trends of the commercial retail market. The objective was to create designs that felt elevated and recognizable as “Adler,” while remaining accessible, versatile, and market-appropriate for a broader retail audience.</p>
-    <p class="project-split__block project-split__block--solution"><strong>Solution:</strong> Develop original patterns that leveraged strategic use of print, color, and repetition to create visual interest without overwhelming the eye. By softening palettes, simplifying forms, and refining contrast, the designs maintained Adler’s integrity while aligning with retail consumer expectations. The result was a cohesive first batch of rug designs that successfully bridged bold creativity and commercial appeal.</p>
-    <p class="project-split__programs"><em>Program Used: Adobe Photoshop, Adobe Illustrator, NedGraphics</em></p>
-    <nav class="project-split__nav" aria-label="Project navigation">
-      <button class="project-split__nav-link project-split__nav-link--prev" type="button">« Previous Project</button>
-      <button class="project-split__nav-link project-split__nav-link--next" type="button">Next Project »</button>
-    </nav>
-  </div>
-</article>
+<template id="projectSplitTemplate">
+  <article class="project-split is-hscroll" aria-label="Project details">
+    <div class="project-split__media" aria-label="Project image slideshow">
+      <div class="detail-cycle-labels" aria-hidden="true">
+        <span class="detail-cycle-label detail-cycle-label--active">Horizon Sol</span>
+        <span class="detail-cycle-sep">|</span>
+        <span class="detail-cycle-label">Heritage &amp; Hearth</span>
+        <span class="detail-cycle-sep">|</span>
+        <span class="detail-cycle-label">Legacy Home</span>
+      </div>
+      <div class="project-split__viewport">
+        <div class="project-split__track"></div>
+      </div>
+      <div class="detail-diamonds" aria-hidden="true"></div>
+      <div class="project-split__pager detail-image-arrows" aria-hidden="false">
+        <button class="project-split__arrow project-split__arrow--prev detail-image-arrow detail-image-arrow--left" type="button" aria-label="Previous project image"></button>
+        <button class="project-split__arrow project-split__arrow--next detail-image-arrow detail-image-arrow--right" type="button" aria-label="Next project image"></button>
+      </div>
+    </div>
+    <div class="project-split__copy">
+      <h2 class="project-split__title"></h2>
+      <p class="project-split__category"><em></em></p>
+      <p class="project-split__intro"></p>
+      <p class="project-split__block project-split__block--goal"></p>
+      <p class="project-split__block project-split__block--solution"></p>
+      <p class="project-split__programs"><em></em></p>
+      <nav class="project-split__nav" aria-label="Project navigation">
+        <button class="project-split__nav-link project-split__nav-link--prev" type="button">« Previous Project</button>
+        <button class="project-split__nav-link project-split__nav-link--next" type="button">Next Project »</button>
+      </nav>
+    </div>
+  </article>
+</template>
 
 <section class="traditional-mid-panel" aria-hidden="true">
   <div class="traditional-mid-panel__rect"></div>
@@ -483,7 +683,6 @@ these rugs create a warm, collected look with an heirloom-inspired feel.
 <nav class="nav-overlay" id="navOverlay" aria-hidden="true">
 <button class="nav-overlay__close" id="navClose" type="button" aria-label="Close menu">✕</button>
 <ul class="nav-overlay__list">
-<li><a href="collections.html">SELECTED WORK</a></li>
 <li><a href="about.html">About</a></li>
 <li><a href="contact.html">Contact</a></li>
 </ul>
@@ -494,16 +693,14 @@ these rugs create a warm, collected look with an heirloom-inspired feel.
 <p class="milton-contact-footer__mark">
 <img class="milton-contact-footer__mark-img" src="images/v_123.png" alt="v123" decoding="async" draggable="false" style="-webkit-user-drag: none; user-select: none;">
 </p>
-<a class="milton-contact-footer__line" href="mailto:info@miltontextiles.com">info@miltontextiles.com</a>
-<p class="milton-contact-footer__line"><a href="index.html#home">Instagram</a><span aria-hidden="true">•</span><a href="collections.html">Pinterest</a></p>
-<p class="milton-contact-footer__line">Made in the USA</p>
-<p class="milton-contact-footer__line">Site by G&amp;W</p>
-<p class="milton-contact-footer__copyright">All Rights Reserved &copy; <span id="year"></span> Milton Textiles</p>
+<a class="milton-contact-footer__line" href="mailto:gonzalez@alumni.cooper.edu">gonzalez@alumni.cooper.edu</a>
+<p class="milton-contact-footer__line">NEW YORK</p>
+<p class="milton-contact-footer__copyright">ALL RIGHTS RESERVED © VALERIE MONDAY 2027</p>
 </div>
 </section>
 
 <script src="js/image-protect.js?v=1"></script>
-<script src="js/main.1714.js?v=wovensLinkSpace"></script>
+<script src="js/main.1714.js?v=footerColors"></script>
 <script>
 const COLLECTION_META = {
   traditional: {
@@ -534,35 +731,35 @@ const COLLECTION_META = {
 };
 
 const COLLECTION_LINK_MAP = {
-  botanical: {
-    leftLabel: 'Rugs Collection',
-    leftTarget: 'traditional',
-    rightLabel: 'Bath Collections',
-    rightTarget: 'luxe',
-  },
   luxe: {
-    leftLabel: 'Botanicals',
+    leftLabel: 'Product Development',
+    leftTarget: 'prints',
+    rightLabel: 'Botanical',
+    rightTarget: 'botanical',
+  },
+  botanical: {
+    leftLabel: 'Bath Collections',
+    leftTarget: 'luxe',
+    rightLabel: 'Rugs',
+    rightTarget: 'traditional',
+  },
+  traditional: {
+    leftLabel: 'Botanical',
     leftTarget: 'botanical',
     rightLabel: 'Wovens',
     rightTarget: 'natural',
   },
   natural: {
-    leftLabel: 'Bath Collections',
-    leftTarget: 'luxe',
+    leftLabel: 'Rugs',
+    leftTarget: 'traditional',
     rightLabel: 'Product Development',
     rightTarget: 'prints',
   },
   prints: {
     leftLabel: 'Wovens',
     leftTarget: 'natural',
-    rightLabel: 'Rugs',
-    rightTarget: 'traditional',
-  },
-  traditional: {
-    leftLabel: 'Product Development',
-    leftTarget: 'prints',
-    rightLabel: 'Botanicals',
-    rightTarget: 'botanical',
+    rightLabel: 'Bath Collections',
+    rightTarget: 'luxe',
   },
 };
 
@@ -570,6 +767,9 @@ function normalizeCollectionKey(value) {
   const normalized = String(value || '').trim().toLowerCase();
   if (normalized === 'botanicals') return 'botanical';
   if (normalized === 'print') return 'prints';
+  if (normalized === 'bath' || normalized === 'bath collections' || normalized === 'bath collection') {
+    return 'luxe';
+  }
   return normalized;
 }
 
@@ -707,6 +907,27 @@ function applyCollectionPayloadFromQuery() {
 
   document.title = pageTitle;
   document.body.dataset.collectionKey = currentKey;
+  document.body.classList.add('is-bath-spread');
+
+  if (currentKey === 'luxe') {
+    const bathTags = ['FOREVER MINIMALIST', 'COLLECTED', 'LAYERED CRAFT'];
+    document.querySelectorAll('.traditional-copy-block__subtag-item').forEach((el, index) => {
+      if (bathTags[index]) el.textContent = bathTags[index];
+    });
+    const introLine = document.querySelector('.traditional-intro-copy__line');
+    if (introLine) {
+      introLine.textContent = '';
+      bathTags.forEach((label, index) => {
+        if (index > 0) {
+          const sep = document.createElement('span');
+          sep.setAttribute('aria-hidden', 'true');
+          sep.textContent = ' | ';
+          introLine.appendChild(sep);
+        }
+        introLine.appendChild(document.createTextNode(label));
+      });
+    }
+  }
 
   applyCollectionNavigationLinks(currentKey);
 
@@ -735,92 +956,65 @@ if (typeof window.syncTraditionalIntroLinksAlignment === "function") {
 </script>
 <script>
 (() => {
-  const root = document.getElementById('projectSplit');
-  if (!root) return;
-  const slides = Array.from(root.querySelectorAll('.project-split__slide'));
-  const prevBtn = root.querySelector('.project-split__arrow--prev');
-  const nextBtn = root.querySelector('.project-split__arrow--next');
-  const pager = root.querySelector('.project-split__pager');
-  const diamonds = Array.from(root.querySelectorAll('.project-split__detail-chrome .detail-diamond'));
-  if (!slides.length || !prevBtn || !nextBtn) return;
+  const TRADITIONAL_RUGS_IMAGES = [
+    'images/traditional-rugs/1.png',
+    'images/traditional-rugs/2.png',
+    'images/traditional-rugs/11.png',
+    'images/traditional-rugs/12.png',
+    'images/traditional-rugs/13.png',
+    'images/traditional-rugs/14.png',
+    'images/traditional-rugs/15.png',
+    'images/traditional-rugs/16.png',
+    'images/traditional-rugs/17.png',
+    'images/traditional-rugs/18.png',
+    'images/traditional-rugs/19.png',
+    'images/traditional-rugs/20.png',
+    'images/traditional-rugs/21.png',
+    'images/traditional-rugs/22.png',
+  ];
 
-  let index = Math.max(0, slides.findIndex((slide) => slide.classList.contains('is-active')));
-  if (index < 0) index = 0;
+  const ADLER_IMAGES = [
+    'images/adler/0_1.png',
+    'images/adler/0_2.png',
+    'images/adler/0_3.png',
+    'images/adler/0_4.png',
+    'images/adler/0_5.png',
+    'images/adler/0_6.png',
+    'images/adler/2.png',
+    'images/adler/3.png',
+    'images/adler/4.png',
+    'images/adler/5.png',
+    'images/adler/6.png',
+    'images/adler/7.png',
+    'images/adler/8.png',
+    'images/adler/9.png',
+    'images/adler/10.png',
+    'images/adler/11.png',
+    'images/adler/12.png',
+    'images/adler/13.png',
+    'images/adler/14.png',
+    'images/adler/15.png',
+    'images/adler/16.png',
+    'images/adler/17.png',
+    'images/adler/18.png',
+    'images/adler/19.png',
+    'images/adler/20.png',
+    'images/adler/21.png',
+  ];
 
-  const keepArrowsVisible = () => {
-    [prevBtn, nextBtn, pager].forEach((el) => {
-      if (!el) return;
-      el.hidden = false;
-      if ('disabled' in el) el.disabled = false;
-      el.style.setProperty('opacity', '1', 'important');
-      el.style.setProperty('visibility', 'visible', 'important');
-      el.style.setProperty('display', el === pager ? 'block' : 'flex', 'important');
-      el.style.setProperty('pointer-events', el === pager ? 'none' : 'auto', 'important');
-    });
-  };
+  const FALLBACK_IMAGES = [
+    'images/SquiggleBorderSeaweedRug_2000x.jpg',
+    'images/SquiggleBorderSoftClayRug_2000x.jpg.webp',
+    'images/SquiggleBorderBlueJeansRug_2000x-1.jpg.webp',
+    'images/SquiggleBorderGoldenReefRug_2000x.jpg',
+    'images/SquiggleBorderCamelRug_2000x.jpg',
+    'images/SquiggleBorderMulberryRug_2000x-1.jpg',
+  ];
 
-  const show = (nextIndex) => {
-    const total = slides.length;
-    index = ((nextIndex % total) + total) % total;
-    slides.forEach((slide, i) => {
-      const active = i === index;
-      slide.classList.toggle('is-active', active);
-      slide.setAttribute('aria-hidden', active ? 'false' : 'true');
-    });
-    diamonds.forEach((diamond, i) => {
-      diamond.classList.toggle('detail-diamond--active', i === index);
-    });
-    root.classList.toggle('is-first-slide', index === 0);
-    keepArrowsVisible();
-  };
-
-  prevBtn.addEventListener('click', (event) => {
-    event.preventDefault();
-    event.stopPropagation();
-    show(index - 1);
-    keepArrowsVisible();
-    prevBtn.blur();
-  });
-  nextBtn.addEventListener('click', (event) => {
-    event.preventDefault();
-    event.stopPropagation();
-    show(index + 1);
-    keepArrowsVisible();
-    nextBtn.blur();
-  });
-
-  keepArrowsVisible();
-  show(index);
-})();
-
-(() => {
-  const copyRoot = document.getElementById('projectSplitCopy');
-  if (!copyRoot) return;
-
-  const titleEl = copyRoot.querySelector('.project-split__title');
-  const categoryEl = copyRoot.querySelector('.project-split__category');
-  const introEl = copyRoot.querySelector('.project-split__intro');
-  const goalEl = copyRoot.querySelector('.project-split__block--goal');
-  const solutionEl = copyRoot.querySelector('.project-split__block--solution');
-  const programsEl = copyRoot.querySelector('.project-split__programs');
-  const prevProjectBtn = copyRoot.querySelector('.project-split__nav-link--prev');
-  const nextProjectBtn = copyRoot.querySelector('.project-split__nav-link--next');
-  if (!titleEl || !categoryEl || !introEl || !goalEl || !solutionEl || !programsEl) return;
-  if (!prevProjectBtn || !nextProjectBtn) return;
+  const DIAMOND_COUNT_FALLBACK = 1;
 
   const projectsByCollection = {
     traditional: [
-      {
-        title: 'In Progress: Jonathan Adler: Accent Rugs for Retail (2025)',
-        category: 'Category: Product Design / Textile Design',
-        intro:
-          'This project involved creating original rug artwork for Jonathan Adler’s first retail collection developed specifically for retailers such as TJMaxx and Burlington. The designs needed to translate Adler’s bold, playful design language into a more commercially viable aesthetic suited for large-scale retail distribution.',
-        goal:
-          'Balance Jonathan Adler’s signature use of color, pattern, and personality with the more understated trends of the commercial retail market. The objective was to create designs that felt elevated and recognizable as “Adler,” while remaining accessible, versatile, and market-appropriate for a broader retail audience.',
-        solution:
-          'Develop original patterns that leveraged strategic use of print, color, and repetition to create visual interest without overwhelming the eye. By softening palettes, simplifying forms, and refining contrast, the designs maintained Adler’s integrity while aligning with retail consumer expectations. The result was a cohesive first batch of rug designs that successfully bridged bold creativity and commercial appeal.',
-        programs: 'Program Used: Adobe Photoshop, Adobe Illustrator, NedGraphics',
-      },
       {
         title: 'CHD HOME TEXTILES: TRADITIONAL RUGS (2026)',
         category: 'Category: Product Development',
@@ -831,6 +1025,19 @@ if (typeof window.syncTraditionalIntroLinksAlignment === "function") {
         solution:
           'I created a modular template system that allowed interchangeable use of borders, fields, medallions, and ornamental elements across multiple rug layouts. Using cleaned image renderings and reusable structural components, I was able to efficiently generate a higher volume of production-ready rug concepts while maintaining variation, cohesion, and original visual identity throughout the collection.',
         programs: 'Programs used: Illustrator, Photoshop, NedGraphics',
+        images: TRADITIONAL_RUGS_IMAGES,
+      },
+      {
+        title: 'In Progress: Jonathan Adler: Accent Rugs for Retail (2025)',
+        category: 'Category: Product Design / Textile Design',
+        intro:
+          'This project involved creating original rug artwork for Jonathan Adler’s first retail collection developed specifically for retailers such as TJMaxx and Burlington. The designs needed to translate Adler’s bold, playful design language into a more commercially viable aesthetic suited for large-scale retail distribution.',
+        goal:
+          'Balance Jonathan Adler’s signature use of color, pattern, and personality with the more understated trends of the commercial retail market. The objective was to create designs that felt elevated and recognizable as “Adler,” while remaining accessible, versatile, and market-appropriate for a broader retail audience.',
+        solution:
+          'Develop original patterns that leveraged strategic use of print, color, and repetition to create visual interest without overwhelming the eye. By softening palettes, simplifying forms, and refining contrast, the designs maintained Adler’s integrity while aligning with retail consumer expectations. The result was a cohesive first batch of rug designs that successfully bridged bold creativity and commercial appeal.',
+        programs: 'Program Used: Adobe Photoshop, Adobe Illustrator, NedGraphics',
+        images: ADLER_IMAGES,
       },
       {
         title: 'CHD TEXTILES: KID RUGS (2025)',
@@ -842,6 +1049,13 @@ if (typeof window.syncTraditionalIntroLinksAlignment === "function") {
         solution:
           'Develop original patterns using soft, curated color palettes, clean illustrations, and thoughtful composition to echo Williams Sonoma’s classic and approachable style. Subtle playful elements were layered into the designs to maintain a sense of warmth and fun without overpowering the refined aesthetic. The result was a production-ready collection that felt both child-friendly and brand-inspired.',
         programs: 'Programs used: Illustrator, Photoshop, NedGraphics',
+        images: [
+          'images/hopper-collage.png',
+          'images/hopper.png',
+          'images/creating rugs.png',
+          'images/rugstack.png',
+          'images/carousel-square.jpg',
+        ],
       },
       {
         title: 'SEASONAL COLLECTIONS FOR RETAIL (2026)',
@@ -853,6 +1067,14 @@ if (typeof window.syncTraditionalIntroLinksAlignment === "function") {
         solution:
           'Developed coordinated series of original rug designs by translating trend research into commercially viable collections. Each assortment balances color, motif, and construction considerations to provide buyers with cohesive seasonal offerings.',
         programs: 'Program Used: Adobe Photoshop, Adobe Illustrator, NedGraphics',
+        images: [
+          'images/SquiggleBorderSeaweedRug_2000x.jpg',
+          'images/SquiggleBorderSoftClayRug_2000x.jpg.webp',
+          'images/SquiggleBorderBlueJeansRug_2000x-1.jpg.webp',
+          'images/SquiggleBorderGoldenReefRug_2000x.jpg',
+          'images/SquiggleBorderCamelRug_2000x.jpg',
+          'images/SquiggleBorderMulberryRug_2000x-1.jpg',
+        ],
       },
     ],
     natural: [
@@ -902,12 +1124,14 @@ if (typeof window.syncTraditionalIntroLinksAlignment === "function") {
     ],
   };
 
-  const collectionKey = document.body.dataset.collectionKey || 'traditional';
-  const projects = projectsByCollection[collectionKey] || projectsByCollection.traditional;
-  const collectionLinks = (typeof COLLECTION_LINK_MAP !== 'undefined' && COLLECTION_LINK_MAP[collectionKey])
-    || null;
+  projectsByCollection.luxe = projectsByCollection.traditional;
 
-  let projectIndex = 0;
+  const collectionKey = document.body.dataset.collectionKey || 'traditional';
+  document.body.classList.add('is-bath-spread');
+
+  const projects = projectsByCollection[collectionKey] || projectsByCollection.traditional;
+  const collectionLinks =
+    (typeof COLLECTION_LINK_MAP !== 'undefined' && COLLECTION_LINK_MAP[collectionKey]) || null;
 
   const collectionHref = (targetKey) => {
     if (typeof buildCollectionHref === 'function') {
@@ -916,14 +1140,625 @@ if (typeof window.syncTraditionalIntroLinksAlignment === "function") {
     return 'collections.html';
   };
 
-  const renderProject = (nextIndex) => {
-    const total = projects.length;
-    projectIndex = ((nextIndex % total) + total) % total;
-    const project = projects[projectIndex];
+  const rectsOverlap = (a, b, pad = 4) =>
+    !(
+      a.right < b.left + pad ||
+      a.left > b.right - pad ||
+      a.bottom < b.top + pad ||
+      a.top > b.bottom - pad
+    );
+
+  const pinRoot = document.getElementById('projectSplitPin');
+  const stickyRoot = document.getElementById('projectSplitSticky');
+  const rail = document.getElementById('projectSplitRail');
+  const template = document.getElementById('projectSplitTemplate');
+  if (!pinRoot || !stickyRoot || !rail || !template || !projects.length) return;
+
+  // A swipe eases the next image to the center. Vertical scrolling cannot skip that.
+  const SNAP_DURATION_MS = 1000;
+  const PANEL_GAP = 60;
+  const LAY_RAISE_PX = 20;
+  // Vertical scroll per project. 25% longer than 380, so the same swipe covers less of the rail.
+  const TRAVEL_PER_PROJECT = 475;
+  const FADE_RISE_PX = 28;
+  // A hard flick is one sharp event, or a dense burst well above a normal swipe.
+  const FLICK_EVENT_PX = 180;
+  const FLICK_BURST_PX = 520;
+  const FLICK_BURST_MIN = 8;
+  const FLICK_WINDOW_MS = 50;
+  const FLICK_TICK_PX = 36;
+  // Only a strong opening event waits to see if the gesture is a flick. A normal swipe starts immediately.
+  const FLICK_WATCH_PX = 100;
+
+  let railOffset = 0;
+  let railTarget = 0;
+  let panelWidth = window.innerWidth;
+  let stickyTop = 0;
+  let stickyHeight = 0;
+  let pinDocumentTop = 0;
+  let activeProjectIndex = 0;
+  let snapRaf = 0;
+  let snapActive = false;
+  let smoothRaf = 0;
+  let scrollTicking = false;
+  let glideRaf = 0;
+  let settledIndex = 0;
+  // ready | slide | flick.
+  let mode = 'ready';
+  let slideTimer = 0;
+  let classifyTimer = 0;
+  let pendingDir = 1;
+  let pinCollapsed = false;
+  let flickTimer = 0;
+  let sidewaysTimer = 0;
+  let flickSamples = [];
+  // Sideways trackpad swipes stay full size and follow the finger. The center fade stays on vertical swipes.
+  let horizontalSlide = false;
+  // While a sideways swipe owns the rail, page scroll must not drag it.
+  let railDetached = false;
+  // Closed while the pointer is outside the text and image, so the page can scroll.
+  let runwayOpen = true;
+  let preserveRail = false;
+  let pullTimer = 0;
+  let pulling = false;
+  let lastWheelCleared = false;
+  let lastVerticalDir = 0;
+  let lastScrollY = window.scrollY;
+  let scrubY = null;
+  let scrubStamp = 0;
+  const panels = [];
+
+  // The image keeps moving toward the center and slows as it arrives. It never passes the center.
+  const easeLeadToCenter = (t) => {
+    const p = Math.min(1, Math.max(0, t));
+    return 1 - (1 - p) ** 3;
+  };
+
+  // Slow at the start, then it glides and eases into the center without a hard stop.
+  const easeAcross = (t) => {
+    const p = Math.min(1, Math.max(0, t));
+    const delay = 0.14;
+    if (p <= delay) return 0.03 * (p / delay) ** 2;
+    const u = (p - delay) / (1 - delay);
+    const body = u < 0.42
+      ? (u / 0.42) ** 2 * 0.38
+      : 0.38 + (1 - (1 - (u - 0.42) / 0.58) ** 3) * 0.62;
+    return 0.03 + 0.97 * body;
+  };
+
+  const normalizeWheelDelta = (delta, deltaMode) => {
+    if (deltaMode === 1) return delta * 16;
+    if (deltaMode === 2) return delta * window.innerHeight;
+    return delta;
+  };
+
+  // Full visual composition (media includes labels/image/diamonds + CSS translate).
+  const measureProjectComposition = (article) => {
+    if (!article) return null;
+    const mediaEl = article.querySelector('.project-split__media');
+    const copyEl = article.querySelector('.project-split__copy');
+    const labelsEl = article.querySelector('.detail-cycle-labels');
+    const tops = [];
+    const bottoms = [];
+    // Use media box so the -60px translate is included in centering.
+    if (mediaEl) {
+      const r = mediaEl.getBoundingClientRect();
+      tops.push(r.top);
+      bottoms.push(r.bottom);
+    }
+    if (copyEl) {
+      const r = copyEl.getBoundingClientRect();
+      tops.push(r.top);
+      bottoms.push(r.bottom);
+    }
+    if (!tops.length) {
+      const r = article.getBoundingClientRect();
+      return { top: r.top, bottom: r.bottom, labelsEl, mediaEl, copyEl };
+    }
+    return {
+      top: Math.min(...tops),
+      bottom: Math.max(...bottoms),
+      labelsEl,
+      mediaEl,
+      copyEl,
+    };
+  };
+
+  const panelStride = () => {
+    if (panels.length >= 2) {
+      const distance = panels[1].wrap.offsetLeft - panels[0].wrap.offsetLeft;
+      if (distance > 0) return distance;
+    }
+    return panelWidth + PANEL_GAP;
+  };
+  const maxRailOffset = () => Math.max(0, (panels.length - 1) * panelStride());
+  const scrollSpan = () => Math.max(0, (panels.length - 1) * TRAVEL_PER_PROJECT);
+
+  // Scroll position maps straight onto the rail. The swipe animation is the only ease.
+  const railOffsetForScroll = (scrolled) => {
+    const stride = panelStride();
+    const max = maxRailOffset();
+    const segments = Math.max(0, panels.length - 1);
+    if (max <= 0 || segments <= 0 || stride <= 0) return 0;
+    const progress = Math.min(segments, Math.max(0, scrolled / TRAVEL_PER_PROJECT));
+    const offset = Math.min(max, progress * stride);
+    const nearest = Math.round(offset / stride) * stride;
+    return Math.abs(offset - nearest) <= 1 ? nearest : offset;
+  };
+
+  const scrollInstant = (top) => {
+    document.documentElement.style.scrollBehavior = 'auto';
+    window.scrollTo(0, top);
+  };
+
+  // Document scroll position where the section settles, before the rail moves.
+  const stickScrollY = () => Math.max(0, pinDocumentTop - stickyTop);
+
+  const applyPinHeight = () => {
+    if (!runwayOpen) {
+      pinRoot.style.setProperty('height', 'auto', 'important');
+      return;
+    }
+    pinRoot.style.setProperty(
+      'height',
+      `${Math.ceil(stickyHeight + scrollSpan())}px`,
+      'important'
+    );
+  };
+
+  const PAGE_SCROLL_CLEARANCE = 20;
+
+  const contentBand = () => {
+    const panel = panels[activeProjectIndex] || panels[0];
+    if (!panel) return null;
+    const image = panel.article.querySelector('.project-split__viewport');
+    const copy = panel.article.querySelector('.project-split__copy');
+    const tops = [];
+    const bottoms = [];
+    [image, copy].forEach((el) => {
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      if (rect.height < 1) return;
+      tops.push(rect.top);
+      bottoms.push(rect.bottom);
+    });
+    if (!tops.length) return measureProjectComposition(panel.article);
+    return { top: Math.min(...tops), bottom: Math.max(...bottoms) };
+  };
+
+  // True when the pointer is at least 20px above or below the text and image.
+  const pointerClearsContent = (clientY) => {
+    const band = contentBand();
+    if (!band) return false;
+    return clientY < band.top - PAGE_SCROLL_CLEARANCE || clientY > band.bottom + PAGE_SCROLL_CLEARANCE;
+  };
+
+  const scrollForRail = (keep) => {
+    const stride = Math.max(panelStride(), 1);
+    const minY = stickScrollY();
+    const maxY = minY + scrollSpan();
+    return Math.min(maxY, Math.max(minY, minY + (keep / stride) * TRAVEL_PER_PROJECT));
+  };
+
+  const releaseRunway = () => {
+    if (!runwayOpen || pinCollapsed) return;
+    const visualTop = stickyRoot.getBoundingClientRect().top;
+    const keep = railOffset;
+    runwayOpen = false;
+    preserveRail = true;
+    applyPinHeight();
+    const docTop = pinRoot.getBoundingClientRect().top + window.scrollY;
+    scrollInstant(docTop - visualTop);
+    pinDocumentTop = pinRoot.getBoundingClientRect().top + window.scrollY;
+    railTarget = keep;
+    railOffset = keep;
+    paintRail();
+  };
+
+  const openRunway = () => {
+    if (runwayOpen || pinCollapsed || mode === 'flick') return;
+    const visualTop = stickyRoot.getBoundingClientRect().top;
+    const keep = railOffset;
+    runwayOpen = true;
+    applyPinHeight();
+    pinDocumentTop = pinRoot.getBoundingClientRect().top + window.scrollY;
+    if (Math.abs(visualTop - stickyTop) <= 3) {
+      preserveRail = false;
+      scrollInstant(scrollForRail(keep));
+      railTarget = keep;
+      railOffset = keep;
+      paintRail();
+      return;
+    }
+    preserveRail = true;
+    railTarget = keep;
+    railOffset = keep;
+    paintRail();
+  };
+
+  const syncActiveProject = () => {
+    const stride = Math.max(panelStride(), 1);
+    const nextIndex = Math.min(
+      panels.length - 1,
+      Math.max(0, Math.round(railOffset / stride))
+    );
+    if (nextIndex === activeProjectIndex) return;
+    activeProjectIndex = nextIndex;
+    panels.forEach((panel, i) => {
+      panel.article.classList.toggle('is-active-project', i === activeProjectIndex);
+    });
+  };
+
+  const fadeIncomingProjects = () => {
+    if (horizontalSlide) {
+      panels.forEach((panel) => {
+        panel.wrap.style.opacity = '1';
+        panel.wrap.style.transform = 'none';
+      });
+      return;
+    }
+    const viewCenter = window.innerWidth / 2;
+    panels.forEach((panel) => {
+      const width = panel.wrap.offsetWidth || panelWidth;
+      const left = panel.wrap.offsetLeft - railOffset;
+      const dist = Math.abs(left + width / 2 - viewCenter);
+      const reach = Math.max(420, width * 1.15);
+      const closeness = Math.min(1, Math.max(0, 1 - dist / reach));
+      const fadeT = Math.max(0, (closeness - 0.1) / 0.9);
+      const presence = fadeT ** 1.2;
+      const scale = 0.96 + 0.07 * fadeT ** 0.8;
+      const rise = (1 - presence) * FADE_RISE_PX;
+      panel.wrap.style.opacity = presence.toFixed(4);
+      panel.wrap.style.transformOrigin = 'center center';
+      panel.wrap.style.transform = `translate3d(0, ${rise.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
+    });
+  };
+
+  const paintRail = () => {
+    rail.style.transform = `translate3d(${-railOffset}px, 0, 0)`;
+    syncActiveProject();
+    fadeIncomingProjects();
+  };
+
+  const stopSmooth = () => {
+    if (smoothRaf) {
+      window.cancelAnimationFrame(smoothRaf);
+      smoothRaf = 0;
+    }
+  };
+
+  const applyRailOffset = (offset) => {
+    stopSmooth();
+    const max = maxRailOffset();
+    railTarget = Math.min(max, Math.max(0, offset));
+    railOffset = railTarget;
+    paintRail();
+  };
+
+  const stopSnap = () => {
+    if (snapRaf) {
+      window.cancelAnimationFrame(snapRaf);
+      snapRaf = 0;
+    }
+    if (snapActive) document.documentElement.style.scrollBehavior = '';
+    snapActive = false;
+    pulling = false;
+  };
+
+  const syncRailToScroll = () => {
+    const scrolled = Math.max(0, window.scrollY - stickScrollY());
+    const offset = railOffsetForScroll(scrolled);
+    railTarget = offset;
+    railOffset = offset;
+    paintRail();
+  };
+
+  const animateScrollTo = (top, duration = SNAP_DURATION_MS, ease = easeAcross) => {
+    stopSnap();
+    const start = window.scrollY;
+    const change = top - start;
+    document.documentElement.style.scrollBehavior = 'auto';
+    if (Math.abs(change) < 1) {
+      scrollInstant(top);
+      syncRailToScroll();
+      horizontalSlide = false;
+      document.documentElement.style.scrollBehavior = '';
+      settledIndex = Math.round((top - stickScrollY()) / TRAVEL_PER_PROJECT);
+      armSlideEnd();
+      return;
+    }
+    const ms = Math.max(280, duration);
+    snapActive = true;
+    const t0 = performance.now();
+    const tick = (now) => {
+      const t = Math.min(1, Math.max(0, (now - t0) / ms));
+      const eased = Math.min(1, Math.max(0, ease(t)));
+      scrollInstant(start + change * eased);
+      syncRailToScroll();
+      if (t < 1) {
+        snapRaf = window.requestAnimationFrame(tick);
+        return;
+      }
+      snapRaf = 0;
+      snapActive = false;
+      scrollInstant(top);
+      syncRailToScroll();
+      horizontalSlide = false;
+      document.documentElement.style.scrollBehavior = '';
+      settledIndex = Math.round((window.scrollY - stickScrollY()) / TRAVEL_PER_PROJECT);
+      armSlideEnd();
+    };
+    snapRaf = window.requestAnimationFrame(tick);
+  };
+
+  const measurePanelWidth = () => {
+    panelWidth = Math.max(1, Math.round(window.innerWidth));
+    panels.forEach((panel) => {
+      panel.wrap.style.flexBasis = `${panelWidth}px`;
+      panel.wrap.style.width = `${panelWidth}px`;
+      panel.measureSlides();
+      panel.goToSlide(panel.slideIndex, false);
+    });
+  };
+
+  const layoutPin = () => {
+    measurePanelWidth();
+    // Temporarily clear pin height so sticky content measures naturally.
+    pinRoot.style.setProperty('height', 'auto', 'important');
+    stickyRoot.style.setProperty('top', '0px', 'important');
+
+    const article = panels[0] && panels[0].article;
+    if (article) {
+      const topbar = document.getElementById('topbar');
+      const navHeight = topbar ? Math.ceil(topbar.getBoundingClientRect().height) : 0;
+      const stickyRect = stickyRoot.getBoundingClientRect();
+      const comp = measureProjectComposition(article);
+      const visualTop = comp ? comp.top : article.getBoundingClientRect().top;
+      const visualBottom = comp ? comp.bottom : article.getBoundingClientRect().bottom;
+      const visualHeight = Math.max(0, visualBottom - visualTop);
+      const visualOffset = visualTop - stickyRect.top;
+      // Center the whole slideshow + text section in the space under the nav.
+      const availableHeight = Math.max(0, window.innerHeight - navHeight);
+      const leftover = availableHeight - visualHeight;
+      const topPad = Math.max(0, leftover / 2);
+      stickyTop = Math.round(navHeight + topPad - visualOffset);
+      // Keep translated media/labels just clear of the nav (no forced extra
+      // gap that would destroy bottom centering on shorter viewports).
+      if (comp && comp.mediaEl) {
+        const mediaOffset =
+          comp.mediaEl.getBoundingClientRect().top - stickyRect.top;
+        const minTop = Math.round(navHeight - mediaOffset);
+        if (stickyTop < minTop) stickyTop = minTop;
+      }
+      // Rest the slideshow 20px higher before horizontal movement begins.
+      stickyTop = Math.max(0, stickyTop - LAY_RAISE_PX);
+    } else {
+      stickyTop = 0;
+    }
+
+    stickyRoot.style.setProperty('top', `${stickyTop}px`, 'important');
+    stickyHeight = Math.ceil(stickyRoot.getBoundingClientRect().height);
+    applyPinHeight();
+    pinDocumentTop = pinRoot.getBoundingClientRect().top + window.scrollY;
+  };
+
+  const alignScrollToRail = () => {
+    const stride = Math.max(panelStride(), 1);
+    const minY = stickScrollY();
+    const maxY = minY + scrollSpan();
+    const mapped = Math.min(maxY, Math.max(minY, minY + (railOffset / stride) * TRAVEL_PER_PROJECT));
+    const y = window.scrollY;
+    if (y < minY - 80 || y > maxY + 80) return;
+    scrollInstant(mapped);
+  };
+
+  const goToProject = (index) => {
+    const total = panels.length;
+    if (!total) return;
+    stopGlide();
+    scrubY = null;
+    stickyRoot.style.removeProperty('transform');
+    if (railDetached) alignScrollToRail();
+    railDetached = false;
+    horizontalSlide = false;
+    const next = Math.min(total - 1, Math.max(0, index));
+    const dest = stickScrollY() + next * TRAVEL_PER_PROJECT;
+    const span = Math.abs(dest - window.scrollY) / TRAVEL_PER_PROJECT;
+    const duration = Math.round(Math.min(1200, Math.max(900, span * 1100)));
+    animateScrollTo(dest, duration, easeLeadToCenter);
+  };
+
+  // A sideways swipe moves the projects horizontally only. It does not shift the section.
+  const scrubByTrackpad = (deltaX) => {
+    stopSnap();
+    window.clearTimeout(classifyTimer);
+    classifyTimer = 0;
+    window.clearTimeout(slideTimer);
+    const maxOffset = maxRailOffset();
+    railOffset = Math.min(maxOffset, Math.max(0, railOffset + deltaX));
+    railTarget = railOffset;
+    horizontalSlide = true;
+    railDetached = true;
+    scrubY = null;
+    scrubStamp = performance.now();
+    paintRail();
+    const stride = Math.max(panelStride(), 1);
+    const segments = Math.max(0, panels.length - 1);
+    settledIndex = Math.min(segments, Math.max(0, Math.round(railOffset / stride)));
+    armSidewaysEnd();
+  };
+
+  const stopGlide = () => {
+    if (glideRaf) {
+      window.cancelAnimationFrame(glideRaf);
+      glideRaf = 0;
+    }
+  };
+
+  const createPanel = (project, index) => {
+    const wrap = document.createElement('div');
+    wrap.className = 'project-split-rail__panel';
+    const article = template.content.firstElementChild.cloneNode(true);
+    wrap.appendChild(article);
+    rail.appendChild(wrap);
+
+    const copyRoot = article.querySelector('.project-split__copy');
+    const viewport = article.querySelector('.project-split__viewport');
+    const track = article.querySelector('.project-split__track');
+    const diamondsRoot = article.querySelector('.detail-diamonds');
+    const labelsEl = article.querySelector('.detail-cycle-labels');
+    const prevBtn = article.querySelector('.project-split__arrow--prev');
+    const nextBtn = article.querySelector('.project-split__arrow--next');
+    const pager = article.querySelector('.project-split__pager');
+    const titleEl = copyRoot.querySelector('.project-split__title');
+    const categoryEl = copyRoot.querySelector('.project-split__category');
+    const introEl = copyRoot.querySelector('.project-split__intro');
+    const goalEl = copyRoot.querySelector('.project-split__block--goal');
+    const solutionEl = copyRoot.querySelector('.project-split__block--solution');
+    const programsEl = copyRoot.querySelector('.project-split__programs');
+    const prevProjectBtn = copyRoot.querySelector('.project-split__nav-link--prev');
+    const nextProjectBtn = copyRoot.querySelector('.project-split__nav-link--next');
+
+    let slideIndex = 0;
+    let slides = [];
+    let diamonds = [];
+    let slideWidth = 0;
+
+    const keepArrowsVisible = () => {
+      [prevBtn, nextBtn, pager].forEach((el) => {
+        if (!el) return;
+        el.hidden = false;
+        if ('disabled' in el) el.disabled = false;
+        el.style.setProperty('opacity', '1', 'important');
+        el.style.setProperty('visibility', 'visible', 'important');
+        el.style.setProperty('display', el === pager ? 'block' : 'flex', 'important');
+        el.style.setProperty('pointer-events', el === pager ? 'none' : 'auto', 'important');
+      });
+    };
+
+    const syncLabelsOverlap = () => {
+      if (!labelsEl) return;
+      const slide = slides[slideIndex];
+      const img = slide && slide.querySelector('img');
+      if (!img) {
+        labelsEl.classList.remove('is-overlapped');
+        return;
+      }
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          const labelRect = labelsEl.getBoundingClientRect();
+          const imageRect = img.getBoundingClientRect();
+          if (labelRect.width <= 0 || imageRect.width <= 0) {
+            labelsEl.classList.remove('is-overlapped');
+            return;
+          }
+          labelsEl.classList.toggle('is-overlapped', rectsOverlap(labelRect, imageRect));
+        });
+      });
+    };
+
+    const measureSlides = () => {
+      slideWidth = Math.max(1, Math.round(viewport.getBoundingClientRect().width));
+      article.style.setProperty('--project-split-slide-width', `${slideWidth}px`);
+      slides.forEach((slide) => {
+        slide.style.width = `${slideWidth}px`;
+      });
+    };
+
+    const goToSlide = (nextIndex, animate = true) => {
+      if (!slides.length) return;
+      const total = slides.length;
+      const previousIndex = slideIndex;
+      slideIndex = ((nextIndex % total) + total) % total;
+      measureSlides();
+      if (!animate) {
+        const prev = track.style.transition;
+        track.style.transition = 'none';
+        track.style.transform = `translate3d(${-slideIndex * slideWidth}px, 0, 0)`;
+        void track.offsetWidth;
+        track.style.transition = prev || '';
+      } else {
+        track.style.transform = `translate3d(${-slideIndex * slideWidth}px, 0, 0)`;
+      }
+      slides.forEach((slide, i) => {
+        const active = i === slideIndex;
+        const shown = active || (animate && i === previousIndex);
+        slide.classList.toggle('is-active', active);
+        slide.classList.toggle('is-shown', shown);
+        slide.setAttribute('aria-hidden', active ? 'false' : 'true');
+      });
+      if (animate) {
+        window.setTimeout(() => {
+          slides.forEach((slide, i) => {
+            if (i !== slideIndex) slide.classList.remove('is-shown');
+          });
+        }, 380);
+      }
+      const visibleDiamonds = Math.min(5, diamonds.length);
+      let diamondStart = 0;
+      if (diamonds.length > visibleDiamonds) {
+        diamondStart = Math.min(
+          diamonds.length - visibleDiamonds,
+          Math.max(0, slideIndex - Math.floor(visibleDiamonds / 2))
+        );
+      }
+      diamonds.forEach((diamond, i) => {
+        const visible = i >= diamondStart && i < diamondStart + visibleDiamonds;
+        diamond.classList.toggle('is-offstage', !visible);
+        diamond.classList.toggle('detail-diamond--active', i === slideIndex);
+      });
+      article.classList.toggle('is-first-slide', slideIndex === 0);
+      keepArrowsVisible();
+      syncLabelsOverlap();
+    };
+
+    const fillImages = () => {
+      const list =
+        Array.isArray(project.images) && project.images.length ? project.images : FALLBACK_IMAGES;
+      article.classList.toggle('project-split--adler', project.images === ADLER_IMAGES);
+      track.innerHTML = '';
+      diamondsRoot.innerHTML = '';
+      list.forEach((src, i) => {
+        const figure = document.createElement('figure');
+        figure.className = `project-split__slide${i === 0 ? ' is-active' : ''}`;
+        figure.setAttribute('aria-hidden', i === 0 ? 'false' : 'true');
+        const img = document.createElement('img');
+        img.src = src;
+        img.alt = `${project.title || 'Project image'} ${i + 1}`;
+        img.draggable = false;
+        const markSlideShape = () => {
+          const nw = img.naturalWidth || 0;
+          const nh = img.naturalHeight || 0;
+          if (!nw || !nh) return;
+          const ratio = nw / nh;
+          figure.classList.toggle(
+            'project-split__slide--room-square',
+            ratio >= 0.88 && ratio <= 1.35
+          );
+          figure.classList.toggle('project-split__slide--single-rug', ratio > 0 && ratio < 0.85);
+          figure.classList.toggle('project-split__slide--rug-series', ratio > 1.35);
+          if (figure.classList.contains('is-active')) syncLabelsOverlap();
+        };
+        if (img.complete && img.naturalWidth) markSlideShape();
+        else img.addEventListener('load', markSlideShape, { once: true });
+        figure.appendChild(img);
+        track.appendChild(figure);
+      });
+      const diamondCount = Math.max(list.length || 0, DIAMOND_COUNT_FALLBACK);
+      for (let i = 0; i < diamondCount; i += 1) {
+        const diamond = document.createElement('span');
+        diamond.className = `detail-diamond${i === 0 ? ' detail-diamond--active' : ''}`;
+        diamondsRoot.appendChild(diamond);
+      }
+      slides = Array.from(track.querySelectorAll('.project-split__slide'));
+      diamonds = Array.from(diamondsRoot.querySelectorAll('.detail-diamond'));
+      goToSlide(0, false);
+    };
+
     titleEl.textContent = project.title;
     categoryEl.innerHTML = `<em>${project.category}</em>`;
     introEl.textContent = project.intro || '';
-    introEl.hidden = !project.intro;
+    introEl.hidden = false;
     goalEl.innerHTML = project.goal ? `<strong>Goal:</strong> ${project.goal}` : '';
     goalEl.hidden = !project.goal;
     solutionEl.innerHTML = project.solution
@@ -931,34 +1766,482 @@ if (typeof window.syncTraditionalIntroLinksAlignment === "function") {
       : '';
     solutionEl.hidden = !project.solution;
     programsEl.innerHTML = `<em>${project.programs}</em>`;
-    prevProjectBtn.hidden = false;
-    nextProjectBtn.hidden = false;
-    prevProjectBtn.disabled = false;
-    nextProjectBtn.disabled = false;
+    programsEl.hidden = !project.programs;
+    if (prevProjectBtn) prevProjectBtn.hidden = false;
+    if (nextProjectBtn) nextProjectBtn.textContent = 'Next Project »';
+
+    prevBtn.addEventListener('click', (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      goToSlide(slideIndex - 1, true);
+      prevBtn.blur();
+    });
+    nextBtn.addEventListener('click', (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      goToSlide(slideIndex + 1, true);
+      nextBtn.blur();
+    });
+
+    prevProjectBtn.addEventListener('click', (event) => {
+      event.preventDefault();
+      if (index > 0) {
+        goToProject(index - 1);
+      } else if (collectionLinks) {
+        window.location.href = collectionHref(collectionLinks.leftTarget);
+      }
+      prevProjectBtn.blur();
+    });
+    nextProjectBtn.addEventListener('click', (event) => {
+      event.preventDefault();
+      if (index < projects.length - 1) {
+        goToProject(index + 1);
+      } else if (collectionLinks) {
+        window.location.href = collectionHref(collectionLinks.rightTarget);
+      }
+      nextProjectBtn.blur();
+    });
+
+    fillImages();
+
+    return {
+      wrap,
+      article,
+      labelsEl,
+      get slideIndex() {
+        return slideIndex;
+      },
+      measureSlides,
+      goToSlide,
+    };
   };
 
-  prevProjectBtn.addEventListener('click', (event) => {
-    event.preventDefault();
-    if (projectIndex > 0) {
-      renderProject(projectIndex - 1);
-    } else if (collectionLinks) {
-      window.location.href = collectionHref(collectionLinks.leftTarget);
-      return;
-    }
-    prevProjectBtn.blur();
+  // Build one full-width panel per project so scroll can slide them left/right.
+  projects.forEach((project, index) => {
+    panels.push(createPanel(project, index));
   });
-  nextProjectBtn.addEventListener('click', (event) => {
-    event.preventDefault();
-    if (projectIndex < projects.length - 1) {
-      renderProject(projectIndex + 1);
-    } else if (collectionLinks) {
-      window.location.href = collectionHref(collectionLinks.rightTarget);
-      return;
-    }
-    nextProjectBtn.blur();
-  });
+  if (panels[0]) panels[0].article.classList.add('is-active-project');
+  layoutPin();
+  syncRailToScroll();
 
-  renderProject(0);
+  // A short ease into the centered slot. It never overshoots, and it only finishes a scroll that was already heading there.
+  const pullToCenter = () => {
+    pullTimer = 0;
+    if (pulling || snapActive || mode !== 'ready' || pinCollapsed || railDetached) return;
+    if (lastWheelCleared) return;
+    if (horizontalSlide && performance.now() - scrubStamp < 200) return;
+    const gap = stickyRoot.getBoundingClientRect().top - stickyTop;
+    const approachingDown = lastVerticalDir > 0 && gap > 4 && gap <= 120;
+    const approachingUp = lastVerticalDir < 0 && gap < -4 && gap >= -120;
+    if (!approachingDown && !approachingUp) return;
+    const keep = railOffset;
+    if (!runwayOpen) openRunway();
+    const distance = stickyRoot.getBoundingClientRect().top - stickyTop;
+    if (Math.abs(distance) < 4) return;
+    const start = window.scrollY;
+    const change = distance;
+    const ms = Math.min(420, Math.round(200 + Math.abs(distance) * 1.5));
+    stopSnap();
+    pulling = true;
+    snapActive = true;
+    preserveRail = true;
+    const t0 = performance.now();
+    const tick = (now) => {
+      const t = Math.min(1, Math.max(0, (now - t0) / ms));
+      const eased = 1 - (1 - t) ** 2;
+      scrollInstant(start + change * eased);
+      railTarget = keep;
+      railOffset = keep;
+      paintRail();
+      if (t < 1) {
+        snapRaf = window.requestAnimationFrame(tick);
+        return;
+      }
+      snapRaf = 0;
+      snapActive = false;
+      pulling = false;
+      preserveRail = false;
+      scrollInstant(scrollForRail(keep));
+      railTarget = keep;
+      railOffset = keep;
+      paintRail();
+      document.documentElement.style.scrollBehavior = '';
+    };
+    snapRaf = window.requestAnimationFrame(tick);
+  };
+
+  const scheduleCenterPull = () => {
+    if (snapActive || pulling) return;
+    window.clearTimeout(pullTimer);
+    pullTimer = window.setTimeout(pullToCenter, 180);
+  };
+
+  const onPageScroll = () => {
+    if (!snapActive && !pulling && window.scrollY !== lastScrollY) {
+      lastVerticalDir = window.scrollY > lastScrollY ? 1 : -1;
+      lastScrollY = window.scrollY;
+      scheduleCenterPull();
+    } else {
+      lastScrollY = window.scrollY;
+    }
+    if (railDetached && mode === 'ready' && !pinCollapsed) settleSideways();
+    if (!runwayOpen || pinCollapsed || mode !== 'ready' || railDetached || snapActive || glideRaf) return;
+    if (horizontalSlide && performance.now() - scrubStamp < 80) return;
+    const parkedNow = Math.abs(stickyRoot.getBoundingClientRect().top - stickyTop) <= 3;
+    if (preserveRail) {
+      if (!parkedNow) return;
+      const keep = railOffset;
+      preserveRail = false;
+      scrollInstant(scrollForRail(keep));
+      railTarget = keep;
+      railOffset = keep;
+      paintRail();
+      return;
+    }
+    if (parkedNow) {
+      syncRailToScroll();
+      return;
+    }
+    if (scrollTicking) return;
+    scrollTicking = true;
+    window.requestAnimationFrame(() => {
+      scrollTicking = false;
+      if (mode !== 'ready' || railDetached || snapActive || glideRaf) return;
+      syncRailToScroll();
+    });
+  };
+
+  window.addEventListener('scroll', onPageScroll, { passive: true });
+
+  const noteFlickSample = (absDelta) => {
+    const now = performance.now();
+    flickSamples = flickSamples.filter((sample) => now - sample.t <= FLICK_WINDOW_MS);
+    flickSamples.push({ t: now, abs: absDelta });
+    if (absDelta >= FLICK_EVENT_PX) return true;
+    const heavy = flickSamples.filter((sample) => sample.abs > FLICK_TICK_PX);
+    if (heavy.length < FLICK_BURST_MIN) return false;
+    const sum = heavy.reduce((total, sample) => total + sample.abs, 0);
+    return sum >= FLICK_BURST_PX;
+  };
+
+  const collapsePinForFlick = () => {
+    if (pinCollapsed) return;
+    stickyRoot.style.setProperty('position', 'relative', 'important');
+    stickyRoot.style.setProperty('top', 'auto', 'important');
+    pinRoot.style.setProperty('height', 'auto', 'important');
+    pinCollapsed = true;
+  };
+
+  // Put the slideshow back after the flick so the next swipe behaves as before.
+  const restorePin = (pastSection) => {
+    if (!pinCollapsed) return;
+    const y = window.scrollY;
+    stickyRoot.style.removeProperty('position');
+    stickyRoot.style.setProperty('top', `${stickyTop}px`, 'important');
+    runwayOpen = true;
+    preserveRail = false;
+    applyPinHeight();
+    pinDocumentTop = pinRoot.getBoundingClientRect().top + window.scrollY;
+    pinCollapsed = false;
+    if (pastSection) scrollInstant(y + scrollSpan());
+    else scrollInstant(stickScrollY() + settledIndex * TRAVEL_PER_PROJECT);
+    document.documentElement.style.scrollBehavior = '';
+    syncRailToScroll();
+  };
+
+  function armSlideEnd() {
+    window.clearTimeout(slideTimer);
+    slideTimer = window.setTimeout(() => {
+      if (mode !== 'slide') return;
+      if (snapActive) {
+        armSlideEnd();
+        return;
+      }
+      flickSamples = [];
+      mode = 'ready';
+    }, 160);
+  }
+
+  const armFlickEnd = () => {
+    window.clearTimeout(flickTimer);
+    flickTimer = window.setTimeout(() => {
+      if (mode !== 'flick') return;
+      flickSamples = [];
+      const y = window.scrollY;
+      const top = pinRoot.getBoundingClientRect().top + y;
+      const pastSection = pinCollapsed && y > top + pinRoot.offsetHeight - 24;
+      restorePin(pastSection);
+      mode = 'ready';
+    }, 180);
+  };
+
+  const beginFlick = () => {
+    window.clearTimeout(classifyTimer);
+    classifyTimer = 0;
+    window.clearTimeout(slideTimer);
+    horizontalSlide = false;
+    railDetached = false;
+    scrubY = null;
+    window.clearTimeout(sidewaysTimer);
+    stickyRoot.style.removeProperty('transform');
+    if (mode !== 'flick') {
+      stopSnap();
+      collapsePinForFlick();
+      scrollInstant(stickScrollY());
+      mode = 'flick';
+    }
+    armFlickEnd();
+  };
+
+  // After a sideways swipe, line the page scroll up with the projects without moving either one.
+  const settleSideways = () => {
+    if (!railDetached || mode === 'flick' || mode === 'slide' || pinCollapsed) return;
+    if (performance.now() - scrubStamp < 200) return;
+    const keep = railOffset;
+    const top = stickyRoot.getBoundingClientRect().top;
+    const stride = Math.max(panelStride(), 1);
+    const minY = stickScrollY();
+    const maxY = minY + scrollSpan();
+    const mapped = Math.min(maxY, Math.max(minY, minY + (keep / stride) * TRAVEL_PER_PROJECT));
+    const parked = Math.abs(top - stickyTop) <= 2;
+    const gone = top < -window.innerHeight || top > window.innerHeight;
+    if (!parked && !gone) return;
+    if (parked) {
+      scrollInstant(mapped);
+      railTarget = keep;
+      railOffset = keep;
+    }
+    railDetached = false;
+    if (!parked || Math.abs(keep - Math.round(keep / stride) * stride) < 8) horizontalSlide = false;
+    paintRail();
+    document.documentElement.style.scrollBehavior = '';
+  };
+
+  const armSidewaysEnd = () => {
+    window.clearTimeout(sidewaysTimer);
+    sidewaysTimer = window.setTimeout(settleSideways, 200);
+  };
+
+  const beginSlide = (dir) => {
+    if (mode !== 'ready') return;
+    window.clearTimeout(classifyTimer);
+    classifyTimer = 0;
+    flickSamples = [];
+    const segments = Math.max(0, panels.length - 1);
+    const next = settledIndex + dir;
+    if (next < 0 || next > segments) return;
+    mode = 'slide';
+    armSlideEnd();
+    goToProject(next);
+  };
+
+  const holdForFlickCheck = (dir) => {
+    pendingDir = dir;
+    window.clearTimeout(classifyTimer);
+    classifyTimer = window.setTimeout(() => {
+      classifyTimer = 0;
+      if (mode !== 'ready') return;
+      beginSlide(pendingDir);
+    }, 40);
+  };
+
+  // Vertical scrolling becomes horizontal movement once the slideshow is centered.
+  // A sideways swipe still tracks the trackpad, and a hard flick during that swipe leaves the section.
+  window.addEventListener(
+    'wheel',
+    (event) => {
+      const y = normalizeWheelDelta(event.deltaY, event.deltaMode);
+      const x = normalizeWheelDelta(event.deltaX, event.deltaMode);
+      const horizontal = Math.abs(x) > Math.abs(y) && Math.abs(x) >= 0.5;
+      const delta = horizontal ? x : y;
+      if (Math.abs(delta) < 0.4) return;
+
+      if (mode === 'flick') {
+        armFlickEnd();
+        return;
+      }
+
+      if (pulling) stopSnap();
+      if (!horizontal) lastWheelCleared = pointerClearsContent(event.clientY);
+
+      const sidewaysActive = railDetached && performance.now() - scrubStamp < 240;
+      const sectionRect = stickyRoot.getBoundingClientRect();
+      const slideshowParked = Math.abs(sectionRect.top - stickyTop) <= 3 && sectionRect.bottom > 48;
+
+      // Above or below the centered slideshow, the page keeps scrolling vertically.
+      if (!slideshowParked && !sidewaysActive) return;
+
+      if (horizontal) {
+        if (!slideshowParked) return;
+        event.preventDefault();
+        if (mode === 'slide') {
+          stopSnap();
+          window.clearTimeout(slideTimer);
+          mode = 'ready';
+        }
+        scrubByTrackpad(x);
+        return;
+      }
+
+      if (sidewaysActive) {
+        if (noteFlickSample(Math.abs(y))) {
+          beginFlick();
+          return;
+        }
+        armSidewaysEnd();
+        return;
+      }
+
+      const atContentLevel = sectionRect.top >= stickyTop - 3 && sectionRect.top <= stickyTop + 48;
+      if (pointerClearsContent(event.clientY) && atContentLevel) {
+        if (mode === 'slide') {
+          stopSnap();
+          window.clearTimeout(slideTimer);
+          mode = 'ready';
+        }
+        releaseRunway();
+        event.preventDefault();
+        scrollInstant(window.scrollY + y);
+        return;
+      }
+      if (sectionRect.top >= stickyTop - 3 && sectionRect.top <= stickyTop + 140) openRunway();
+
+      // The scroll that reaches the center keeps going, and that same movement slides the projects.
+      if (mode === 'slide') {
+        stopSnap();
+        window.clearTimeout(slideTimer);
+        mode = 'ready';
+      }
+    },
+    { passive: false }
+  );
+
+  const relayoutPinPreservingScroll = () => {
+    const offset = window.scrollY - stickScrollY();
+    window.clearTimeout(slideTimer);
+    window.clearTimeout(classifyTimer);
+    window.clearTimeout(pullTimer);
+    pullTimer = 0;
+    pulling = false;
+    classifyTimer = 0;
+    if (mode !== 'flick') mode = 'ready';
+    horizontalSlide = false;
+    railDetached = false;
+    scrubY = null;
+    window.clearTimeout(sidewaysTimer);
+    stickyRoot.style.removeProperty('transform');
+    stopSnap();
+    stopGlide();
+    layoutPin();
+    document.documentElement.style.scrollBehavior = 'auto';
+    scrollInstant(stickScrollY() + offset);
+    document.documentElement.style.scrollBehavior = '';
+    syncRailToScroll();
+  };
+
+  window.addEventListener('resize', relayoutPinPreservingScroll, { passive: true });
+
+  // Images can shift layout once loaded — remeasure pin without snapping entry.
+  window.addEventListener('load', relayoutPinPreservingScroll, { once: true });
+})();
+
+(function () {
+  if (!document.body.classList.contains('is-bath-spread')) return;
+  const title = document.querySelector(
+    '.traditional-copy-block .hero-follow-image__sub'
+  );
+  const topbar = document.getElementById('topbar');
+  if (!title || !topbar) return;
+
+  const titleHome = title.parentNode;
+  const textHeight = title.offsetHeight;
+  const resting = getComputedStyle(title);
+  const placeholder = document.createElement('span');
+  placeholder.className = 'bath-title-placeholder';
+  placeholder.setAttribute('aria-hidden', 'true');
+  placeholder.style.display = 'block';
+  placeholder.style.height = `${textHeight}px`;
+  placeholder.style.marginTop = resting.marginTop;
+  placeholder.style.marginBottom = resting.marginBottom;
+  titleHome.insertBefore(placeholder, title.nextSibling);
+
+  let layer = document.getElementById('bath-title-layer');
+  if (!layer) {
+    layer = document.createElement('div');
+    layer.id = 'bath-title-layer';
+    document.body.appendChild(layer);
+  }
+  title.style.setProperty('transition', 'none', 'important');
+  layer.appendChild(title);
+  title.classList.add('is-nav-stuck');
+
+  const PAD = 12;
+  const LEAD = 48;
+  let originTop = 0;
+
+  const measureOrigin = () => {
+    originTop = window.scrollY + placeholder.getBoundingClientRect().top;
+  };
+
+  const apply = () => {
+    const navBottom = topbar.getBoundingClientRect().bottom;
+    const stickTop = navBottom - 1;
+    const textNatural = originTop - window.scrollY;
+    const textPark = stickTop + PAD;
+    const dist = textNatural - textPark;
+    const t = dist >= LEAD ? 0 : dist <= 0 ? 1 : (LEAD - dist) / LEAD;
+    const pad = PAD * t;
+    const boxTop = dist <= 0 ? stickTop : textNatural - pad;
+
+    title.style.setProperty('--bath-title-stick-top', `${boxTop}px`);
+    title.style.position = 'fixed';
+    title.style.top = `${boxTop}px`;
+    title.style.left = '0';
+    title.style.right = '0';
+    title.style.width = '100%';
+    title.style.margin = '0';
+    title.style.zIndex = '90';
+    title.style.paddingTop = `${pad}px`;
+    title.style.paddingBottom = `${pad}px`;
+    title.style.background = `rgba(244, 243, 238, ${t.toFixed(3)})`;
+    title.style.boxShadow = `0 -2px 0 rgba(244, 243, 238, ${t.toFixed(3)})`;
+    title.style.pointerEvents = 'none';
+    title.style.transform = 'none';
+
+    const grey = document.querySelector('.traditional-mid-panel__rect');
+    if (grey) {
+      const greyBox = grey.getBoundingClientRect();
+      const titleHeight = textHeight + pad * 2;
+      const titleMid = boxTop + titleHeight / 2;
+      const overlapStart = boxTop + titleHeight;
+      const goneAt = titleMid - greyBox.height / 2;
+      const span = overlapStart - goneAt;
+      const fade = span <= 0
+        ? 1
+        : Math.max(0, Math.min(1, (greyBox.top - goneAt) / span));
+      title.style.opacity = fade.toFixed(3);
+    }
+  };
+
+  window.addEventListener('scroll', apply, { passive: true });
+  window.addEventListener(
+    'resize',
+    () => {
+      measureOrigin();
+      apply();
+    },
+    { passive: true }
+  );
+  window.addEventListener(
+    'load',
+    () => {
+      measureOrigin();
+      apply();
+    },
+    { once: true }
+  );
+  measureOrigin();
+  apply();
 })();
 </script>
 </body>

@@ -16,15 +16,12 @@ if (yearEl) yearEl.textContent = new Date().getFullYear();
 /** Footer color sequence — advances one step on every page load/refresh. */
 (() => {
   const FOOTER_PALETTES = [
-    { bg: "#2f4590", text: "#ffffff" },
     { bg: "#cf7b26", text: "#ffffff" },
     { bg: "#4c3f4e", text: "#ffffff" },
     { bg: "#eae1b8", text: "#000000" },
     { bg: "#dd8379", text: "#000000" },
-    { bg: "#f6d322", text: "#000000" },
     { bg: "#d1aca3", text: "#000000" },
     { bg: "#90b476", text: "#ffffff" },
-    { bg: "#d82f2f", text: "#000000" },
     { bg: "#f87c62", text: "#ffffff" },
     { bg: "#9a9bb0", text: "#000000" },
     { bg: "#56442c", text: "#ffffff" },
@@ -1601,8 +1598,19 @@ const initTraditionalMidPanelParallax = () => {
     parallaxNodes.forEach((node) => {
       node.style.setProperty("--mid-panel-parallax-y", "0px");
     });
+    rect.style.opacity = "1";
     return;
   }
+
+  const applyFade = () => {
+    const bounds = rect.getBoundingClientRect();
+    const viewH = window.innerHeight || 1;
+    const start = viewH * 0.98;
+    const end = viewH * 0.22;
+    const progress = clamp((start - bounds.top) / Math.max(1, start - end), 0, 1);
+    const fade = progress * progress * (3 - 2 * progress);
+    rect.style.opacity = fade.toFixed(3);
+  };
 
   // Grey rect: classic center-relative parallax.
   // Traditional collection (below): 1:1 scroll rise; endpoint = 100px below grey rect.
@@ -1689,6 +1697,7 @@ const initTraditionalMidPanelParallax = () => {
     currentY += (targetY - currentY) * lerp;
     if (Math.abs(targetY - currentY) < 0.15) currentY = targetY;
     applyY();
+    applyFade();
     if (Math.abs(targetY - currentY) > 0.15) {
       rafId = window.requestAnimationFrame(tick);
       return;

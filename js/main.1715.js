@@ -16,15 +16,12 @@ if (yearEl) yearEl.textContent = new Date().getFullYear();
 /** Footer color sequence — advances one step on every page load/refresh. */
 (() => {
   const FOOTER_PALETTES = [
-    { bg: "#2f4590", text: "#ffffff" },
     { bg: "#cf7b26", text: "#ffffff" },
     { bg: "#4c3f4e", text: "#ffffff" },
     { bg: "#eae1b8", text: "#000000" },
     { bg: "#dd8379", text: "#000000" },
-    { bg: "#f6d322", text: "#000000" },
     { bg: "#d1aca3", text: "#000000" },
     { bg: "#90b476", text: "#ffffff" },
-    { bg: "#d82f2f", text: "#000000" },
     { bg: "#f87c62", text: "#ffffff" },
     { bg: "#9a9bb0", text: "#000000" },
     { bg: "#56442c", text: "#ffffff" },
