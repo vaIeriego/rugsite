@@ -2125,7 +2125,7 @@ if (
     let ticking = false;
     let resizeRaf = 0;
     const horizontalSquish = 0.97;
-    const verticalStretch = 1.09;
+    const verticalStretch = 1.09 * 1.2;
     /** Target docked font size for Valerie text (pt). */
     const HERO_DOCK_TARGET_FONT_PT = 25;
     /** Title bottom stays this far above the hero image bottom until nav dock. */
