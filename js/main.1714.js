@@ -2421,7 +2421,6 @@ const TRADITIONAL_NAV_START_Y = 1;
 const TRADITIONAL_NAV_RAMP_PX = 30;
 const TRADITIONAL_TITLE_SHRINK_RAMP_PX = 140;
 const TRADITIONAL_TOP_TITLE_DROP_PX = 25;
-const TRADITIONAL_VERTICAL_STRETCH_MULTIPLIER = 1.2;
 const HERO_TEXT_DARK_PROGRESS = 0.9;
 const HERO_NAV_EXTRA_SCROLL_PX = 20;
 
@@ -3036,8 +3035,7 @@ if (
             : traditionalTopScale;
         const fixedScale = topStateScale + (endScale - topStateScale) * titleShrinkProgress;
         const fixedScaleX = fixedScale * horizontalSquish;
-        // Keep stretch proportions constant through the entire shrink.
-        const fixedScaleY = fixedScale * verticalStretch * TRADITIONAL_VERTICAL_STRETCH_MULTIPLIER;
+        const fixedScaleY = fixedScale * verticalStretch;
         const navDockCenterY = navRect.top + navRect.height * 0.5;
         const dockTopLive = navDockCenterY - (baseTitleHeight * fixedScaleY) * 0.5;
         const topDropPx = (1 - titleShrinkProgress) * TRADITIONAL_TOP_TITLE_DROP_PX;
