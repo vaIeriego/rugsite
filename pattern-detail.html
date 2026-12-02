@@ -29,7 +29,7 @@ visibility: hidden !important;
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Montserrat:wght@300;400;500;700&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.1741.css?v=patternDetail">
+<link rel="stylesheet" href="css/styles.1741.css?v=noRefreshBlack">
 </head>
 <body class="page-home page-traditional page-hopscotch-detail page-pattern-detail">
 
@@ -40,7 +40,7 @@ visibility: hidden !important;
 <nav class="topbar__nav-right" aria-label="Site links">
 <a href="about.html" class="topbar__inquire">About</a>
 <a href="contact.html" class="topbar__inquire">Contact</a>
-<a href="about.html#resume" class="topbar__inquire topbar__resume-link">Resume</a>
+<a href="resume/Gonzalez_Valerie_Resume.pdf" class="topbar__inquire topbar__resume-link" download="Gonzalez_Valerie_Resume.pdf">Resume</a>
 </nav>
 <button class="hamburger topbar__hamburger" id="hamburger" type="button" aria-label="Open menu" aria-controls="navOverlay" aria-expanded="false">
 <span class="hamburger__line"></span>
@@ -51,6 +51,15 @@ visibility: hidden !important;
 <section class="split split--traditional-landing" id="home">
 <div class="split__rugs split__rugs--single split__rugs--traditional split__rugs--detail-split">
 <div class="split__rugs-detail-panel split__rugs-detail-panel--left">
+<div class="pattern-detail__stage">
+<a class="pattern-detail__back" id="patternBack" href="traditional.html?collectionKey=traditional&amp;start=collection">&lt; BACK</a>
+<p class="pattern-detail__cats" id="patternCats">
+<span class="pattern-detail__cat is-selected">HORIZON SOL</span>
+<span class="pattern-detail__cat-sep" aria-hidden="true">|</span>
+<span class="pattern-detail__cat">HERITAGE &amp; HEARTH</span>
+<span class="pattern-detail__cat-sep" aria-hidden="true">|</span>
+<span class="pattern-detail__cat">LEGACY HOME</span>
+</p>
 <div class="detail-image-arrows">
 <button class="detail-image-arrow detail-image-arrow--left" type="button" aria-label="Previous"></button>
 <button class="detail-image-arrow detail-image-arrow--right" type="button" aria-label="Next"></button>
@@ -102,7 +111,18 @@ visibility: hidden !important;
 <button class="detail-diamond" type="button" aria-label="Zelda Island"></button>
 </div>
 </div>
-<div class="split__rugs-detail-panel split__rugs-detail-panel--right" aria-hidden="true"></div>
+</div>
+<div class="split__rugs-detail-panel split__rugs-detail-panel--right">
+<div class="pattern-detail__copy">
+<h2 class="pattern-detail__title" id="patternTitle">Hopscotch Clover</h2>
+<p class="pattern-detail__category"><em id="patternCategory">Category: Product Design / Textile Design</em></p>
+<p class="pattern-detail__intro" id="patternIntro">Hopscotch Clover is a bordered rug pattern built from a repeating clover field and a hand-drawn squiggle edge. This write-up is the template for a carousel project: keep the title with the image, then fill in the category, the idea, the goal, and how it was made.</p>
+<p class="pattern-detail__block" id="patternGoal">Develop a production-ready rug layout with a clear repeat, a readable border, and a color story that can carry the rest of the group.</p>
+<p class="pattern-detail__block" id="patternSolution">The clover field and the squiggle border were drawn as separate pieces, then combined into one layout. The same structure holds the other colorways, so each new pattern starts from this template.</p>
+<p class="pattern-detail__programs"><em id="patternPrograms">Programs used: Illustrator, Photoshop, NedGraphics</em></p>
+<p class="pattern-detail__next"><button class="pattern-detail__next-link" id="patternNextProject" type="button">NEXT PROJECT</button></p>
+</div>
+</div>
 </div>
 <div class="text-block" id="textBlock">
 <h1 class="text-block__title" id="heroTitle"><a href="index.html#home" class="text-block__title-home" aria-label="VALERIE GONZALEZ">V<span class="kern-after-v">A</span>LERI<span class="kern-after-l">E</span> G<span class="kern-after-g">O</span>NZALEZ</a></h1>
@@ -131,17 +151,73 @@ visibility: hidden !important;
 </nav>
 
 <script src="js/image-protect.js?v=1"></script>
-<script src="js/main.1715.js?v=footerColors"></script>
+<script src="js/main.1715.js?v=noRefreshBlack"></script>
 <script>
 (() => {
   const slides = Array.from(document.querySelectorAll(".pattern-slide"));
   const diamonds = Array.from(document.querySelectorAll("#patternDiamonds .detail-diamond"));
   const prevBtn = document.querySelector(".page-pattern-detail .detail-image-arrow--left");
   const nextBtn = document.querySelector(".page-pattern-detail .detail-image-arrow--right");
+  const backLink = document.getElementById("patternBack");
   if (!slides.length) return;
 
-  const count = Math.min(slides.length, diamonds.length || slides.length);
+  const COLLECTIONS = {
+    traditional: "Rugs",
+    botanical: "Botanical",
+    luxe: "Bath Collections",
+    natural: "Wovens",
+    prints: "Product Development",
+  };
   const params = new URLSearchParams(window.location.search);
+  const collectionKey = COLLECTIONS[params.get("collectionKey")]
+    ? params.get("collectionKey")
+    : "traditional";
+  if (backLink) {
+    const back = new URLSearchParams();
+    back.set("collectionKey", collectionKey);
+    back.set("start", "collection");
+    backLink.href = `traditional.html?${back.toString()}`;
+    backLink.setAttribute(
+      "aria-label",
+      `Back to ${COLLECTIONS[collectionKey]}`
+    );
+  }
+
+  const CAT_NAMES = collectionKey === "luxe"
+    ? ["FOREVER MINIMALIST", "COLLECTED", "LAYERED CRAFT"]
+    : ["HORIZON SOL", "HERITAGE & HEARTH", "LEGACY HOME"];
+  const catsEl = document.getElementById("patternCats");
+  const nextProjectBtn = document.getElementById("patternNextProject");
+  let catIndex = 0;
+
+  const renderCats = () => {
+    if (!catsEl) return;
+    catsEl.replaceChildren();
+    CAT_NAMES.forEach((label, i) => {
+      if (i > 0) {
+        const sep = document.createElement("span");
+        sep.className = "pattern-detail__cat-sep";
+        sep.setAttribute("aria-hidden", "true");
+        sep.textContent = "|";
+        catsEl.appendChild(sep);
+      }
+      const item = document.createElement("span");
+      item.className = "pattern-detail__cat";
+      item.textContent = label;
+      const selected = i === catIndex;
+      item.classList.toggle("is-selected", selected);
+      if (selected) item.setAttribute("aria-current", "true");
+      catsEl.appendChild(item);
+    });
+  };
+
+  nextProjectBtn?.addEventListener("click", () => {
+    catIndex = (catIndex + 1) % CAT_NAMES.length;
+    renderCats();
+  });
+  renderCats();
+
+  const count = Math.min(slides.length, diamonds.length || slides.length);
   const requested = Number.parseInt(params.get("slide") || "0", 10);
   let index = Number.isFinite(requested) ? requested : 0;
 
@@ -166,9 +242,10 @@ visibility: hidden !important;
       diamond.classList.toggle("detail-diamond--active", active);
       diamond.setAttribute("aria-current", active ? "true" : "false");
     });
-    document.title = prettyTitle(slides[index]);
+    document.title = prettyTitle(slides[0]) || "Pattern";
     const next = new URLSearchParams(window.location.search);
     next.set("slide", String(index));
+    next.set("collectionKey", collectionKey);
     const nextSearch = `?${next.toString()}`;
     if (window.location.search !== nextSearch) {
       window.history.replaceState({}, "", `pattern-detail.html${nextSearch}`);

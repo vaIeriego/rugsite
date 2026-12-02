@@ -41,13 +41,8 @@ body.route-fade-leave {
 }
 
 body.page-home.refresh-black-fade::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  background: #000000;
-  pointer-events: none;
-  z-index: 2147483646;
-  animation: homeRefreshBlackFadeOut 1.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  content: none;
+  animation: none;
 }
 
 @keyframes homeRefreshBlackFadeOut {
@@ -4313,13 +4308,16 @@ body.page-home.page-traditional.refresh-black-fade::before {
 }
 
 body.page-home.page-traditional.refresh-black-fade .split__rugs--traditional::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: #000000;
-  pointer-events: none;
-  z-index: 1;
-  animation: traditionalHeroBlackOverlayFade 1.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  content: none;
+  animation: none;
+  opacity: 0;
+}
+
+body.refresh-no-black .split__rugs::after,
+body.refresh-no-black .split__rugs--traditional::after {
+  content: none !important;
+  animation: none !important;
+  opacity: 0 !important;
 }
 
 @keyframes traditionalHeroBlackOverlayFade {
@@ -4411,6 +4409,19 @@ body.page-about .about-bio p {
   font-size: clamp(0.72rem, 1.05vw, 0.88rem);
   letter-spacing: 0.06em;
   line-height: 1.65;
+}
+body.page-about .about-bio .about-name {
+  margin: 0 0 18px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 42.7px;
+  line-height: 0.9;
+  letter-spacing: 0.03em;
+  text-align: center;
+  color: #1c1b18;
+  white-space: nowrap;
+  transform: scaleX(0.742);
+  transform-origin: center center;
 }
 body.page-about .about-bio p:last-child {
   margin-bottom: 0;
@@ -4582,12 +4593,14 @@ body.page-project-list .detail-diamonds {
   display: none !important;
 }
 body.page-home.page-traditional.page-project-list .split--traditional-landing,
-body.page-project-list .split--traditional-landing {
+body.page-project-list .split--traditional-landing,
+body.page-home.page-project-list .split {
   height: auto;
   min-height: 100vh;
   overflow: visible;
   background: #ffffff;
   background-image: none;
+  animation: none;
 }
 html:has(body.page-project-list) {
   height: auto;
@@ -4620,6 +4633,12 @@ body.page-project-list .split__rugs-detail-panel--left {
   padding: 140px 75px 220px;
   box-sizing: border-box;
   background: #ffffff;
+}
+body.page-home.page-traditional.page-project-list.refresh-black-fade .split__rugs--traditional::after,
+body.page-project-list.refresh-black-fade::before {
+  content: none;
+  animation: none;
+  opacity: 0;
 }
 body.page-project-list .project-list-gate {
   text-align: left;

@@ -13,18 +13,31 @@ function layoutViewportWidthPx() {
 const yearEl = document.getElementById("year");
 if (yearEl) yearEl.textContent = new Date().getFullYear();
 
+document.addEventListener("click", (event) => {
+  const link = event.target instanceof Element
+    ? event.target.closest(".topbar__resume-link")
+    : null;
+  if (!link) return;
+  if (!link.getAttribute("download")) {
+    link.setAttribute("download", "Gonzalez_Valerie_Resume.pdf");
+  }
+  const approved = window.confirm("Download Valerie Gonzalez's resume?");
+  if (!approved) {
+    event.preventDefault();
+    event.stopPropagation();
+  }
+}, true);
+
 /** Footer color sequence — advances one step on every page load/refresh. */
 (() => {
   const FOOTER_PALETTES = [
     { bg: "#cf7b26", text: "#ffffff" },
     { bg: "#4c3f4e", text: "#ffffff" },
     { bg: "#eae1b8", text: "#000000" },
-    { bg: "#dd8379", text: "#000000" },
     { bg: "#d1aca3", text: "#000000" },
     { bg: "#90b476", text: "#ffffff" },
-    { bg: "#f87c62", text: "#ffffff" },
     { bg: "#9a9bb0", text: "#000000" },
-    { bg: "#56442c", text: "#ffffff" },
+    { bg: "#56442c", text: "#F4F3EE" },
     { bg: "#b6cbc6", text: "#000000" },
     { bg: "#c9c9b9", text: "#000000" },
   ];
@@ -44,7 +57,8 @@ if (yearEl) yearEl.textContent = new Date().getFullYear();
   } catch (_) {
     /* ignore storage errors */
   }
-  const lightType = palette.text.toLowerCase() === "#ffffff";
+  const textColor = palette.text.toLowerCase();
+  const lightType = textColor === "#ffffff" || textColor === "#f4f3ee";
   document.querySelectorAll(".milton-contact-footer").forEach((footer) => {
     footer.style.setProperty("--footer-bg", palette.bg);
     footer.style.setProperty("--footer-fg", palette.text);
@@ -106,12 +120,7 @@ if (isRefreshLikeLoad) {
 
 if (isRefreshLikeLoad) {
   document.body.classList.add("refresh-no-anim");
-  if (document.body.classList.contains("page-home")) {
-    document.body.classList.add("refresh-black-fade");
-    window.setTimeout(() => {
-      document.body.classList.remove("refresh-black-fade");
-    }, 1600);
-  }
+  document.body.classList.add("refresh-no-black");
 }
 const clearHeroFoucPending = () => {
   document.documentElement.classList.remove("hero-fouc-pending");
@@ -3003,7 +3012,7 @@ if (
           0,
           1
         );
-        const introProgress = 1 - Math.pow(1 - introLinear, 3);
+        const introProgress = shouldRunTraditionalTitleIntro ? 1 : 0;
         const navIntroLinear = clamp(
           shouldRunTraditionalTitleIntro
             ? (nowTs - traditionalNavLinkIntroStartTs) / TRADITIONAL_NAV_LINK_INTRO_MS
@@ -3037,9 +3046,7 @@ if (
         // Stronger visible expand/collapse on Traditional.
         const navSheetExtraPx = (1 - navLiftProgress) * 40;
         // On entry, links drop into their hero position immediately and quicker than Valerie.
-        const topNavLinksProgress = shouldRunTraditionalTitleIntro
-          ? 1 - navIntroProgress
-          : 0;
+        const topNavLinksProgress = 1;
         const navLinksLiftProgress = clamp(
           topNavLinksProgress + navLiftProgress * (1 - topNavLinksProgress),
           0,
@@ -3148,7 +3155,7 @@ if (
       const isExitExtending = topbar.classList.contains("topbar-exit-extend");
       const navFadeProgress = isSolidNow || isPoppingIn ? 1 : 0;
       const navSheetExtraPx = isExitExtending ? 60 : 0;
-      const navLinksLiftProgress = isSolidNow || isPoppingIn ? 1 : 0;
+      const navLinksLiftProgress = 1;
       const whiteNavVisibleNow = isSolidNow || navFadeProgress > 0.001;
       whiteNavActiveForColor = whiteNavVisibleNow;
       topbar.classList.toggle("nav-sheet-visible", navFadeProgress > 0.01);
@@ -4269,14 +4276,6 @@ const scrollContactToTopThen = (onDone) => {
   window.scrollTo({ top: targetY, behavior: "smooth" });
 };
 
-if (topbarResumeLink) {
-  topbarResumeLink.addEventListener("click", (e) => {
-    e.preventDefault();
-    scrollContactToTopThen(() => {
-      ensureResumeIsOpen();
-    });
-  });
-}
 
 if (splitRightPortfolioLink) {
   splitRightPortfolioLink.addEventListener("click", (e) => {

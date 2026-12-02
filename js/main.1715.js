@@ -13,18 +13,31 @@ function layoutViewportWidthPx() {
 const yearEl = document.getElementById("year");
 if (yearEl) yearEl.textContent = new Date().getFullYear();
 
+document.addEventListener("click", (event) => {
+  const link = event.target instanceof Element
+    ? event.target.closest(".topbar__resume-link")
+    : null;
+  if (!link) return;
+  if (!link.getAttribute("download")) {
+    link.setAttribute("download", "Gonzalez_Valerie_Resume.pdf");
+  }
+  const approved = window.confirm("Download Valerie Gonzalez's resume?");
+  if (!approved) {
+    event.preventDefault();
+    event.stopPropagation();
+  }
+}, true);
+
 /** Footer color sequence — advances one step on every page load/refresh. */
 (() => {
   const FOOTER_PALETTES = [
     { bg: "#cf7b26", text: "#ffffff" },
     { bg: "#4c3f4e", text: "#ffffff" },
     { bg: "#eae1b8", text: "#000000" },
-    { bg: "#dd8379", text: "#000000" },
     { bg: "#d1aca3", text: "#000000" },
     { bg: "#90b476", text: "#ffffff" },
-    { bg: "#f87c62", text: "#ffffff" },
     { bg: "#9a9bb0", text: "#000000" },
-    { bg: "#56442c", text: "#ffffff" },
+    { bg: "#56442c", text: "#F4F3EE" },
     { bg: "#b6cbc6", text: "#000000" },
     { bg: "#c9c9b9", text: "#000000" },
   ];
@@ -44,7 +57,8 @@ if (yearEl) yearEl.textContent = new Date().getFullYear();
   } catch (_) {
     /* ignore storage errors */
   }
-  const lightType = palette.text.toLowerCase() === "#ffffff";
+  const textColor = palette.text.toLowerCase();
+  const lightType = textColor === "#ffffff" || textColor === "#f4f3ee";
   document.querySelectorAll(".milton-contact-footer").forEach((footer) => {
     footer.style.setProperty("--footer-bg", palette.bg);
     footer.style.setProperty("--footer-fg", palette.text);
@@ -100,12 +114,7 @@ if (isRefreshLikeLoad) {
 
 if (isRefreshLikeLoad) {
   document.body.classList.add("refresh-no-anim");
-  if (document.body.classList.contains("page-home")) {
-    document.body.classList.add("refresh-black-fade");
-    window.setTimeout(() => {
-      document.body.classList.remove("refresh-black-fade");
-    }, 1600);
-  }
+  document.body.classList.add("refresh-no-black");
 }
 const clearHeroFoucPending = () => {
   document.documentElement.classList.remove("hero-fouc-pending");
@@ -2124,7 +2133,7 @@ if (
     const HERO_TITLE_BOTTOM_GAP_START_PX = 30;
     const HERO_TITLE_BOTTOM_GAP_END_PX = 30;
     /** Higher = shrink reaches dock size sooner across scroll. */
-    const HERO_TITLE_SCALE_SCROLL_STEEPNESS = 1.4;
+    const HERO_TITLE_SCALE_SCROLL_STEEPNESS = 0.78;
     /** Home nav collapse/lift should be quick and scroll-driven (not timer-driven). */
     const HERO_NAV_SCROLL_COLLAPSE_START = 0.68;
     const HERO_NAV_SCROLL_COLLAPSE_WINDOW = 0.26;
@@ -2135,8 +2144,8 @@ if (
     /** Hard pin while over the hero: text bottom = heroBottom − this. */
     const HERO_TITLE_BOTTOM_FLOOR_PX = 30;
     const CSS_PT_TO_PX = 96 / 72;
-    /** Delayed scale response — lower = more lag before extremes settle. */
-    const TITLE_SCALE_LAG = 0.18;
+    /** Per-frame follow. High enough to stay with the scroll, low enough to hide trackpad jitter. */
+    const TITLE_SCALE_LAG = 0.5;
     /** Per-scroll-frame catch-up; keeps a slight delay on zoom only. */
     const TITLE_SCALE_BLEND = 0.16;
     /** Reduce baseline compensation strength so scale ease does less vertical travel. */
@@ -2157,6 +2166,9 @@ if (
     let springScaleYVel = 0;
     let sourceRectHeight = 0;
     let lockedSourceFontPx = 0;
+    let heroDocumentBottom = 0;
+    let cachedDockOffsetPx = 0;
+    let titleDocked = false;
     let whiteNavActiveForColor = false;
     let heroRefreshFreezeUntil = performance.now() + 1000;
     const shouldRunTraditionalTitleIntro = IS_TRADITIONAL_PAGE && !isRefreshLikeLoad;
@@ -2238,10 +2250,9 @@ if (
       const dtScale = clamp((ts - (springLastTs || ts)) / 16.67, 0.5, 2.5);
       springLastTs = ts;
       const lag = 1 - Math.pow(1 - TITLE_SCALE_LAG, dtScale);
-      // Delay on scale only — placement stays locked to the scroll target.
       springScaleX += (springTargetScaleX - springScaleX) * lag;
       springScaleY += (springTargetScaleY - springScaleY) * lag;
-      springY = springTargetY;
+      springY += (springTargetY - springY) * lag;
       springYVel = 0;
       springScaleXVel = 0;
       springScaleYVel = 0;
@@ -2298,6 +2309,8 @@ if (
         // Dock to the fixed nav-bar center to keep hero text independent from link collapse.
         const navCenterY = navRect.top + navRect.height * 0.5;
         const heroBottomAbs = mainHeroSplit.getBoundingClientRect().bottom + currentScrollY;
+        heroDocumentBottom = heroBottomAbs;
+        cachedDockOffsetPx = dockOffsetPx;
         const endScaleY = endScale * verticalStretch;
         // Solve endpoint scroll so shrink completes when title center aligns with nav-link-row center.
         const endpointScrollY =
@@ -2359,7 +2372,7 @@ if (
           0,
           1
         );
-        const introProgress = 1 - Math.pow(1 - introLinear, 3);
+        const introProgress = shouldRunTraditionalTitleIntro ? 1 : 0;
         const navIntroLinear = clamp(
           shouldRunTraditionalTitleIntro
             ? (nowTs - traditionalNavLinkIntroStartTs) / TRADITIONAL_NAV_LINK_INTRO_MS
@@ -2390,9 +2403,7 @@ if (
         // Stronger visible expand/collapse on Traditional.
         const navSheetExtraPx = (1 - navLiftProgress) * 40;
         // On entry, links drop into their hero position immediately and quicker than Valerie.
-        const topNavLinksProgress = shouldRunTraditionalTitleIntro
-          ? 1 - navIntroProgress
-          : 0;
+        const topNavLinksProgress = 1;
         const navLinksLiftProgress = clamp(
           topNavLinksProgress + navLiftProgress * (1 - topNavLinksProgress),
           0,
@@ -2500,26 +2511,32 @@ if (
       const isExitExtending = topbar.classList.contains("topbar-exit-extend");
       const navFadeProgress = isSolidNow || isPoppingIn ? 1 : 0;
       const navSheetExtraPx = isExitExtending ? 60 : 0;
-      const navLinksLiftProgress = isSolidNow || isPoppingIn ? 1 : 0;
+      const navLinksLiftProgress = 1;
       const whiteNavVisibleNow = isSolidNow || navFadeProgress > 0.001;
       whiteNavActiveForColor = whiteNavVisibleNow;
       topbar.classList.toggle("nav-sheet-visible", navFadeProgress > 0.01);
-      const dockOffsetPx = getHeroDockOffsetPx();
+      const dockOffsetPx = cachedDockOffsetPx;
+      const heroBottom =
+        (heroDocumentBottom ||
+          mainHeroSplit.getBoundingClientRect().bottom + currentScrollY) -
+        currentScrollY;
+      const navDockCenterY = navRect.top + navRect.height * 0.5;
       const endScaleX = endScale * horizontalSquish;
       const endScaleY = endScale * verticalStretch;
-      const heroRect = mainHeroSplit.getBoundingClientRect();
-      const navDockCenterY = navRect.top + navRect.height * 0.5;
-      // Dock geometry always uses final nav size — never grow/shrink while parked in the bar.
       const dockStopY =
         navDockCenterY - baseTitleHeight * endScaleY * 0.5 + dockOffsetPx;
       const heroTopAtDockSize =
-        heroRect.bottom - HERO_TITLE_BOTTOM_FLOOR_PX - baseTitleHeight * endScaleY;
-      const isDocked = heroTopAtDockSize <= dockStopY;
+        heroBottom - HERO_TITLE_BOTTOM_FLOOR_PX - baseTitleHeight * endScaleY;
+      // Stay docked through tiny scroll reversals so the name does not flicker in the bar.
+      const DOCK_HYSTERESIS_PX = 18;
+      titleDocked = titleDocked
+        ? heroTopAtDockSize <= dockStopY + DOCK_HYSTERESIS_PX
+        : heroTopAtDockSize <= dockStopY;
 
       let scaleX;
       let scaleY;
       let clampedY;
-      if (isDocked) {
+      if (titleDocked) {
         scaleX = endScaleX;
         scaleY = endScaleY;
         clampedY = dockStopY;
@@ -2528,16 +2545,15 @@ if (
         scaleX = scale * horizontalSquish;
         scaleY = scale * verticalStretch;
         clampedY =
-          heroRect.bottom - HERO_TITLE_BOTTOM_FLOOR_PX - baseTitleHeight * scaleY;
+          heroBottom - HERO_TITLE_BOTTOM_FLOOR_PX - baseTitleHeight * scaleY;
       }
 
       springTargetY = clampedY;
       springTargetScaleX = scaleX;
       springTargetScaleY = scaleY;
-      springInit = true;
-      // Placement is scroll-exact; zoom lags slightly into largest/smallest.
-      springY = clampedY;
-      if (inRefreshFreeze || !Number.isFinite(springScaleX) || !Number.isFinite(springScaleY)) {
+      if (!springInit || inRefreshFreeze || !Number.isFinite(springY)) {
+        springInit = true;
+        springY = clampedY;
         springScaleX = scaleX;
         springScaleY = scaleY;
         if (springRaf) {
@@ -2546,15 +2562,22 @@ if (
           springLastTs = 0;
         }
       } else {
-        springScaleX += (scaleX - springScaleX) * TITLE_SCALE_BLEND;
-        springScaleY += (scaleY - springScaleY) * TITLE_SCALE_BLEND;
+        springInit = true;
+        const follow = TITLE_SCALE_LAG;
+        springY += (clampedY - springY) * follow;
+        springScaleX += (scaleX - springScaleX) * follow;
+        springScaleY += (scaleY - springScaleY) * follow;
+        if (Math.abs(clampedY - springY) < 0.04) springY = clampedY;
         if (Math.abs(scaleX - springScaleX) < TITLE_SPRING_SETTLE_SCALE) {
           springScaleX = scaleX;
         }
         if (Math.abs(scaleY - springScaleY) < TITLE_SPRING_SETTLE_SCALE) {
           springScaleY = scaleY;
         }
-        if (!springRaf) {
+        if (
+          !springRaf &&
+          (springY !== clampedY || springScaleX !== scaleX || springScaleY !== scaleY)
+        ) {
           springLastTs = 0;
           springRaf = window.requestAnimationFrame(runSpringFrame);
         }
@@ -3611,14 +3634,6 @@ const scrollContactToTopThen = (onDone) => {
   window.scrollTo({ top: targetY, behavior: "smooth" });
 };
 
-if (topbarResumeLink) {
-  topbarResumeLink.addEventListener("click", (e) => {
-    e.preventDefault();
-    scrollContactToTopThen(() => {
-      ensureResumeIsOpen();
-    });
-  });
-}
 
 if (splitRightPortfolioLink) {
   splitRightPortfolioLink.addEventListener("click", (e) => {
